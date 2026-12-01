@@ -1091,7 +1091,7 @@
       approvedSound();
       restart(payEl.glow, 'is-on');
       payFx('APPROVED!', READER.x - 60, READER.y - 110, { size: 40, r: -6 });
-      payEl.payLine.textContent = `Paid · ${cfg.paidWith || 'Mom’s card'} **** ${cfg.card}`;
+      payEl.payLine.textContent = `Paid · ${cfg.paidWith || 'Mom’s card'} (toy card #${cfg.card})`;
       payEl.stamp.classList.add('is-on');
       talk(payEl.clerk, cfg.clerk[2]);
       talk(payEl.kidLine, cfg.kid[2]);

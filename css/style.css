@@ -2265,3 +2265,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .pay-skip.is-on:hover { background: #fff; }
 .pay-skip:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .pay-cta.has-skip .checkout-hint { opacity: 0; }   /* the SKIP pill sits where the hint was */
+
+/* ---- class-project note on the start screen (makes it clear nothing here is real) ---- */
+.start-note { position: absolute; left: 50%; bottom: 10px; z-index: 6; transform: translateX(-50%); margin: 0; padding: 5px 14px; white-space: nowrap;
+  background: rgba(27,21,48,.72); color: #fff; border-radius: 999px; font: 600 13px/1.2 var(--f-body); letter-spacing: .01em; pointer-events: none; }
