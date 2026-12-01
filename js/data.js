@@ -1,0 +1,489 @@
+/* C:US — character data
+ * All coordinates come from the Figma file (1440 × 900 frame).
+ * Sticker / SFX coordinates are relative to the card's "Panel wrap" (300 × 352).
+ */
+window.CUS_CHARACTERS = [
+  {
+    key: 'sweet',
+    name: 'THE SWEET-TOOTH KID',
+    tone: '#EADFF7',        // character panel background
+    toneDots: '#D9C8F2',    // craving panel screentone
+    comboDots: 'rgba(156,122,216,.55)', // picked combo screentone
+    bg: 'img/bg_sweet.png',
+    img: 'img/char_sweet.png',
+    // detail-page cutout box (left, top, width, height)
+    cut: { x: 21.6, y: 56, w: 482.7, h: 724 },
+    bubble: { x: 353, y: 20, w: 224, h: 191, tw: 151, text: 'Ten minutes until class! Let’s eat something sweet!' },
+    tail: { base: [366, 150], tip: [324, 170], spread: 12 },
+    plateW: 396,
+    cravings: 'Sweet · Creamy · Quick', cravSize: 48,
+    desc: 'An after-school snack run — something sweet, ready in minutes.',
+    combos: [
+      { title: 'Chocolate + Banana Milk', size: 34, sub: 'Recommended · 3 easy steps' },
+      { title: 'Yonsei Cream Bread', size: 34, sub: 'No cooking — open it up and taste' }
+    ],
+    select: {
+      wrap: { x: 5, y: 0, r: -1.5 },
+      sfx: { text: 'YUM?', x: 192, y: 57, size: 18, r: -21 },
+      stickers: [
+        { src: 'heart',    x: 76,  y: -10, w: 29, h: 27, r: 12 },
+        { src: 'lollipop', x: 233, y: 100, w: 34, h: 50, r: -23 },
+        { src: 'sparkle',  x: 49,  y: 113, w: 41, h: 44, r: 0 }
+      ]
+    }
+  },
+  {
+    key: 'fuel',
+    name: 'THE STUDY SURVIVOR',
+    tone: '#DCEBF7',
+    toneDots: '#A9C9E8',
+    comboDots: 'rgba(94,155,216,.55)',
+    bg: 'img/bg_fuel.png',
+    img: 'img/char_fuel.png',
+    cut: { x: 21.5, y: 56, w: 482.7, h: 724 },
+    bubble: { x: 316, y: 15, w: 224, h: 163, tw: 151, text: 'Class starts soon… can we make this a proper meal?' },
+    tail: { base: [342, 142], tip: [298, 168], spread: 11 },
+    plateW: 383,
+    cravings: 'Filling · Savory · Comforting', cravSize: 41,
+    desc: 'Dinner before the next class — warm, filling, and fast.',
+    combos: [
+      { title: 'Kimchi Ramen + Rice Ball', size: 40, sub: 'Omori kimchi stew ramen + tuna mayo rice ball · the only fuel he needs' }
+    ],
+    select: {
+      wrap: { x: -3, y: 5, r: 1 },
+      sfx: { text: 'GRMBL…', x: 31, y: 36, size: 18, r: 12 },
+      stickers: [
+        { src: 'battery', x: 76,  y: 157, w: 39, h: 24, r: -13 },
+        { src: 'sweat',   x: 93,  y: -1,  w: 15, h: 22, r: 16 },
+        { src: 'pencil',  x: 196, y: 45,  w: 24, h: 28, r: -8 }
+      ]
+    }
+  },
+  {
+    key: 'mix',
+    name: 'THE COMBO CREW',
+    tone: '#FADDD6',
+    toneDots: '#EBB4A7',
+    comboDots: 'rgba(236,127,102,.55)',
+    bg: 'img/bg_mix.png',
+    img: 'img/char_mix.png',
+    cut: { x: 26, y: 168, w: 525, h: 612 },
+    bubble: { x: 291, y: 56, w: 242, h: 146, tw: 169, text: 'Wait, put that in too! We’re making our own combo.' },
+    tail: { base: [332, 182], tip: [306, 218], spread: 11 },
+    plateW: 318,
+    cravings: 'Bold · Shareable · Playful', cravSize: 44,
+    desc: 'A snack adventure with friends — mix it, share it, talk about it.',
+    combos: [
+      { title: 'Mark’s Meal + Dessert', size: 40, sub: 'Tteokbokki + spaghetti ramen + sausage + cheese · then something sweet to share' }
+    ],
+    select: {
+      wrap: { x: 3, y: 0, r: -1 },
+      sfx: { text: 'HAHA!', x: -18, y: 52, size: 24, r: 12 },
+      stickers: [
+        { src: 'note',   x: 31,  y: -31, w: 36, h: 38, r: -31 },
+        { src: 'star',   x: 147, y: -34, w: 35, h: 30, r: 10 },
+        { src: 'bubble', x: 226, y: -26, w: 40, h: 37, r: 8 }
+      ]
+    }
+  },
+  {
+    key: 'break',
+    name: 'THE OFFICE ESCAPEE',
+    tone: '#E5EEDA',
+    toneDots: '#BCD2A4',
+    comboDots: 'rgba(125,178,87,.55)',
+    bg: 'img/bg_break.png',
+    img: 'img/char_break.png',
+    cut: { x: 21.5, y: 56, w: 482.7, h: 724 },
+    bubble: { x: 302, y: 16, w: 267, h: 135, tw: 194, text: 'Just a quick break. Something cool sounds good.' },
+    tail: { base: [322, 122], tip: [286, 146], spread: 11 },
+    plateW: 359,
+    cravings: 'Cool · Easy · A little treat', cravSize: 48,
+    desc: 'A quick escape from the desk — one cold drink, five quiet minutes.',
+    combos: [
+      { title: 'Milkis + Blue Lemonade', size: 28, sub: 'Recommended · pour, stir, sip' },
+      { title: 'Cereal Latte + Jolly Pong', size: 28, sub: 'No cooking · crunchy meets creamy' }
+    ],
+    select: {
+      wrap: { x: -5, y: 8, r: 1.5 },
+      sfx: { text: 'PHEW~', x: 22, y: 41, size: 24, r: 12 },
+      stickers: [
+        { src: 'clock',  x: 212, y: 41,  w: 30, h: 27, r: -15 },
+        { src: 'coffee', x: 72,  y: 155, w: 35, h: 36, r: 14 },
+        { src: 'cloud',  x: 80,  y: -10, w: 32, h: 26, r: -6 }
+      ]
+    }
+  }
+];
+
+/* EP.2 SHOP — one shopping run per character + combo, split into stages.
+ * key = `${character.key}-${combo 01|02}`
+ * Coordinates are in the shelf panel (1000 × 736). `align` says how the 1672 × 941 photo
+ * is placed: 'center' crops both sides, 'left' keeps the left edge (so the freezer handle shows).
+ * `total` = everything that ends up in MY BASKET for this combo. */
+window.CUS_SHOPS = {
+  'sweet-01': {
+    total: 3,
+    // EP.4 MAKE — mix it on the window table
+    make: {
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.png',
+      kid: ['Banana milk goes in first!', 'Now the choco… glug, glug!', 'Ta-da! Banana-choco milk!'],
+      steps: ['STEP 1 · TAP THE BANANA MILK', 'STEP 2 · TAP THE CHOCO MILK', 'DONE · BANANA-CHOCO MILK!']
+    },
+    // FINALE — first sip
+    sip: {
+      bg: 'img/sweet_kid/common/마지막_편의점배경.png',
+      kidSip: 'img/sweet_kid/01_banana_milk/sip/mmm_초딩.png',      // sipping, eyes closed — "Mmm…" and "worth it"
+      kidFreeze: 'img/sweet_kid/01_banana_milk/sip/머리띵.png',     // hand on the forehead — brain freeze
+      lines: ['Mmm…!', 'BRAIN FREEZE—!!', '…totally worth it. 10/10, would sip again!'],
+      verdict: 'Banana + choco = GENIUS.'
+    },
+    // EP.3 PAY — counter scene after shopping
+    pay: {
+      counter: 'img/sweet_kid/common/계산대.png',
+      prices: { banana: 1700, choco: 1500, ice: 900 },   // ₩
+      // how tall each item stands on the counter (px, panel coords) — ~11 cm bottle, ~12 cm carton/cup
+      counterH: { banana: 122, choco: 138, ice: 132 },
+      card: '0711',
+      kid:   ['Okay… beep, beep, beep!', 'Mom said I can use her card!', 'Paid! Thanks, Mom!'],
+      clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.']
+    },
+    kidSearch: 'img/sweet_kid/common/초딩고민.png',   // worried look while hunting
+    stages: [
+      {
+        shelf: 'img/sweet_kid/01_banana_milk/shop/1인칭 음료 진열대.png', align: 'center',
+        mission: 'MISSION · 1 BANANA MILK + 1 CHOCO MILK',
+        lines: ['Banana milk and choco milk… where are they?', 'One more to go!', 'Got both! Now… an ice cup!'],
+        items: [
+          { id: 'banana', name: 'Banana Milk', img: 'img/sweet_kid/01_banana_milk/shop/바나나우유.png', sfx: 'GRAB!',
+            hot: { x: 108, y: 268, w: 392, h: 262 }, slot: { x: 70, y: 162, w: 112, h: 110, r: -3 } },
+          { id: 'choco', name: 'Choco Milk', img: 'img/sweet_kid/01_banana_milk/shop/초코에몽.png', sfx: 'SNAG!',
+            hot: { x: 510, y: 246, w: 372, h: 284 }, slot: { x: 168, y: 130, w: 70, h: 140, r: 4 } }
+        ],
+        cta: 'GRAB AN<br>ICE CUP', ctaOn: 'Next stop: the ice cup freezer'
+      },
+      {
+        shelf: 'img/sweet_kid/01_banana_milk/shop/얼음컵.png', shelfOpen: 'img/sweet_kid/01_banana_milk/shop/얼음컵화면_문열림.png', align: 'left',
+        mission: 'MISSION · 1 ICE CUP (MEDIUM)',
+        lines: ['Ice cups are in the freezer… open it up!', 'Medium size — the blue one!', 'All three! Let’s go pay!'],
+        handle: { x: 12, y: 486, w: 90, h: 128, label: 'SLIDE TO OPEN →' },
+        items: [
+          { id: 'ice', name: 'Ice Cup', img: 'img/sweet_kid/01_banana_milk/shop/얼음컵 중.png', sfx: 'CLINK!', sparkle: true, sound: 'ice',
+            hot: { x: 338, y: 488, w: 322, h: 192 }, slot: { x: 116, y: 170, w: 86, h: 102, r: -2 } }
+        ],
+        cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
+      }
+    ]
+  },
+
+  // SWEET · combo 02 — Yonsei cream breads (milk + choco), no cooking
+  'sweet-02': {
+    total: 2,
+    music: 'sound/cute-music.mp3',   // "Cute Music" by danyvin (Pixabay) — replaces the default song for this combo
+    kidSearch: 'img/sweet_kid/common/초딩고민.png',
+    pay: {
+      counter: 'img/sweet_kid/common/계산대.png',
+      prices: { milkbread: 3100, chocobread: 3100 },   // ₩, from the shelf tags
+      counterH: { milkbread: 168, chocobread: 168 },  // a soft bread bag stands taller than a milk bottle
+      queueX: [140, 290], doneX: [640, 770],
+      card: '0711',
+      kid:   ['Two breads… beep, beep!', 'Mom said I can use her card!', 'Paid! Thanks, Mom!'],
+      clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.'],
+      next: { word: 'LET’S<br>DIG IN!', hint: 'Next: open it up and taste' }
+    },
+    // EP.4 EAT — tear a bag → comic insert panel with the cross-section → the kid takes a bite
+    eat: {
+      bg: 'img/sweet_kid/common/마지막_편의점배경.png',
+      // bubbles: vector redraws of the C_US bubbles (img/sweet_kid/bubbles/eat_line.svg, eat_round.svg) + live text — crisp at any size
+      start: 'Milk or choco\nwhich one go first?',
+      steps: ['TAP A CREAM BREAD TO EAT', 'NOW TAP THE OTHER ONE!', 'DONE · CREAM BREAD PARTY!'],
+      breads: [
+        { id: 'milkbread', bag: 'img/sweet_kid/02_cream_bread/shop/우유크림빵.png', cut: 'img/sweet_kid/02_cream_bread/eat/크림반갈.png', kid: 'img/sweet_kid/02_cream_bread/eat/우유크림먹방.png',
+          title: 'YONSEI MILK CREAM BREAD', sfx: 'FLUFFY~!', sfx2: 'SO CREAMY!', bite: 'NOM!',
+          line: 'Mmm… the milk\ncream is SO soft…!!' },
+        { id: 'chocobread', bag: 'img/sweet_kid/02_cream_bread/shop/초코크림빵.png', cut: 'img/sweet_kid/02_cream_bread/eat/초코반갈.png', kid: 'img/sweet_kid/02_cream_bread/eat/초코크림먹방.png',
+          title: 'YONSEI CHOCO CREAM BREAD', sfx: 'CHOCO!!', sfx2: 'CRUNCHY CHIPS!', bite: 'CHOMP!',
+          line: 'Choco chips?! Crunchy AND creamy!' }
+      ],
+      final: 'Milk or choco?\nI can’t pick!\nBoth!! >O<',
+      verdict: 'Milk cream + choco cream = double happiness.'
+    },
+    stages: [
+      {
+        shelf: 'img/sweet_kid/02_cream_bread/shop/크림빵_진열대.png', align: 'center',
+        mission: 'MISSION · 1 MILK CREAM BREAD + 1 CHOCO CREAM BREAD',
+        lines: ['Yonsei cream bread… milk and choco. Where are they?', 'One more — the choco one!', 'Got both! Let’s go pay!'],
+        items: [
+          { id: 'milkbread', name: 'Milk Cream Bread', img: 'img/sweet_kid/02_cream_bread/shop/우유크림빵.png', sfx: 'GRAB!',
+            hot: { x: 300, y: 256, w: 192, h: 258 }, slot: { x: 40, y: 50, w: 160, h: 138, r: -9 } },
+          { id: 'chocobread', name: 'Choco Cream Bread', img: 'img/sweet_kid/02_cream_bread/shop/초코크림빵.png', sfx: 'SNAG!',
+            hot: { x: 508, y: 256, w: 192, h: 258 }, slot: { x: 124, y: 62, w: 160, h: 138, r: 7 } }
+        ],
+        cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
+      }
+    ]
+  },
+
+  // FUEL (tired high schooler) · combo 01 — Omori kimchi stew ramen + rice ball (ramen aisle first)
+  'fuel-01': {
+    total: 2,
+    music: 'sound/2am-lofi-vibes.mp3',   // "2AM Lofi Vibes" by Music-for-Videos (Pixabay) — sleepy late-night study beat
+    kidSearch: 'img/fuel_student/common/고민하는 표정.png',   // blank, half-asleep look while hunting
+    kidRest: 'img/fuel_student/common/무표정.png',            // every other bust shot: deadpan (same framing as the search face)
+    // where the cutout sits in the little kid panel (240 × 220): search face / every other shot
+    kidFit: { search: { x: -64, y: -66, w: 365 }, happy: { x: -64, y: -66, w: 365 } },
+    panelDots: '#5E9BD8',
+    talk: 'talk-big',
+    // EP.3 PAY — same counter, pays with his own student check card
+    pay: {
+      counter: 'img/sweet_kid/common/계산대.png',
+      prices: { omori: 1500, tunamayo: 1500 },        // ₩ — ramen from the shelf tag
+      counterH: { omori: 162, tunamayo: 84 },        // big cup clearly taller than a hand-sized rice ball
+      queueX: [140, 300], doneX: [612, 760],
+      card: '0000',
+      cardImg: 'img/fuel_student/01_kimchi_ramen/pay/학생체크카드_crop.png', cardShape: 'is-portrait',
+      cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your student card on the reader',
+      cardLabel: 'Pay with my student card', paidWith: 'Student card',
+      mission: 'MISSION · PAY WITH YOUR STUDENT CARD',
+      kid:   ['Ramen… rice ball… beep, beep.', 'Student card… there’s still money on it, right?', 'Paid. Dinner secured… barely awake.'],
+      clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.'],
+      next: { word: 'LET’S<br>COOK IT!', hint: 'Next: hot water for the ramen' }
+    },
+    // EP.4 COOK — same window table as SWEET's MAKE: tear the lid, then rip & pour both soup packets (any order)
+    cook: {
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.png',
+      cup: 'img/fuel_student/01_kimchi_ramen/shop/오모리라면.png', cupOpen: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 오모리.png',
+      packets: [
+        { id: 'kimchi', kind: 'kimchi', name: 'kimchi soup', img: 'img/fuel_student/01_kimchi_ramen/cook/오모리 김치 스프.png', open: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 오모리 김치 스프.png',
+          topping: 'img/fuel_student/01_kimchi_ramen/cook/김치스프.png', sfx: 'SQUISH…' },
+        { id: 'powder', kind: 'powder', name: 'soup powder', img: 'img/fuel_student/01_kimchi_ramen/cook/오모리 분말스프.png', open: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 분말 스프.png',
+          topping: 'img/fuel_student/01_kimchi_ramen/cook/라면스프.png', sfx: 'SHHHH…' }
+      ],
+      // hot water: comic panel over the dispenser photo — animated stream, splashes, steam
+      water: { img: 'img/fuel_student/01_kimchi_ramen/cook/정수기.png', sfx: 'GLUG GLUG…', sfx2: '90°C · HOT!' },
+      steps: ['STEP 1 · GRAB THE LID & PULL IT BACK', 'STEP 2 · TAP A SOUP PACKET TO POUR', 'NOW THE OTHER PACKET!',
+              'STEP 3 · TAP THE CUP FOR HOT WATER', 'DONE · NOW WAIT 3 MINUTES'],
+      kid: ['Lid first… grab the tab and peel.', 'Kimchi soup, powder soup… whatever, one at a time.', 'One more packet…',
+            'Soups in… now hot water.', 'Three minutes… I could nap in three minutes.'],
+      cta: { word: 'LET IT<br>COOK!', hint: 'Hot water first', on: 'Next: wait 3 minutes' },
+      // 3-minute wait: chopsticks hold the lid shut, the timer ticks a little… time skip → 00:00, beep beep beep
+      wait: {
+        img: 'img/fuel_student/01_kimchi_ramen/cook/젓가락 고정.png', seconds: 180, tick: 3,
+        skip: 'A LITTLE WHILE LATER…',
+        steps: ['STEP 4 · WAIT 3 MINUTES', 'DONE · RAMEN READY!'],
+        kid: ['Chopsticks on the lid… now we wait.', 'Huh…? Did I just doze off?', 'It’s ready! Finally… food.']
+      },
+      eatCta: { word: 'LET’S<br>EAT!', hint: 'Ramen’s ready — dig in!' },
+      soon: 'Eating is coming soon!'
+    },
+    // EP.5 MEAL — a table in the store: chopsticks off the ramen, unwrap the rice ball the proper way (strip ↓, right →, left ←)
+    meal: {
+      bg: 'img/fuel_student/01_kimchi_ramen/eat/뷰.png',
+      cupWait: 'img/fuel_student/01_kimchi_ramen/cook/젓가락 고정.png', cupDone: 'img/fuel_student/01_kimchi_ramen/eat/조리완 오모리.png',
+      onigiri: {
+        base: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯1.png', left: 'img/fuel_student/01_kimchi_ramen/eat/왼쪽비닐.png', nori: 'img/fuel_student/01_kimchi_ramen/eat/비닐 다 벗긴 삼각김밥.png', strip: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯1(뜯긴 부분).png', right: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯2_비닐_오른쪽.png',
+        tags: { strip: '① PULL THE STRIP DOWN ↓', right: '② SLIDE THE RIGHT SIDE OFF →', left: '③ NOW THE LEFT SIDE ←' }
+      },
+      steps: { both: 'TAP THE CHOPSTICKS · UNWRAP THE RICE BALL', ramen: 'NOW TAP THE CHOPSTICKS', og: 'NOW UNWRAP THE RICE BALL', done: 'DONE · READY TO EAT!' },
+      kid: {
+        start: 'Food… finally. Ramen first, or the rice ball?',
+        ramen: 'Ahh… that smell. I’m awake now.',
+        strip: 'Middle strip first… zip.',
+        right: 'Right side… slowly…',
+        left: 'Perfect peel! Not one torn piece of seaweed.',
+        ready: 'Okay. Let’s eat.'
+      },
+      cta: { off: 'Open everything first', on: 'Ramen + rice ball — go!' },
+      soon: 'The eating scene is coming soon!'
+    },
+    // EP.6 BREAK — mukbang, a humming kid outside, a memory… and then the clock
+    story: {
+      smile: 'img/fuel_student/01_kimchi_ramen/story/싱긋.png', huh: 'img/fuel_student/01_kimchi_ramen/story/물음표.png',   // "?.png" — the ? must be URL-escaped
+      shock: 'img/fuel_student/01_kimchi_ramen/story/헉.png', shockFront: 'img/fuel_student/01_kimchi_ramen/story/헉_front.png',
+      kid: { art: 'img/fuel_student/01_kimchi_ramen/story/남초딩신남.png', bg: 'img/fuel_student/01_kimchi_ramen/story/kid_panel_bg.png' },          // big pastel cream-bun & candy doodles (Figma AI)
+      memory: { art: 'img/fuel_student/common/회상.png', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: 'I used to smile\nlike that over\nlittle things too…' },
+      lines: {
+        smile: 'Ahh… now I feel\nalive again.',
+        shock: 'It’s already 3:30??\nNO WAY!!\nI’m gonna be late!!'
+      },
+      hints: ['Hm? What’s that sound…', 'Look outside', 'Hmm…', 'Wait… what time is it?'],
+      steps: ['FINALLY… DINNER', 'HM? WHAT’S THAT SOUND?', 'A KID HUMMING OUTSIDE', 'A LITTLE MEMORY', 'WAIT— WHAT TIME IS IT?!'],
+      verdict: 'Kimchi stew ramen + tuna mayo: 10/10 fuel. Now RUN.'
+    },   // bigger shop bubble, nudged right (tail on his shoulder)
+    stages: [
+      {
+        shelf: 'img/fuel_student/01_kimchi_ramen/shop/라면진열대.png', align: 'center',
+        mission: 'MISSION · 1 OMORI KIMCHI STEW RAMEN',
+        lines: ['Ugh… so tired. My friends say Omori kimchi stew ramen is the best…', 'Found it… okay, this better be worth it.'],
+        items: [
+          { id: 'omori', name: 'Omori Kimchi Stew Ramen', img: 'img/fuel_student/01_kimchi_ramen/shop/오모리라면.png', sfx: 'FINALLY…', sparkle: 'gold',   // gold glints — white ones vanish on the white cup
+           
+            hot: { x: 372, y: 282, w: 262, h: 240 }, slot: { x: 28, y: 92, w: 176, h: 170, r: -3 } }
+        ],
+        cta: 'FIND A<br>RICE BALL', ctaOn: 'Next stop: the rice ball fridge'
+      },
+      {
+        shelf: 'img/fuel_student/01_kimchi_ramen/shop/삼김_진열대.png', align: 'center',
+        mission: 'MISSION · 1 TUNA MAYO RICE BALL',
+        lines: ['Rice ball… tuna mayo, obviously. Where is it…', 'Tuna mayo, check. Okay… let’s go pay.'],
+        items: [
+          { id: 'tunamayo', name: 'Tuna Mayo Rice Ball', img: 'img/fuel_student/01_kimchi_ramen/shop/ㅊㅊㅁㅇ_삼각김밥.png', sfx: 'NICE…', sparkle: 'gold',
+            hot: { x: 414, y: 246, w: 200, h: 196 }, slot: { x: 166, y: 160, w: 104, h: 86, r: 5 } }
+        ],
+        cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
+      }
+    ]
+  },
+
+  // MIX (three middle-school girls) · combo 01 — Mark's Meal + dessert. Starts with a 3-panel webtoon chat,
+  // then four aisles, each run by a different friend; friend 2 pays at the counter ("we'll split it later!")
+  'mix-01': {
+    total: 7,
+    music: 'sound/kpop-girls.mp3',   // "k-pop background music" by PoorArtistt (Pixabay) — bright girl-group vibe
+    girls: { 1: 'img/여중딩/1.png', 2: 'img/여중딩/2.png', 3: 'img/여중딩/3.png' },
+    // EP.1½ CHAT — webtoon panels pop in one by one: 1 (left) → 3 (right) → 2 (centre)
+    chat: {
+      tag: 'AFTER SCHOOL · THE PLAN',
+      panels: [
+        { girl: 1, side: 'left',   line: 'Hey hey! Wanna make\nMark’s Meal today?' },
+        { girl: 3, side: 'right',  line: 'Mark’s Meal? Isn’t that\ntteokbokki + ramen mixed?' },
+        { girl: 2, side: 'center', line: 'Whoa, sounds SO good.\nI’ve never had it before!' }
+      ],
+      cta: { next: 'NEXT ➜', go: 'LET’S<br>SHOP!', hint: 'To the ramen aisle!' }
+    },
+    pay: {
+      counter: 'img/sweet_kid/common/계산대.png',
+      prices: { tteok: 1500, kokkok: 1500, hotbar: 2000, cheese: 1500, bbang1: 1800, bbangchoco: 1800, bbangtoa: 2500 },   // ₩ — shelf tags (hot bar / cheese: typical store prices)
+      counterH: { tteok: 132, kokkok: 126, hotbar: 118, cheese: 120, bbang1: 146, bbangchoco: 146, bbangtoa: 62 },   // big cups & snack bags; overlap is fine
+      queueX: [76, 150, 206, 246, 300, 376, 446, 492], doneX: [596, 664, 712, 744, 780, 816, 812, 700],   // all left of the card reader
+      card: '1004', cardImg: 'img/여중딩/images.png', cardShape: 'is-portrait', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
+      cardLabel: 'Pay with my card', paidWith: 'Friend 2’s card', mission: 'MISSION · PAY NOW, SPLIT LATER',
+      kidImg: 'img/여중딩/2.png', kidFit: { x: -14, y: -66, w: 268 },
+      kid:   ['Okay… beep, beep, beep!', 'I’ll pay — we’ll split it later!', 'Paid! Let’s split it — ₩4,700 each!'],
+      // after the ramen cups are scanned: friend 2 sneaks a chocolate bar onto the counter, friend 1 questions it
+      interrupt: {
+        after: 2,
+        add: { id: 'choco', name: 'Crunky Chocolate', img: 'img/여중딩/디저트/초콜렛.png', price: 1500, h: 52, ratio: 2.5 },
+        beats: [
+          { img: 'img/여중딩/2_상반신.png', fit: { x: -62, y: -70, w: 364 }, line: 'Wait— this too!', drop: true },
+          { img: 'img/여중딩/1_상반신.png', fit: { x: -46, y: -74, w: 332 }, line: 'Chocolate…?' },
+          { img: 'img/여중딩/2.png', fit: { x: -14, y: -66, w: 268 }, line: 'We’ll need it later~ ♪' }
+        ]
+      },
+      clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Have fun, girls!'],
+      next: { word: 'LET’S<br>COOK!', hint: 'Next: Mark’s Meal time' }
+    },
+    // EP.4 COOK — on SWEET's window table: split up the cups, 3-minute timer, then build Mark's Meal step by step
+    mixcook: {
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.png',
+      img: {
+        tteok: 'img/여중딩/마크정식/라면/자이언트 떡볶이.png', kokkok: 'img/여중딩/마크정식/라면/콕콕콕.png', hotbar: 'img/여중딩/마크정식/핫바.png', cheese: 'img/여중딩/마크정식/스트링치즈.png', cheesePeel: 'img/여중딩/마크정식/스트링치즈_뜯음.png',
+        tbDone: 'img/여중딩/마크정식/라면/tb_완성1.png', spDone: 'img/여중딩/마크정식/라면/sp_완성2.png', topped: 'img/여중딩/마크정식/라면/얹음.png', mixed: 'img/여중딩/마크정식/라면/섞임.png',
+        sausageOn: 'img/여중딩/마크정식/라면/소세지추가.png', sausageCut: 'img/여중딩/마크정식/라면/소세지자름.png',
+        hotbarOpen: 'img/여중딩/마크정식/뜯은 핫바.png', hotbarBare: 'img/여중딩/마크정식/핫바만.png', stick: 'img/여중딩/마크정식/핫바나무막대기.png',
+        cheeseOn: 'img/여중딩/마크정식/라면/치즈 올려놓음.png', cheeseMelt: 'img/여중딩/마크정식/라면/치즈녹음.png',
+        table: 'img/fuel_student/01_kimchi_ramen/eat/뷰.png',   // the store table from FUEL's meal scene
+        mwClosed: 'img/여중딩/마크정식/전자레인지닫힘.png', mwOpen: 'img/여중딩/마크정식/전자레인지열림.png', mwOn: 'img/여중딩/마크정식/전자레인지작동중.png'
+      },
+      girls: {
+        g1: { img: 'img/여중딩/1_상반신.png', fit: { x: -46, y: -74, w: 332 } },
+        g2: { img: 'img/여중딩/2.png', fit: { x: -14, y: -66, w: 268 } },
+        g3: { img: 'img/여중딩/3_상반신2.png', fit: { x: -46, y: -74, w: 332 } },
+        g3b: { img: 'img/여중딩/3_상반신1.png', fit: { x: -46, y: -74, w: 332 } },
+        yay: { img: 'img/여중딩/2_신남.png', fit: { x: -46, y: -74, w: 332 } }   // "let's eat!" excited bust
+      },
+      lines: {
+        start: ['g2', 'Okay! Who’s making what?'],
+        sp: ['g1', 'I’ll make the spaghetti!'], tb: ['g3', 'Then I’ll make the tteokbokki!'],
+        wait: ['g2', 'Three minutes… so hungry.'], tada: ['g3', 'TA-DA! Both done!'],
+        pour: ['g1', 'Spaghetti goes on top!'], mix: ['g3', 'Mix, mix, mix!'],
+        hot: ['g2', 'I heated up the hot bar!'], pull: ['g2', 'Now slide it off the stick…'], cut: ['g2', 'Bite-size pieces!'],
+        cheese: ['g3b', 'String cheese time!'], tear: ['g3b', 'Peel it top to bottom~ stringy!'], melt: ['g1', 'Ooh, it’s all melty!!'], micro: ['g1', 'Into the microwave — melt that cheese!'], close: ['g3', 'Door closed… 30 seconds!'], ding: ['g2', 'DING! Open it, open it!'], table: ['yay', 'Wow! Okay… let’s DIG IN!!'],
+        done: ['g2', 'Mark’s Meal… COMPLETE!!']
+      },
+      steps: ['TAP THE SPAGHETTI', 'TAP THE TTEOKBOKKI', 'WAIT 3 MINUTES', 'POUR THE SPAGHETTI ON TOP', 'STIR IN CIRCLES', 'OPEN THE HOT BAR',
+              'PULL IT OUT', 'SLIDE THE SAUSAGE OFF', 'CUT ON THE LINES', 'TAP THE STRING CHEESE', 'PEEL THE CHEESE TOP → BOTTOM', 'DONE · MARK’S MEAL!', 'PUT IT IN THE MICROWAVE', 'CLOSE THE DOOR', 'HEATING… 30 SEC', 'OPEN THE DOOR', 'DIG IN!'],
+      // EP.5 MUKBANG — the three of them digging in (맛잇다.png); one bubble hops from girl to girl
+      mukbang: {
+        scene: 'img/여중딩/마크정식/라면/맛잇다.png',
+        beats: [
+          { x: 168, y: 112, tail: 336, line: 'Slurrrp… spaghetti +\ntteokbokki = INSANE!', sfx: ['SLURRRP!', 470, 330] },
+          { x: 470, y: 64,  tail: 650, line: 'Look at this\ncheese pull~!!', sfx: ['STREEETCH~', 760, 300] },
+          { x: 790, y: 124, tail: 990, line: 'Hot bar + cheese…\nthis is heaven!', sfx: ['CHEWY!', 1060, 300] }
+        ],
+        final: 'MARK’S MEAL = THE BEST!!',
+        dessert: {
+          bg: 'img/여중딩/디저트/빵또아/bt_panel_bg.png', girl: 'img/여중딩/2.png',   // calm pastel panel bg (Figma AI)
+          closed: 'img/여중딩/디저트/빵또아/빵또아1.png', withChoco: 'img/여중딩/디저트/빵또아/빵또아2.png', pressed: 'img/여중딩/디저트/빵또아/빵또아3.png', done: 'img/여중딩/디저트/빵또아/빵또아4.png', choco: 'img/여중딩/디저트/초콜렛.png',
+          lines: ['Dessert time~ I’ll make my\nsecret Bbangtoa special!', 'Now press it down —\nnice and flat!', 'Close the lid…', 'TA-DA! Bbangtoa Crunky!\nTold you we’d need it~'],
+          tags: ['DRAG THE CRUNKY IN →', 'PRESS DOWN ×3', 'DRAG THE LID DOWN ↓']
+        },
+        // after dessert: the three of them chatting over Bbangtoa (디저트타임.png) — two webtoon cuts, then the end
+        chat: {
+          scene: 'img/여중딩/디저트타임.png',
+          cuts: [
+            { side: 'left',  img: 'img/여중딩/3_수다.png',  line: 'Hey… doesn’t the clerk here\nlook like Jax from GG Boys?' },
+            { side: 'right', img: 'img/여중딩/2_신남.png', line: 'RIGHT?! I totally thought\nhe was an idol trainee!' }
+          ],
+          jax: { img: 'img/여중딩/잭스.png', tag: 'JAX · GG BOYS' },   // small center cut that pops up when they bring him up
+          verdict: 'Mark’s Meal + Bbangtoa Crunky + idol-level clerk spotting. Best after-school ever.'
+        },
+        verdict: 'Tteokbokki + spaghetti + hot bar + melty cheese. Split three ways — worth every won.'
+      }
+    },
+    stages: [
+      {
+        shelf: 'img/여중딩/마크정식/라면/라면진열대.png', align: 'center',
+        kid: 'img/여중딩/1.png', kidFit: { x: 4, y: -62, w: 232 },
+        mission: 'MISSION · GIANT TTEOKBOKKI + KOK! KOK! KOK! SPAGHETTI',
+        lines: ['Where are the tteokbokki and spaghetti?', 'One more cup!', 'Base done! Now the toppings…'],
+        items: [
+          { id: 'tteok', name: 'Giant Tteokbokki', img: 'img/여중딩/마크정식/라면/자이언트 떡볶이.png', sfx: 'GRAB!', sparkle: 'gold',
+            hot: { x: 500, y: 316, w: 206, h: 204 }, slot: { x: 22, y: 150, w: 124, h: 114, r: -3 } },
+          { id: 'kokkok', name: 'Spaghetti Ramen', img: 'img/여중딩/마크정식/라면/콕콕콕.png', sfx: 'SNAG!', sparkle: 'gold',
+            hot: { x: 292, y: 322, w: 200, h: 198 }, slot: { x: 152, y: 162, w: 136, h: 100, r: 3 } }
+        ],
+        cta: 'GET THE<br>TOPPINGS', ctaOn: 'Next: what did she bring?'
+      },
+      {
+        // friend 3 runs over with the toppings — the items are held out over the dimmed ramen shelf
+        shelf: 'img/여중딩/마크정식/라면/라면진열대.png', align: 'center', dim: true,
+        kid: 'img/여중딩/3_상반신1.png', kidFit: { x: -46, y: -74, w: 332 },
+        mission: 'MISSION · STRING CHEESE + HOT BAR', auto: true,   // she shows them one by one — they hop into the basket by themselves
+        lines: ['Ta-da! I brought string cheese and a hot bar!', 'Hot bar too!', 'Mark’s Meal: complete!'],
+        items: [
+          { id: 'cheese', name: 'String Cheese', img: 'img/여중딩/마크정식/스트링치즈.png', sfx: 'CHEESY!', sparkle: 'gold', show: true,
+            hot: { x: 430, y: 150, w: 140, h: 420 }, slot: { x: 128, y: 122, w: 42, h: 126, r: 10 } },
+          { id: 'hotbar', name: 'Hot Bar', img: 'img/여중딩/마크정식/핫바.png', sfx: 'YUM!', sparkle: 'gold', show: true,
+            hot: { x: 405, y: 170, w: 190, h: 380 }, slot: { x: 206, y: 120, w: 60, h: 120, r: -12 } }
+        ],
+        cta: 'DESSERT<br>TIME!', ctaOn: 'Next: the snack aisle'
+      },
+      {
+        shelf: 'img/여중딩/디저트/스낵/스낵코너.png', align: 'center',
+        kid: 'img/여중딩/2.png', kidFit: { x: -14, y: -66, w: 268 },
+        mission: 'MISSION · BBANGBUJANG · 1 ORIGINAL + 1 CHOCO',
+        lines: ['Dessert! Bbangbujang — original AND choco!', 'Now the other flavor!', 'One of each. Perfect!'],
+        items: [
+          { id: 'bbang1', name: 'Salt Bread Snack', img: 'img/여중딩/디저트/스낵/소금빵_스낵.png', sfx: 'SALTY!', sparkle: 'gold',
+            hot: { x: 304, y: 270, w: 198, h: 248 }, slot: { x: 46, y: 104, w: 92, h: 115, r: -7 } },
+          { id: 'bbangchoco', name: 'Choco Bread Snack', img: 'img/여중딩/디저트/스낵/초코빵_스낵.png', sfx: 'CHOCO!', sparkle: 'gold',
+            hot: { x: 504, y: 270, w: 198, h: 248 }, slot: { x: 166, y: 102, w: 92, h: 114, r: 7 } }
+        ],
+        cta: 'ICE CREAM<br>TOO!', ctaOn: 'Next: the ice cream freezer'
+      },
+      {
+        shelf: 'img/여중딩/디저트/아이스크림/아이스크림 문 닫힘.png', shelfOpen: 'img/여중딩/디저트/아이스크림/아이스크림 문 열림.png', align: 'center',
+        kid: 'img/여중딩/3_상반신2.png', kidFit: { x: -46, y: -74, w: 332 },
+        mission: 'MISSION · 1 BBANGTOA',
+        lines: ['Ice cream too! Open the freezer…', 'Bbangtoa — the cookie one!', 'All seven! Let’s go pay!'],
+        handle: { x: 390, y: 664, w: 220, h: 64, label: 'SLIDE TO OPEN →' }, closedHint: 'Open the freezer first',
+        items: [
+          { id: 'bbangtoa', name: 'Bbangtoa', img: 'img/여중딩/디저트/아이스크림/빵또아.png', sfx: 'CHILLY!', sparkle: 'gold',
+            hot: { x: 196, y: 356, w: 376, h: 300 }, slot: { x: 62, y: 90, w: 186, h: 93, r: -4 } }
+        ],
+        cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
+      }
+    ]
+  }
+};

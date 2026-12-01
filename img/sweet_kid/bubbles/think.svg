@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 380 196" preserveAspectRatio="none">
+  <!-- thought bubble: puffy cloud + little trailing puffs toward the thinker (right) -->
+  <g stroke="#1B1530" stroke-width="5" fill="#FFFFFF">
+    <circle cx="70" cy="62" r="46"/><circle cx="140" cy="42" r="44"/><circle cx="214" cy="44" r="44"/>
+    <circle cx="274" cy="74" r="42"/><circle cx="262" cy="128" r="40"/><circle cx="190" cy="146" r="40"/>
+    <circle cx="116" cy="146" r="40"/><circle cx="52" cy="122" r="40"/>
+  </g>
+  <!-- refill the inside to erase the inner strokes -->
+  <g fill="#FFFFFF">
+    <circle cx="70" cy="62" r="43.5"/><circle cx="140" cy="42" r="41.5"/><circle cx="214" cy="44" r="41.5"/>
+    <circle cx="274" cy="74" r="39.5"/><circle cx="262" cy="128" r="37.5"/><circle cx="190" cy="146" r="37.5"/>
+    <circle cx="116" cy="146" r="37.5"/><circle cx="52" cy="122" r="37.5"/>
+    <rect x="60" y="56" width="216" height="92" rx="30"/>
+  </g>
+  <g stroke="#1B1530" stroke-width="4.5" fill="#FFFFFF">
+    <circle cx="332" cy="112" r="15"/><circle cx="360" cy="126" r="9"/>
+  </g>
+</svg>

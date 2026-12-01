@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C:US — Convenience Store Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Comic+Neue:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=203">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ============ 01 · PRESS START ============ -->
+      <section class="screen screen-start is-active" id="screen-start" aria-label="Press start">
+        <div class="start-panel">
+          <img class="start-store" src="img/storefront.png" alt="A C:US convenience store on a sunny street">
+          <div class="start-sun" aria-hidden="true">
+            <div class="sun-glow"></div>
+            <div class="sun-rays"></div>
+            <div class="sun-rays sun-rays-2"></div>
+            <i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i><i class="glint g4"></i>
+          </div>
+          <div class="walker walker-bike" aria-hidden="true">
+            <img class="bike-base" src="img/자전거 대학생.png" alt="">
+            <svg class="spokes rear" viewBox="-64 -64 128 128" width="128" height="128"><g class="spin"><line x1="8.0" y1="0.0" x2="62.5" y2="7.5"/><line x1="7.7" y1="2.1" x2="58.5" y2="23.5"/><line x1="6.9" y1="4.0" x2="50.4" y2="37.8"/><line x1="5.7" y1="5.7" x2="38.9" y2="49.6"/><line x1="4.0" y1="6.9" x2="24.7" y2="57.9"/><line x1="2.1" y1="7.7" x2="8.9" y2="62.4"/><line x1="0.0" y1="8.0" x2="-7.5" y2="62.5"/><line x1="-2.1" y1="7.7" x2="-23.5" y2="58.5"/><line x1="-4.0" y1="6.9" x2="-37.8" y2="50.4"/><line x1="-5.7" y1="5.7" x2="-49.6" y2="38.9"/><line x1="-6.9" y1="4.0" x2="-57.9" y2="24.7"/><line x1="-7.7" y1="2.1" x2="-62.4" y2="8.9"/><line x1="-8.0" y1="0.0" x2="-62.5" y2="-7.5"/><line x1="-7.7" y1="-2.1" x2="-58.5" y2="-23.5"/><line x1="-6.9" y1="-4.0" x2="-50.4" y2="-37.8"/><line x1="-5.7" y1="-5.7" x2="-38.9" y2="-49.6"/><line x1="-4.0" y1="-6.9" x2="-24.7" y2="-57.9"/><line x1="-2.1" y1="-7.7" x2="-8.9" y2="-62.4"/><line x1="-0.0" y1="-8.0" x2="7.5" y2="-62.5"/><line x1="2.1" y1="-7.7" x2="23.5" y2="-58.5"/><line x1="4.0" y1="-6.9" x2="37.8" y2="-50.4"/><line x1="5.7" y1="-5.7" x2="49.6" y2="-38.9"/><line x1="6.9" y1="-4.0" x2="57.9" y2="-24.7"/><line x1="7.7" y1="-2.1" x2="62.4" y2="-8.9"/><circle class="hub" r="8"/><circle class="hub-dot" r="2.6"/></g></svg>
+            <svg class="spokes front" viewBox="-64 -64 128 128" width="128" height="128"><g class="spin"><line x1="8.0" y1="0.0" x2="62.5" y2="7.5"/><line x1="7.7" y1="2.1" x2="58.5" y2="23.5"/><line x1="6.9" y1="4.0" x2="50.4" y2="37.8"/><line x1="5.7" y1="5.7" x2="38.9" y2="49.6"/><line x1="4.0" y1="6.9" x2="24.7" y2="57.9"/><line x1="2.1" y1="7.7" x2="8.9" y2="62.4"/><line x1="0.0" y1="8.0" x2="-7.5" y2="62.5"/><line x1="-2.1" y1="7.7" x2="-23.5" y2="58.5"/><line x1="-4.0" y1="6.9" x2="-37.8" y2="50.4"/><line x1="-5.7" y1="5.7" x2="-49.6" y2="38.9"/><line x1="-6.9" y1="4.0" x2="-57.9" y2="24.7"/><line x1="-7.7" y1="2.1" x2="-62.4" y2="8.9"/><line x1="-8.0" y1="0.0" x2="-62.5" y2="-7.5"/><line x1="-7.7" y1="-2.1" x2="-58.5" y2="-23.5"/><line x1="-6.9" y1="-4.0" x2="-50.4" y2="-37.8"/><line x1="-5.7" y1="-5.7" x2="-38.9" y2="-49.6"/><line x1="-4.0" y1="-6.9" x2="-24.7" y2="-57.9"/><line x1="-2.1" y1="-7.7" x2="-8.9" y2="-62.4"/><line x1="-0.0" y1="-8.0" x2="7.5" y2="-62.5"/><line x1="2.1" y1="-7.7" x2="23.5" y2="-58.5"/><line x1="4.0" y1="-6.9" x2="37.8" y2="-50.4"/><line x1="5.7" y1="-5.7" x2="49.6" y2="-38.9"/><line x1="6.9" y1="-4.0" x2="57.9" y2="-24.7"/><line x1="7.7" y1="-2.1" x2="62.4" y2="-8.9"/><circle class="hub" r="8"/><circle class="hub-dot" r="2.6"/></g></svg>
+            <img class="bike-front bike-front-rear" src="img/자전거 대학생.png" alt="">
+            <img class="bike-front bike-front-fork" src="img/자전거 대학생.png" alt="">
+          </div>
+          <img class="walker walker-kids" src="img/초등학생.png" alt="" aria-hidden="true">
+          <div class="leaves" id="leaves" aria-hidden="true"></div>
+          <div class="start-fade"></div>
+          <div class="start-flash" aria-hidden="true"></div>
+
+          <div class="narration start-narration">2:47 PM · SOMEWHERE IN SEOUL</div>
+          <div class="ep-badge"><b>EP.0</b><span>PROLOGUE</span></div>
+
+          <h1 class="start-title"><span class="w">ONE QUICK</span><br><span class="y">STOP?</span></h1>
+          <button class="btn-start" id="btn-start" type="button">LET’S GO!</button>
+        </div>
+      </section>
+
+      <!-- ============ 03 · CHARACTER SELECT ============ -->
+      <section class="screen screen-select" id="screen-select" aria-label="Pick your character">
+        <div class="tone-deco tone-deco-a"></div>
+        <div class="tone-deco tone-deco-b"></div>
+        <header class="select-bar">
+          <div class="logo"><span class="c">C:</span><span class="u">US</span></div>
+        </header>
+        <div class="frame">
+          <div class="narration select-narration">CHAPTER 1 · PICK YOUR CHARACTER</div>
+          <h2 class="select-title">WHO ARE YOU TODAY?</h2>
+          <p class="select-instruction">Tap a character to hear their story — and find out what they’re craving.</p>
+          <div class="card-row" id="card-row"><!-- cards from js --></div>
+          <p class="select-footer">A quick bite? A full meal? Let your cravings choose the adventure.</p>
+        </div>
+      </section>
+
+      <!-- ============ 03.x · CHARACTER DETAIL (webtoon v3) ============ -->
+      <section class="screen screen-detail" id="screen-detail" aria-label="Character detail">
+        <!-- top bar -->
+        <button class="btn-back" id="btn-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.1</b>PICK</span>
+        </nav>
+
+        <div class="frame">
+
+        <!-- Panel A · character -->
+        <div class="g g-a panel-a">
+          <svg class="panel-a-shadow" width="530" height="745" viewBox="0 0 530 745"><polygon points="6,7 526,7 474,743 6,743"/></svg>
+          <div class="panel-a-art" id="panel-a-art">
+            <img class="panel-a-bg" id="panel-a-bg" alt="">
+            <div class="panel-a-glow"></div>
+          </div>
+          <svg class="panel-a-line" width="520" height="736" viewBox="0 0 520 736"><polygon points="2,2 517.8,2 466.2,734 2,734"/></svg>
+        </div>
+        <img class="g g-a-cut cutout" id="cutout" alt="">
+        <div class="g g-a-plate name-plate" id="name-plate"></div>
+
+        <!-- Panel B · craving -->
+        <div class="g g-b panel-b">
+          <svg class="panel-b-svg" width="842" height="208" viewBox="0 0 842 208">
+            <polygon class="sh" points="19.13,6 839.13,6 839.13,190 5,206"/>
+            <polygon class="bg" points="14.13,0 834.13,0 834.13,184 0,200"/>
+          </svg>
+          <div class="panel-b-tone" id="panel-b-tone"></div>
+          <svg class="panel-b-svg line" width="842" height="208" viewBox="0 0 842 208">
+            <polygon points="14.13,0 834.13,0 834.13,184 0,200"/>
+          </svg>
+          <div class="tag tag-craving">CRAVING</div>
+          <div class="cravings" id="cravings"></div>
+          <p class="description" id="description"></p>
+        </div>
+
+        <!-- Combo row -->
+        <div class="g g-c combo" id="combo">
+          <svg class="combo-svg" width="880" height="330" viewBox="0 0 880 330">
+            <defs>
+              <pattern id="combo-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+                <circle cx="5.5" cy="5.5" r="3" id="combo-dot"/>
+              </pattern>
+              <linearGradient id="combo-fade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+              </linearGradient>
+              <mask id="combo-mask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#combo-fade)"/></mask>
+            </defs>
+            <polygon class="sh" id="p1-sh"/>
+            <polygon class="sh" id="p2-sh"/>
+            <polygon class="panel" id="p1"/>
+            <polygon class="panel" id="p2"/>
+            <polygon class="tone" id="pick-tone" mask="url(#combo-mask)"/>
+            <polygon class="line" id="p1-line"/>
+            <polygon class="line" id="p2-line"/>
+          </svg>
+          <div class="combo-text" id="t1"><div class="idx">01</div><div class="ttl"></div><div class="sub"></div></div>
+          <div class="combo-text" id="t2"><div class="idx">02</div><div class="ttl"></div><div class="sub"></div></div>
+          <div class="stamp" id="stamp">PICKED!</div>
+          <div class="hint" id="hint">TAP TO PICK</div>
+          <button class="combo-hit" id="hit1" type="button" aria-label="Pick combo 01"></button>
+          <button class="combo-hit" id="hit2" type="button" aria-label="Pick combo 02"></button>
+        </div>
+
+        <!-- CTA · go shopping -->
+        <div class="g g-d cta is-disabled" id="cta">
+          <svg class="cta-svg" width="890" height="250" viewBox="0 0 890 250">
+            <defs><clipPath id="cta-clip"><polygon points="23.68,14 880,30 880,236 8,236"/></clipPath></defs>
+            <polygon class="bg" points="23.68,14 880,30 880,236 8,236"/>
+          </svg>
+          <div class="cta-speed" id="cta-speed"></div>
+          <svg class="cta-svg line" width="890" height="250" viewBox="0 0 890 250"><polygon points="23.68,14 880,30 880,236 8,236"/></svg>
+          <div class="tag tag-next">NEXT ▸ EP.2 SHOP</div>
+          <div class="cta-word">GO SHOPPING</div>
+          <div class="cta-hint" id="cta-hint">Pick a combo above to continue</div>
+          <svg class="cta-basket" viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+            <path transform="translate(32 70)" d="M3.84 .16C8.18-.14 15.06.08 19.61.08H48.98L70.27.07C73.92.07 79.72-.11 83.08.38 84.55 1.62 85.72 3.28 85.73 5.29 85.73 6.73 85.14 8.12 84.12 9.14 82.87 10.35 81.51 10.5 79.89 10.45 79.14 13.34 78.95 16.49 78.31 19.43 77.13 24.85 76.71 30.35 75.41 35.75 75.15 37.13 74.9 39.43 74.11 40.52 71.91 43.53 65.82 42.79 62.48 42.79H47.4L26.7 42.8C23.14 42.8 19.51 42.9 15.95 42.71 13.54 42.58 11.77 41.45 11.06 39.13 9.61 34.44 9.17 29.69 8.32 24.9 7.46 20.08 6.67 15.34 5.93 10.49 4.71 10.52 3.54 10.57 2.46 9.87-1.24 7.48-.75 1.12 3.84.16ZM48.28 31.56C49.42 33.17 49.82 33.59 51.82 33.5 52.58 32.81 53.09 32.34 53.69 31.47 53.83 29.17 53.76 26.66 53.76 24.34V12.54C52.52 11.42 52.3 11.07 50.73 10.51 47.73 12.34 48.22 13.11 48.25 16.46 48.31 21.47 48.12 26.57 48.28 31.56ZM32.22 12.57C31.9 18.6 32.06 25.16 32.3 31.21 32.36 32.73 33.78 33.33 35.12 33.58 36.24 33.43 37.5 32.08 37.52 30.97 37.6 24.89 37.73 18.51 37.55 12.45 36.68 11.58 36.13 10.96 34.94 10.54 33.58 11.12 33.19 11.36 32.22 12.57ZM22.8 31.35C22.06 25.15 22.05 18.54 21.27 12.34 21.1 10.96 19.13 10.42 17.87 10.56 16.95 10.82 16.71 11.48 16.25 12.31L16.16 12.47C16.17 16.24 16.62 20.52 16.89 24.32 17.01 26.1 17.24 30.06 17.57 31.65 18.54 32.46 19.53 33.66 20.85 33.44 21.54 32.76 22.22 32.13 22.8 31.35ZM65.67 33.54C66.62 33.11 67.62 32.35 68.43 31.69 68.96 25.9 69.2 20.05 69.66 14.25 69.84 12.08 69.24 11.13 67.03 10.7L65.39 11.17C65.11 11.55 64.69 12.12 64.6 12.57 64.12 15.1 64.1 17.89 63.85 20.45 63.48 24.26 63.11 27.84 62.95 31.67 63.67 32.54 64.5 33.37 65.67 33.54Z"/>
+            <path transform="translate(43 37)" d="M27.36.11C30.08.1 39.22-.34 41.3.61 42.3 1.06 42.78 1.93 43.15 2.91 46.66 3.07 51.62 2.7 54.74 4.07 59.35 6.08 60.4 10.88 61.44 15.3 62.08 17.95 62.67 20.61 63.2 23.29 63.57 25.13 64.11 28.32 64.75 29.97 63.22 29.87 60.66 29.84 59.16 30.01 58.71 26.18 57.47 22.69 56.78 19.17 54.56 7.76 54.48 8.4 43.33 8.56 42.93 9.22 42.57 9.92 42.2 10.59 40.53 11.17 39.08 11.05 37.33 11.04 34.64 11.05 24.29 11.51 22.53 10.51 21.83 10.11 21.65 9.23 21.43 8.51 18.67 8.55 13.73 8.04 11.5 9.32 8.89 10.81 8.42 16.81 7.73 19.51 6.83 23.02 5.96 26.59 5.33 30.13 3.53 30.03 1.8 29.91 0 30.11 1.09 24.31 2.4 18.46 3.7 12.78 5.69 4.09 10.54 2.59 18.74 3.01 19.28 3.04 21.02 3.07 21.47 2.82 21.75 1.52 22.22 1.34 23.24.4 24.51.13 26.03.14 27.36.11Z"/>
+          </svg>
+          <button class="cta-hit" id="cta-hit" type="button" aria-label="Go shopping" disabled></button>
+        </div>
+
+        <!-- Speech bubble -->
+        <div class="g g-e bubble-wrap" id="bubble-wrap">
+          <svg class="bubble-tail" width="1440" height="900" viewBox="0 0 1440 900"><path id="tail-path"/></svg>
+          <div class="bubble" id="bubble"><p id="bubble-text"></p></div>
+        </div>
+
+        <!-- pager -->
+        <button class="g g-e pager-btn prev" id="pager-prev" type="button" aria-label="Previous character">
+          <svg width="60" height="60" viewBox="0 0 60 60"><path d="M34 16 L22 30 L34 44"/></svg>
+        </button>
+        <button class="g g-e pager-btn next" id="pager-next" type="button" aria-label="Next character">
+          <svg width="60" height="60" viewBox="0 0 60 60"><path d="M26 16 L38 30 L26 44"/></svg>
+        </button>
+        <div class="g g-e pager-pill" id="pager-pill">
+          <b id="pager-num">01</b>
+          <span class="dots"><i></i><i></i><i></i><i></i></span>
+          <em>/ 04</em>
+        </div>
+        </div><!-- /.frame -->
+
+        <div class="toast" id="toast">EP.2 · SHOP is coming soon!</div>
+      </section>
+
+
+      <!-- ============ EP.2 · SHOP (first-person shelf) ============ -->
+      <!-- ============ EP.1½ · CHAT — webtoon panels: who wants Mark's Meal? (MIX 01) ============ -->
+      <section class="screen screen-chat" id="screen-chat" aria-label="The plan">
+        <button class="btn-back" id="chat-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.2</b>PLAN</span>
+        </nav>
+        <div class="frame">
+          <div class="narration chat-tag" id="chat-tag"></div>
+          <div class="chat-panels" id="chat-panels"></div>
+          <div class="checkout make-cta chat-cta is-disabled" id="chat-cta">
+            <svg class="checkout-svg" width="290" height="160" viewBox="0 0 290 160">
+              <polygon class="sh" points="18,14 286,20 286,156 6,156"/>
+              <polygon class="bg" points="12,8 280,14 280,150 0,150"/>
+            </svg>
+            <svg class="checkout-svg ln" width="290" height="160" viewBox="0 0 290 160"><polygon points="12,8 280,14 280,150 0,150"/></svg>
+            <div class="checkout-word" id="chat-word">NEXT ➜</div>
+            <div class="checkout-hint" id="chat-hint">…</div>
+            <button class="checkout-hit" id="chat-hit" type="button" aria-label="Next" disabled></button>
+          </div>
+          <div class="shop-fx" id="chat-fx" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="screen screen-shop" id="screen-shop" aria-label="Shop the shelf">
+        <button class="btn-back" id="shop-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.2</b>SHOP</span>
+        </nav>
+
+        <div class="frame">
+          <!-- shelf panel -->
+          <div class="sg shelf-panel" style="--d:0s">
+            <svg class="shelf-shadow" width="1010" height="746" viewBox="0 0 1010 746"><polygon points="7,8 1007,8 975,744 7,744"/></svg>
+            <div class="shelf-view" id="shelf-view">
+              <img class="shelf-img" id="shelf-img" alt="A convenience store shelf, seen first-person">
+              <img class="shelf-img shelf-img-open" id="shelf-img-open" alt="">
+              <div class="shelf-dim" id="shelf-dim"></div><img class="shelf-guest" id="shelf-guest" alt="">
+              <div class="shelf-hots" id="shelf-hots"><!-- glowing products from js --></div>
+            </div>
+            <svg class="shelf-line" width="1000" height="736" viewBox="0 0 1000 736"><polygon points="2,2 997.8,2 966.2,734 2,734"/></svg>
+            <div class="narration shelf-mission" id="shelf-mission"></div>
+          </div>
+
+          <!-- kid + speech bubble -->
+          <div class="sg kid-panel" id="kid-panel" style="--d:.55s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" src="img/char_sweet.png" alt=""></div>
+          </div>
+          <div class="sg shop-talk" id="shop-talk" style="--d:.9s">
+            <div class="shop-bubble" id="shop-bubble"><img src="img/sweet_kid/bubbles/말풍선1_blank.png" alt=""><p id="shop-line"></p></div>
+          </div>
+
+          <!-- basket panel -->
+          <div class="sg basket-panel" style="--d:.3s">
+            <svg class="basket-panel-svg" width="352" height="530" viewBox="0 0 352 530">
+              <polygon class="sh" points="20,6 348,6 348,511 6,526"/>
+              <polygon class="bg" points="14,0 342,0 342,505 0,520"/>
+              <polygon class="ln" points="14,0 342,0 342,505 0,520"/>
+            </svg>
+            <div class="tag basket-tag">MY BASKET</div>
+            <div class="basket-count"><b id="basket-count">0</b>/<span id="basket-total">2</span></div>
+
+            <div class="basket" id="basket">
+              <img class="basket-img basket-back" src="img/sweet_kid/common/bascket.png" alt="">
+              <div class="basket-items" id="basket-items"></div>
+              <img class="basket-img basket-front" src="img/sweet_kid/common/bascket.png" alt="">
+              <img class="basket-img basket-handle-l" src="img/sweet_kid/common/bascket.png" alt="">
+              <img class="basket-img basket-handle-r" src="img/sweet_kid/common/bascket.png" alt="">
+            </div>
+          </div>
+
+          <!-- checkout CTA -->
+          <div class="sg checkout is-disabled" id="checkout" style="--d:.45s">
+            <svg class="checkout-svg" width="390" height="214" viewBox="0 0 390 214">
+              <polygon class="sh" points="20,16 386,24 386,210 6,210"/>
+              <polygon class="bg" points="14,10 380,18 380,204 0,204"/>
+            </svg>
+            <div class="checkout-speed" id="checkout-speed"></div>
+            <svg class="checkout-svg ln" width="390" height="214" viewBox="0 0 390 214"><polygon points="14,10 380,18 380,204 0,204"/></svg>
+            <div class="checkout-word" id="checkout-word">GRAB AN<br>ICE CUP</div>
+            <div class="checkout-hint" id="checkout-hint">Fill your basket first</div>
+            <button class="checkout-hit" id="checkout-hit" type="button" aria-label="Next step" disabled></button>
+          </div>
+
+          <div class="shop-fx" id="shop-fx" aria-hidden="true"></div>
+        </div><!-- /.frame -->
+      </section>
+
+      <!-- ============ EP.3 · PAY (checkout counter) ============ -->
+      <section class="screen screen-pay" id="screen-pay" aria-label="Pay at the counter">
+        <button class="btn-back" id="pay-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.3</b>PAY</span>
+        </nav>
+
+        <div class="frame">
+          <!-- counter panel -->
+          <div class="pg shelf-panel pay-panel" style="--d:0s">
+            <svg class="shelf-shadow" width="1010" height="746" viewBox="0 0 1010 746"><polygon points="7,8 1007,8 975,744 7,744"/></svg>
+            <div class="shelf-view" id="pay-view">
+              <img class="shelf-img pay-img" id="pay-img" alt="The convenience store counter with a clerk, a barcode scanner and a card reader">
+              <div class="pos-screen" id="pos-screen"><b>TOTAL</b><span id="pos-total">₩0</span></div>
+              <div class="scan-beam" id="scan-beam"></div>
+              <div class="term-glow" id="term-glow"></div>
+              <div class="counter-items" id="counter-items"></div>
+            </div>
+            <svg class="shelf-line" width="1000" height="736" viewBox="0 0 1000 736"><polygon points="2,2 997.8,2 966.2,734 2,734"/></svg>
+            <div class="narration shelf-mission" id="pay-mission">MISSION · PAY WITH MOM’S CARD</div>
+          </div>
+
+          <!-- clerk speech: 말풍선3, to the clerk's right, tail pointing back at the clerk -->
+          <div class="pg clerk-talk" id="clerk-talk" style="--d:.7s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선3.png" alt=""><p id="clerk-line"></p></div>
+          </div>
+
+          <!-- kid -->
+          <div class="pg kid-panel" id="pay-kid-panel" style="--d:.45s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" id="pay-kid" src="img/char_sweet.png" alt=""></div>
+          </div>
+          <div class="pg kid-talk" id="kid-talk" style="--d:.9s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선1_blank.png" alt=""><p id="kid-line"></p></div>
+          </div>
+
+          <!-- mom's card -->
+          <button class="pg mom-card" id="mom-card" type="button" style="--d:1.1s" aria-label="Pay with mom's card" disabled>
+            <img class="card-photo" id="card-photo" alt="">
+            <span class="card-chip"></span>
+            <span class="card-brand">C:US PAY</span>
+            <span class="card-name" id="card-name">MOM’S CARD</span>
+            <span class="card-num">**** **** **** <b id="card-digits">0711</b></span>
+            <span class="card-tag">TAP TO PAY</span>
+          </button>
+
+          <!-- receipt -->
+          <div class="pg receipt" style="--d:.25s">
+            <div class="receipt-paper">
+              <div class="receipt-head"><b><span class="c">C:</span><span class="u">US</span></b><span>RECEIPT</span></div>
+              <ul class="receipt-list" id="receipt-list"></ul>
+              <div class="receipt-total"><span>TOTAL</span><b id="receipt-total">₩0</b></div>
+              <div class="receipt-pay" id="receipt-pay">Waiting for payment…</div>
+              <div class="receipt-stamp" id="receipt-stamp">PAID</div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="pg checkout pay-cta is-disabled" id="pay-cta" style="--d:.4s">
+            <svg class="checkout-svg" width="390" height="214" viewBox="0 0 390 214">
+              <polygon class="sh" points="20,16 386,24 386,210 6,210"/>
+              <polygon class="bg" points="14,10 380,18 380,204 0,204"/>
+            </svg>
+            <svg class="checkout-svg ln" width="390" height="214" viewBox="0 0 390 214"><polygon points="14,10 380,18 380,204 0,204"/></svg>
+            <div class="checkout-word" id="pay-word">PAY WITH<br>MOM’S CARD</div>
+            <div class="checkout-hint" id="pay-hint">Scanning your items…</div>
+            <button class="checkout-hit" id="pay-hit" type="button" aria-label="Pay" disabled></button>
+          </div>
+
+          <button class="pay-skip" id="pay-skip" type="button" disabled>SKIP · SCAN THE REST <span>⏩</span></button>
+          <div class="shop-fx" id="pay-fx" aria-hidden="true"></div>
+        </div><!-- /.frame -->
+      </section>
+
+      <!-- ============ EP.4 · MAKE (mix it on the window table) ============ -->
+      <section class="screen screen-make" id="screen-make" aria-label="Make the drink">
+        <button class="btn-back" id="make-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.4</b>MAKE</span>
+        </nav>
+
+        <div class="frame">
+          <div class="mg make-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view" id="make-view">
+              <img class="make-desk" id="make-desk" alt="A purple window table inside the store">
+
+              <!-- ice cup: empty → banana 2/3 (revealed from the bottom) → mixed (revealed from the top) -->
+              <div class="cup" id="cup">
+                <img class="cup-img" src="img/sweet_kid/01_banana_milk/make/얼음컵 뜯음.png" alt="A cup of ice">
+                <img class="stream-img stream-choco" id="stream-choco" src="img/sweet_kid/01_banana_milk/make/초코우유쪼르르.png" alt="">
+                <img class="cup-img cup-fill" id="cup-banana" src="img/sweet_kid/01_banana_milk/make/바나나우유2:3.png" alt="">
+                <img class="cup-img cup-fill-full" id="cup-banana-full" src="img/sweet_kid/01_banana_milk/make/바나나우유2:3.png" alt="">
+                <img class="cup-img cup-mix" id="cup-mix" src="img/sweet_kid/01_banana_milk/make/바나나 우유 추코우유 섞임.png" alt="">
+                <img class="cup-img cup-final" id="cup-final" src="img/sweet_kid/01_banana_milk/make/초코바나나우유.png" alt="Finished banana-choco milk with a lid and a purple straw">
+                <div class="cup-sparkles" id="cup-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <button class="drink drink-banana" id="drink-banana" type="button" aria-label="Open and pour the banana milk">
+                <img class="closed" src="img/sweet_kid/01_banana_milk/shop/바나나우유.png" alt="Banana milk">
+                <img class="opened" src="img/sweet_kid/01_banana_milk/make/뜯은 바나나우유.png" alt="">
+                <span class="pick-tag">TAP TO POUR</span>
+              </button>
+              <button class="drink drink-choco" id="drink-choco" type="button" aria-label="Open and pour the choco milk" disabled>
+                <img class="closed" src="img/sweet_kid/01_banana_milk/shop/초코에몽.png" alt="Choco milk">
+                <span class="pick-tag">TAP TO POUR</span>
+              </button>
+              <!-- banana stream (img/sweet_kid/01_banana_milk/make/바나나우유_쪼르르.png), above the tilted bottle, from the lower lip of its mouth -->
+              <img class="stream-img stream-banana" id="stream-banana" src="img/sweet_kid/01_banana_milk/make/바나나우유_쪼르르.png" alt="">
+              <img class="choco-pour" id="choco-pour" src="img/sweet_kid/01_banana_milk/make/초코에몽 뜯음.png" alt="">
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step" id="make-step"></div>
+          </div>
+
+          <div class="mg kid-panel make-kid-panel" id="make-kid-panel" style="--d:.4s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" id="make-kid" src="img/char_sweet.png" alt=""></div>
+          </div>
+          <div class="mg make-talk" id="make-talk" style="--d:.7s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선3.png" alt=""><p id="make-line"></p></div>
+          </div>
+
+          <div class="mg checkout make-cta is-disabled" id="make-cta" style="--d:.5s">
+            <svg class="checkout-svg" width="290" height="160" viewBox="0 0 290 160">
+              <polygon class="sh" points="18,14 286,20 286,156 6,156"/>
+              <polygon class="bg" points="12,8 280,14 280,150 0,150"/>
+            </svg>
+            <svg class="checkout-svg ln" width="290" height="160" viewBox="0 0 290 160"><polygon points="12,8 280,14 280,150 0,150"/></svg>
+            <div class="checkout-word" id="make-word">SIP IT!</div>
+            <div class="checkout-hint" id="make-hint">Mix your drink first</div>
+            <button class="checkout-hit" id="make-hit" type="button" aria-label="Sip it" disabled></button>
+          </div>
+
+          <div class="shop-fx" id="make-fx" aria-hidden="true"></div>
+        </div><!-- /.frame -->
+      </section>
+
+      <!-- ============ FINALE · SIP ============ -->
+      <section class="screen screen-sip" id="screen-sip" aria-label="First sip">
+        <div class="frame">
+          <div class="sp sip-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view sip-view" id="sip-view">
+              <img class="sip-scene" id="sip-scene" alt="Inside the convenience store, by the window table">
+              <img class="sip-kid is-on" id="sip-kid-sip" alt="The kid sipping the banana-choco milk">
+              <img class="sip-kid" id="sip-kid-freeze" alt="The kid holding his head — brain freeze">
+              <div class="sip-freeze" id="sip-freeze"></div>
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step">THE FIRST SIP</div>
+          </div>
+
+          <div class="sp sip-talk" id="sip-talk" style="--d:.6s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선1_blank.png" alt=""><p id="sip-line"></p></div>
+          </div>
+
+          <!-- verdict card -->
+          <div class="sip-card" id="sip-card">
+            <div class="sip-stamp">COMBO COMPLETE!</div>
+            <div class="sip-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+            <div class="sip-verdict" id="sip-verdict"></div>
+            <div class="sip-btns">
+              <button class="sip-btn primary" id="sip-another" type="button">TRY ANOTHER<br>CHARACTER</button>
+              <button class="sip-btn" id="sip-again" type="button">PLAY AGAIN</button>
+            </div>
+          </div>
+
+          <div class="shop-fx" id="sip-fx" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ============ EP.4 · EAT (SWEET 02 · cream bread) ============ -->
+      <section class="screen screen-eat" id="screen-eat" aria-label="Eat the cream bread">
+        <button class="btn-back" id="eat-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.4</b>EAT</span>
+        </nav>
+
+        <div class="frame">
+          <div class="eg eat-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view eat-view" id="eat-view">
+              <img class="eat-scene" id="eat-scene" alt="Inside the convenience store, by the window table">
+              <img class="eat-kid" id="eat-kid-milkbread" alt="The kid biting the milk cream bread, eyes closed, happy tears">
+              <img class="eat-kid" id="eat-kid-chocobread" alt="The kid holding the choco cream bread, starry eyes">
+              <div class="eat-dim" id="eat-dim"></div>
+              <!-- bread bags + comic insert panels are built from data.js -->
+              <div id="eat-breads"></div>
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step" id="eat-step"></div>
+          </div>
+
+          <div class="eg kid-panel eat-kid-panel" id="eat-kid-panel" style="--d:.4s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" id="eat-kid" src="img/char_sweet.png" alt=""></div>
+          </div>
+
+          <div class="eg eat-talk is-start" id="eat-talk" style="--d:.7s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/eat_line.svg" alt=""><p id="eat-line"></p></div>
+          </div>
+
+          <!-- verdict card -->
+          <div class="sip-card eat-card" id="eat-card">
+            <div class="sip-stamp">COMBO COMPLETE!</div>
+            <div class="sip-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+            <div class="sip-verdict" id="eat-verdict"></div>
+            <div class="sip-btns">
+              <button class="sip-btn primary" id="eat-another" type="button">TRY ANOTHER<br>CHARACTER</button>
+              <button class="sip-btn" id="eat-again" type="button">PLAY AGAIN</button>
+            </div>
+          </div>
+
+          <div class="shop-fx" id="eat-fx" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ============ EP.4 · COOK (FUEL 01) — tear the lid, rip & pour the two soup packets ============ -->
+      <section class="screen screen-cook" id="screen-cook" aria-label="Get the ramen ready">
+        <button class="btn-back" id="cook-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.4</b>COOK</span>
+        </nav>
+
+        <div class="frame">
+          <div class="cg make-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view" id="cook-view">
+              <img class="make-desk" id="cook-desk" alt="A purple window table inside the store">
+
+              <!-- ramen cup: closed (with a TEAR HERE line) → lid peeled; soups land on the noodles -->
+              <button class="ramen" id="ramen" type="button" aria-label="Tear open the lid">
+                <img class="ramen-img ramen-closed" id="ramen-closed" alt="Omori kimchi stew ramen cup">
+                <img class="ramen-img ramen-open" id="ramen-open" alt="">
+                <div class="ramen-tops" id="ramen-tops"></div>
+                <!-- the lid (closed art clipped to the lid) — grab its tab and pull it back -->
+                <img class="ramen-img ramen-lid" id="ramen-lid" alt="">
+                <!-- 3-minute wait: lid pressed shut with the chopsticks -->
+                <img class="ramen-img ramen-wait" id="ramen-wait" alt="">
+                <span class="lid-tab" id="lid-tab" aria-hidden="true"></span>
+                <span class="lid-hand" aria-hidden="true">✋</span>
+                <span class="tear-tag lid-tag" id="lid-tag">GRAB &amp; PULL THE LID ↑</span>
+                <span class="tear-tag water-tag" id="water-tag"><b class="wt-icon">♨</b>TAP FOR HOT WATER</span>
+                <div class="cup-steam" id="cup-steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </button>
+
+              <div class="cook-packs" id="cook-packs"></div>
+              <div class="cook-bits" id="cook-bits" aria-hidden="true"></div>
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step" id="cook-step"></div>
+          </div>
+
+          <div class="cg kid-panel make-kid-panel" id="cook-kid-panel" style="--d:.4s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" id="cook-kid" src="img/char_fuel.png" alt=""></div>
+          </div>
+          <div class="cg make-talk cook-talk" id="cook-talk" style="--d:.7s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선3.png" alt=""><p id="cook-line"></p></div>
+          </div>
+
+          <div class="cg checkout make-cta is-disabled" id="cook-cta" style="--d:.5s">
+            <svg class="checkout-svg" width="290" height="160" viewBox="0 0 290 160">
+              <polygon class="sh" points="18,14 286,20 286,156 6,156"/>
+              <polygon class="bg" points="12,8 280,14 280,150 0,150"/>
+            </svg>
+            <svg class="checkout-svg ln" width="290" height="160" viewBox="0 0 290 160"><polygon points="12,8 280,14 280,150 0,150"/></svg>
+            <div class="checkout-word" id="cook-word">ADD HOT<br>WATER</div>
+            <div class="checkout-hint" id="cook-hint">Get the soups in first</div>
+            <button class="checkout-hit" id="cook-hit" type="button" aria-label="Add hot water" disabled></button>
+          </div>
+
+          <!-- 3-minute timer + the "a little while later…" cut -->
+          <div class="cook-timer" id="cook-timer" aria-live="polite">
+            <span class="ct-label">⏱ RAMEN TIMER</span>
+            <b class="ct-digits" id="ct-digits">03:00</b>
+            <span class="ct-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="time-skip" id="time-skip" aria-hidden="true"><span id="time-skip-text">A LITTLE WHILE LATER…</span></div>
+
+          <!-- hot water: comic insert panel (built by JS, same torn-scrap style as the cream bread panels) -->
+          <div class="water-panel" id="water-panel" aria-hidden="true"></div>
+
+          <div class="shop-fx" id="cook-fx" aria-hidden="true"></div>
+        </div><!-- /.frame -->
+      </section>
+
+      <!-- ============ EP.5 · MEAL (FUEL 01) — chopsticks off the ramen, unwrap the rice ball the real way ============ -->
+      <section class="screen screen-meal" id="screen-meal" aria-label="Get ready to eat">
+        <button class="btn-back" id="meal-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.5</b>EAT</span>
+        </nav>
+
+        <div class="frame">
+          <div class="mlg make-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view" id="meal-view">
+              <img class="make-desk" id="meal-bg" alt="A table inside the convenience store">
+
+              <!-- ramen: chopsticks pinning the lid → tap → chopsticks fly off, lid flips back → cooked ramen -->
+              <button class="meal-ramen" id="meal-ramen" type="button" aria-label="Take the chopsticks off the ramen">
+                <img class="mr-img mr-done" id="mr-done" alt="">
+                <img class="mr-img mr-wait" id="mr-wait" alt="Ramen with chopsticks holding the lid">
+                <img class="mr-img mr-lid" id="mr-lid" alt="">
+                <img class="mr-img mr-sticks" id="mr-sticks" alt="">
+                <div class="cup-steam mr-steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="tear-tag mr-tag">🥢 TAP THE CHOPSTICKS</span>
+              </button>
+
+              <!-- rice ball: pull the centre strip down, slide the right wrapper off, then the left -->
+              <div class="onigiri" id="onigiri">
+                <div class="og-canvas">
+                  <img class="og-nori" id="og-nori" alt="">
+                  <img class="og-img og-left" id="og-left" alt="">
+                  <img class="og-img og-right" id="og-right" alt="">
+                  <img class="og-img og-strip" id="og-strip" alt="">
+                </div>
+                <span class="og-tab" id="og-tab" aria-hidden="true">4</span>
+                <button class="og-hit og-hit-strip" id="og-hit-strip" type="button" aria-label="Pull the centre strip down"></button>
+                <button class="og-hit og-hit-right" id="og-hit-right" type="button" aria-label="Slide the right wrapper off"></button>
+                <button class="og-hit og-hit-left" id="og-hit-left" type="button" aria-label="Slide the left wrapper off"></button>
+                <span class="tear-tag og-tag" id="og-tag"></span>
+              </div>
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step" id="meal-step"></div>
+          </div>
+
+          <div class="mlg kid-panel make-kid-panel" id="meal-kid-panel" style="--d:.4s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" id="meal-kid" src="img/char_fuel.png" alt=""></div>
+          </div>
+          <div class="mlg make-talk cook-talk meal-talk" id="meal-talk" style="--d:.7s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선3.png" alt=""><p id="meal-line"></p></div>
+          </div>
+
+          <div class="mlg checkout make-cta is-disabled" id="meal-cta" style="--d:.5s">
+            <svg class="checkout-svg" width="290" height="160" viewBox="0 0 290 160">
+              <polygon class="sh" points="18,14 286,20 286,156 6,156"/>
+              <polygon class="bg" points="12,8 280,14 280,150 0,150"/>
+            </svg>
+            <svg class="checkout-svg ln" width="290" height="160" viewBox="0 0 290 160"><polygon points="12,8 280,14 280,150 0,150"/></svg>
+            <div class="checkout-word" id="meal-word">DIG IN!</div>
+            <div class="checkout-hint" id="meal-hint">Open everything first</div>
+            <button class="checkout-hit" id="meal-hit" type="button" aria-label="Dig in" disabled></button>
+          </div>
+
+          <div class="shop-fx" id="meal-fx" aria-hidden="true"></div>
+        </div><!-- /.frame -->
+      </section>
+
+      <!-- ============ EP.6 · BREAK (FUEL 01) — mukbang, a humming kid, a memory, then… 3:30?! ============ -->
+      <!-- ============ EP.4 · COOK (MIX 01) — Mark's Meal on the window table ============ -->
+      <section class="screen screen-mixcook" id="screen-mixcook" aria-label="Make Mark's Meal">
+        <button class="btn-back" id="mc-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.4</b>COOK</span>
+        </nav>
+        <div class="frame">
+          <div class="mcg make-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view" id="mc-view">
+              <img class="make-desk" id="mc-desk" alt="The window table inside the store">
+              <div class="mc-items" id="mc-items"></div>
+              <div class="mc-swirl" id="mc-swirl" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 30 A70 70 0 1 1 38 136" /><path d="M30 120 l8 18 l18 -8" /><path d="M100 62 A38 38 0 1 0 136 112" /></svg></div>
+              <div class="mc-bits" id="mc-bits" aria-hidden="true"></div>
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step" id="mc-step"></div>
+          </div>
+
+          <div class="mcg kid-panel make-kid-panel" id="mc-kid-panel" style="--d:.4s">
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="sh" points="10.6,20 43.0,12 77.8,18 121.0,10 164.2,17 205.0,11 244.6,18 242.2,78 245.8,148 241.0,222 199.0,216 157.0,224 109.0,217 64.6,225 25.0,218 9.4,224 13.0,158 8.2,88"/></svg>
+            <div class="kid-panel-bg"></div>
+            <svg class="kid-panel-svg" width="250" height="230" viewBox="0 0 250 230"><polygon class="ln" points="3.6,12 36.0,4 70.8,10 114.0,2 157.2,9 198.0,3 237.6,10 235.2,70 238.8,140 234.0,214 192.0,208 150.0,216 102.0,209 57.6,217 18.0,210 2.4,216 6.0,150 1.2,80"/></svg>
+            <div class="kid-clip"><img class="shop-kid" id="mc-kid" alt=""></div>
+          </div>
+          <div class="mcg make-talk mc-talk" id="mc-talk" style="--d:.7s">
+            <div class="talk-bubble"><img src="img/sweet_kid/bubbles/말풍선3.png" alt=""><p id="mc-line"></p></div>
+          </div>
+
+          <div class="cook-timer mc-timer" id="mc-timer"><span class="ct-label">⏱ RAMEN TIMER</span><b class="ct-digits" id="mc-digits">03:00</b><span class="ct-dots"><i></i><i></i><i></i></span></div>
+          <div class="time-skip" id="mc-skip" aria-hidden="true"><span>A LITTLE WHILE LATER…</span></div>
+
+          <div class="mcg checkout make-cta is-disabled" id="mc-cta" style="--d:.5s">
+            <svg class="checkout-svg" width="290" height="160" viewBox="0 0 290 160">
+              <polygon class="sh" points="18,14 286,20 286,156 6,156"/>
+              <polygon class="bg" points="12,8 280,14 280,150 0,150"/>
+            </svg>
+            <svg class="checkout-svg ln" width="290" height="160" viewBox="0 0 290 160"><polygon points="12,8 280,14 280,150 0,150"/></svg>
+            <div class="checkout-word" id="mc-word">LET’S<br>EAT!</div>
+            <div class="checkout-hint" id="mc-hint">Finish cooking first</div>
+            <button class="checkout-hit" id="mc-hit" type="button" aria-label="Let's eat" disabled></button>
+          </div>
+          <!-- MUKBANG: one speech bubble that hops between the three girls -->
+          <div class="mc-eat-bubble" id="mc-eat-bubble"><img src="img/sweet_kid/bubbles/talk_down.svg" alt=""><p id="mc-eat-line"></p></div>
+          <!-- DESSERT: friend 2 builds a Bbangtoa-Crunky in a webtoon panel (drag the chocolate in, press, close) -->
+          <div class="bt-panel" id="bt-panel" aria-hidden="true">
+            <div class="bt-sh"></div>
+            <div class="bt-clip">
+              <img class="bt-bg" id="bt-bg" alt="">
+              <div class="bt-lines"></div>
+              <img class="bt-girl" id="bt-girl" alt="">
+              <div class="bt-work" id="bt-work">
+                <div class="bt-ice" id="bt-ice"><img id="bt-ice-img" alt="Bbangtoa"><span class="bt-tag" id="bt-tag"></span></div>
+                <img class="bt-choco" id="bt-choco" alt="Crunky chocolate">
+                <div class="bt-meter" id="bt-meter"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <svg class="bt-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="1,3 18,0.6 40,2.4 62,0 82,2 99.4,0.8 98,34 100,66 98.4,99 76,97.2 52,100 30,97.6 8,99.6 0,70 1.8,40"/></svg>
+            <div class="bt-bubble" id="bt-bubble"><img src="img/sweet_kid/bubbles/talk_down.svg" alt=""><p id="bt-line"></p></div>
+          </div>
+          <div class="mc-gossip" id="mc-gossip"></div>
+          <div class="story-end mc-end" id="mc-end">
+            <b class="end-title">COMBO COMPLETE!</b>
+            <span class="end-sub" id="mc-verdict"></span>
+            <div class="end-btns">
+              <button class="end-btn" id="mc-another" type="button">TRY ANOTHER CHARACTER</button>
+              <button class="end-btn ghost" id="mc-again" type="button">PLAY AGAIN</button>
+            </div>
+          </div>
+          <div class="shop-fx" id="mc-fx" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="screen screen-story" id="screen-story" aria-label="Eating at the store">
+        <button class="btn-back" id="story-back" type="button">← BACK</button>
+        <nav class="ep-progress" aria-label="Current episode">
+          <span class="ep-tab is-on"><b>EP.6</b>BREAK</span>
+        </nav>
+
+        <div class="frame">
+          <div class="stg make-panel story-panel" style="--d:0s">
+            <svg class="make-shadow" width="1370" height="746" viewBox="0 0 1370 746"><polygon points="7,8 1367,8 1343,744 7,744"/></svg>
+            <div class="make-view story-view" id="story-view">
+              <img class="story-scene is-on" id="story-scene-a" alt="">
+              <img class="story-scene" id="story-scene-b" alt="">
+              <div class="story-dim" id="story-dim"></div>
+              <!-- humming from off-screen right -->
+              <div class="story-hum" id="story-hum" aria-hidden="true">
+                <span class="hn n1">♪</span><span class="hn n2">♫</span><span class="hn n3">♪</span><span class="hn n4">♪</span>
+                <b class="hum-word">HMM-HMM~♪</b><b class="hum-word w2">LA-LA~</b>
+              </div>
+            </div>
+            <svg class="make-line" width="1360" height="736" viewBox="0 0 1360 736"><polygon points="2,2 1357.8,2 1334.2,734 2,734"/></svg>
+            <div class="narration make-step" id="story-step"></div>
+          </div>
+
+          <!-- comic insert panels (torn scraps) -->
+          <div class="story-cut cut-kid" id="cut-kid" aria-hidden="true">
+            <div class="cut-clip"><img class="cut-bg" id="cut-kid-bg" alt=""><img class="cut-art" id="cut-kid-art" alt=""></div>
+            <svg class="cut-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="1,4 15,0.8 33,3.4 51,0 66,2.8 85,0.4 99.2,3.6 97.2,34 100,62 97.8,98.4 80,95 59,99.8 39.5,96 21,99.2 2.5,95.6 0,69 2.2,38"/></svg>
+            <b class="cut-sfx">♪ HUMMM~</b><b class="cut-sfx s2">♫ HEHE!</b>
+          </div>
+          <div class="story-cut cut-memory" id="cut-memory" aria-hidden="true">
+            <div class="cut-clip"><img class="cut-bg" id="cut-memory-bg" alt=""><img class="cut-art" id="cut-memory-art" alt=""></div>
+            <svg class="cut-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="2.5,1 18.5,3.8 36.5,0.6 55.5,3 72.5,0 88,2.5 100,0.8 98,30 99.8,66 97,96.6 81.5,100 62.5,95.6 43,99.2 24,95.2 6,99.6 0,74 2.8,48 0,14"/></svg>
+            <div class="talk-bubble memory-bubble"><img src="img/sweet_kid/bubbles/think.svg?v=2" alt=""><p id="memory-line"></p></div>
+            <b class="cut-sfx heh">heh.</b>
+          </div>
+
+          <!-- 헉: hair + phone cut out, drawn in front of the shout bubble -->
+          <div class="story-front" id="story-front" aria-hidden="true"><img id="story-front-img" alt=""></div>
+
+          <div class="stg story-talk" id="story-talk" style="--d:.6s">
+            <div class="talk-bubble story-bubble" id="story-bubble"><img src="img/sweet_kid/bubbles/eat_line.svg" alt=""><p id="story-line"></p></div>
+          </div>
+
+          <!-- NEXT: the usual bottom-right CTA advances the story -->
+          <div class="stg checkout make-cta story-cta is-disabled" id="story-cta" style="--d:.5s">
+            <svg class="checkout-svg" width="290" height="160" viewBox="0 0 290 160">
+              <polygon class="sh" points="18,14 286,20 286,156 6,156"/>
+              <polygon class="bg" points="12,8 280,14 280,150 0,150"/>
+            </svg>
+            <svg class="checkout-svg ln" width="290" height="160" viewBox="0 0 290 160"><polygon points="12,8 280,14 280,150 0,150"/></svg>
+            <div class="checkout-word" id="story-word">NEXT ➜</div>
+            <div class="checkout-hint" id="story-hint">…</div>
+            <button class="checkout-hit" id="story-hit" type="button" aria-label="Next" disabled></button>
+          </div>
+
+          <div class="story-end" id="story-end">
+            <b class="end-title">THE END</b>
+            <span class="end-sub" id="story-verdict"></span>
+            <div class="end-btns">
+              <button class="end-btn" id="story-another" type="button">TRY ANOTHER CHARACTER</button>
+              <button class="end-btn ghost" id="story-again" type="button">PLAY AGAIN</button>
+            </div>
+          </div>
+
+          <div class="shop-fx" id="story-fx" aria-hidden="true"></div>
+        </div><!-- /.frame -->
+      </section>
+
+      <!-- store-door transition (start → character select) -->
+      <div class="door-fx" id="door-fx" aria-hidden="true">
+        <div class="door door-l"><span class="door-band"></span><span class="door-handle"></span></div>
+        <div class="door door-r"><span class="door-band"></span><span class="door-handle"></span><span class="door-logo"><b>C:</b>US</span></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-full btn-mute" id="btn-mute" type="button" aria-label="Mute music" title="Music on / off (M)">
+    <svg class="ic-on" viewBox="0 0 24 24" width="20" height="20"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    <svg class="ic-off" viewBox="0 0 24 24" width="20" height="20"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+  </button>
+  <button class="btn-full" id="btn-full" type="button" aria-label="Toggle full screen" title="Full screen (F)">
+    <svg class="ic-enter" viewBox="0 0 24 24" width="20" height="20"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+    <svg class="ic-exit" viewBox="0 0 24 24" width="20" height="20"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+  </button>
+
+  <script src="js/data.js?v=203"></script>
+  <script src="js/app.js?v=203"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 133" preserveAspectRatio="none">
+  <!-- vector redraw of the C_US round bubble (tail bottom-right) so it stays crisp at any size -->
+  <path d="M58 1.3H161C193 1.3 218.3 30 218.3 66C218.3 82 213 96 204.5 108C206.5 116 211.5 124 219.5 129.2C210 129 201 123.5 194.5 115.5C185 124 173 129.8 160 129.8H58C26 129.8 1.2 100 1.2 66C1.2 31 26 1.3 58 1.3Z"
+        fill="#fff" stroke="#1B1530" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>
