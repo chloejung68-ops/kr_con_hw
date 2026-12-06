@@ -48,6 +48,9 @@ Figma 디자인(webtoon v2 시작·캐릭터 선택 + v3 만화 칸 상세)을 H
    - 이미지: `img/여중딩/` (1·2·3.png, 마크정식/, 디저트/), 계산대는 초등학생 것 재사용
    - 테스트용 바로가기: `index.html#mix`(대화), `#mixshop`, `#mixpay`, `#mixcook`
 
+10. **TRY IT FOR REAL** (모든 엔딩 공통) — SWEET 01·02 콤보 카드, MIX 01 COMBO COMPLETE, FUEL 01 THE END에 `🛒 TRY IT FOR REAL ↗` 버튼 → 웹툰 카드 팝업(`#real-panel`)에 이번 판에서 산 물건(영어 이름 + 한국어 이름 + ₩ 가격, 합계)이 뜨고, `FIND A KOREAN CONVENIENCE STORE` / `FIND A KOREAN GROCERY STORE` 버튼이 새 탭으로 Google 지도 검색을 엶 (Esc·X·바깥 클릭으로 닫기)
+   - 한국어 이름은 `js/data.js` 각 콤보 `pay.ko`, 가격은 `pay.prices`
+
 ## 폴더
 ```
 kr_con_hw/

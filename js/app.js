@@ -46,6 +46,8 @@
   };
   let current = 'start';
   function show(name) {
+    const rp = document.getElementById('real-panel');   // switching screens always closes TRY IT FOR REAL
+    if (rp) { rp.classList.remove('is-on'); rp.setAttribute('aria-hidden', 'true'); }
     if (name === current) return;
     screens[current].classList.remove('is-active');
     screens[name].classList.add('is-active');
@@ -3115,6 +3117,45 @@
     show('start');
   });
   $('#mc-back').addEventListener('click', () => { mc.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); show('pay'); });
+
+  // TRY IT FOR REAL — after a combo: this run's shopping list (English + Korean pack name + ₩ price) and two
+  // Google Maps searches (Korean convenience store / Korean grocery store) that open near wherever the player is
+  const realEl = $('#real-panel');
+  function realItems() {
+    const d = shop.data; if (!d) return [];
+    const cfg = d.pay || {}, ko = cfg.ko || {}, prices = cfg.prices || {};
+    const all = d.stages.flatMap(st => st.items);
+    const list = (pay.data === d && pay.items && pay.items.length) ? pay.items
+      : (shop.got.size ? all.filter(it => shop.got.has(it.id)) : all);
+    const seen = new Set(), extra = cfg.interrupt ? [cfg.interrupt.add] : [];   // the snuck-in Crunky is always part of the haul
+    return list.concat(extra).filter(it => !seen.has(it.id) && seen.add(it.id)).map(it => ({
+      img: it.img, name: it.name, ko: ko[it.id] || '',
+      price: prices[it.id] || (cfg.interrupt && cfg.interrupt.add.id === it.id ? cfg.interrupt.add.price : 0)
+    }));
+  }
+  function openReal() {
+    const items = realItems(), ul = $('#real-list');
+    ul.innerHTML = '';
+    items.forEach(it => {
+      const li = document.createElement('li');
+      li.innerHTML = '<img alt=""><span class="rl-name"><b></b><i lang="ko"></i></span><b class="rl-price"></b>';
+      li.querySelector('img').src = it.img;
+      li.querySelector('.rl-name b').textContent = it.name;
+      li.querySelector('.rl-name i').textContent = it.ko;
+      li.querySelector('.rl-price').textContent = it.price ? won(it.price) : '';
+      ul.appendChild(li);
+    });
+    ul.classList.toggle('is-long', items.length > 5);
+    $('#real-total').textContent = won(items.reduce((n, it) => n + it.price, 0));
+    realEl.setAttribute('aria-hidden', 'false');
+    realEl.classList.remove('is-on'); void realEl.offsetWidth; realEl.classList.add('is-on');
+    try { panelPop(); } catch (e) { /* no audio */ }
+    setTimeout(() => realEl.querySelector('.real-close').focus(), 50);
+  }
+  function closeReal() { realEl.classList.remove('is-on'); realEl.setAttribute('aria-hidden', 'true'); }
+  document.querySelectorAll('[data-real-open]').forEach(b => b.addEventListener('click', openReal));
+  realEl.querySelectorAll('[data-real-close]').forEach(b => b.addEventListener('click', closeReal));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && realEl.classList.contains('is-on')) closeReal(); });
 
   // quick jump for testing: index.html#shop or index.html#pay (SWEET · combo 01)
   (function devJump() {

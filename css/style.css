@@ -2269,3 +2269,55 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* ---- class-project note on the start screen (makes it clear nothing here is real) ---- */
 .start-note { position: absolute; left: 50%; bottom: 10px; z-index: 6; transform: translateX(-50%); margin: 0; padding: 5px 14px; white-space: nowrap;
   background: rgba(27,21,48,.72); color: #fff; border-radius: 999px; font: 600 13px/1.2 var(--f-body); letter-spacing: .01em; pointer-events: none; }
+
+/* ==========================================================
+   TRY IT FOR REAL — off-screen step after every combo: the run's shopping list + map searches
+   ========================================================== */
+.real-open { display: block; width: 100%; margin-top: 14px; padding: 11px 12px 9px; cursor: pointer;
+  background: var(--ink); color: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 5px 0 rgba(27,21,48,.35);
+  font: 400 19px/1 var(--f-display); letter-spacing: .03em; text-align: center;
+  transition: transform .15s var(--spring), box-shadow .15s var(--spring); }
+.real-open span { display: inline-block; margin-left: 2px; }
+.real-open:hover { transform: translate(-2px, -3px); box-shadow: 6px 8px 0 rgba(27,21,48,.35); }
+.real-open:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 rgba(27,21,48,.35); }
+.real-open.on-dark { margin-top: 0; background: var(--white); color: var(--ink); border-color: var(--white); box-shadow: none; font-size: 18px; }
+.real-open.on-dark:hover { background: var(--yellow); border-color: var(--yellow); transform: none; }
+
+.real-fx { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s linear .2s; }
+.real-fx.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .2s, visibility 0s; }
+.real-dim { position: absolute; inset: 0; background: rgba(27,21,48,.55); cursor: pointer; }
+.real-card { position: relative; width: 660px; padding: 34px 38px 26px; background: var(--white); border: 5px solid var(--ink); box-shadow: 12px 13px 0 var(--ink);
+  transform: translateY(50px) rotate(4deg) scale(.85); }
+.real-fx.is-on .real-card { transform: rotate(-1deg); transition: transform .5s var(--bouncy); }
+.real-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, rgba(255,203,5,.45) 1.6px, transparent 2px) 0 0 / 14px 14px;
+  -webkit-mask: linear-gradient(135deg, #000 0, transparent 38%); mask: linear-gradient(135deg, #000 0, transparent 38%); }
+.real-tag { position: absolute; left: -12px; top: -20px; padding: 7px 14px 6px; background: var(--yellow); border: 3px solid var(--ink);
+  font: 800 13px/1 var(--f-body); letter-spacing: .08em; transform: rotate(-3deg); }
+.real-close { position: absolute; right: 10px; top: 8px; width: 40px; height: 40px; border: 0; background: none; font: 700 24px/1 var(--f-body); color: var(--ink); cursor: pointer; }
+.real-close:hover { color: var(--accent, #6a3fd6); }
+.real-title { margin: 0; font: 400 46px/1 var(--f-display); letter-spacing: .02em; color: var(--ink); }
+.real-lead { margin: 8px 0 14px; font: 700 17px/1.35 var(--f-comic); color: var(--ink); }
+.real-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.real-list li { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 14px; padding: 8px 2px; border-bottom: 2px dashed rgba(27,21,48,.25); }
+.real-list img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(2px 3px 0 rgba(27,21,48,.2)); }
+.real-list .rl-name b { display: block; font: 800 17px/1.15 var(--f-body); }
+.real-list .rl-name i { display: block; margin-top: 2px; font: 500 15px/1.2 var(--f-body); font-style: normal; color: #5b5470; }
+.real-list .rl-price { font: 900 17px/1 var(--f-body); }
+.real-list.is-long { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.real-list.is-long li { grid-template-columns: 42px 1fr auto; gap: 10px; padding: 6px 0; }
+.real-list.is-long img { width: 42px; height: 42px; }
+.real-list.is-long .rl-name b { font-size: 14px; }
+.real-list.is-long .rl-name i { font-size: 13px; }
+.real-list.is-long .rl-price { font-size: 14px; }
+.real-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; font: 800 13px/1 var(--f-body); letter-spacing: .08em; }
+.real-total b { font: 900 24px/1 var(--f-body); letter-spacing: 0; }
+.real-btns { display: flex; gap: 14px; margin-top: 18px; }
+.real-btn { flex: 1; display: block; padding: 13px 10px 11px; text-align: center; text-decoration: none; color: var(--ink);
+  background: var(--white); border: 3px solid var(--ink); box-shadow: 5px 6px 0 var(--ink);
+  font: 400 18px/1.1 var(--f-display); letter-spacing: .02em; transition: transform .15s var(--spring), box-shadow .15s var(--spring); }
+.real-btn.primary { background: var(--yellow); }
+.real-btn:hover { transform: translate(-2px, -3px); box-shadow: 7px 9px 0 var(--ink); }
+.real-btn:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.real-btn:focus-visible, .real-open:focus-visible, .real-close:focus-visible { outline: 3px solid #6a3fd6; outline-offset: 3px; }
+.real-note { margin: 14px 0 0; font: 500 13px/1.4 var(--f-body); color: #5b5470; }
