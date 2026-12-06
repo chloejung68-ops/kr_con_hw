@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Comic+Neue:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=206">
+  <link rel="stylesheet" href="css/style.css?v=210">
 </head>
 <body>
   <div id="viewport">
@@ -770,21 +770,15 @@
       </section>
 
 
-      <!-- TRY IT FOR REAL — after any combo: this run's shopping list + map searches for a real store nearby -->
+      <!-- TRY IT FOR REAL — after any combo: one recipe card per food (real product photos + how to make it), save as PNG -->
       <div class="real-fx" id="real-panel" aria-hidden="true">
         <div class="real-dim" data-real-close></div>
         <div class="real-card" role="dialog" aria-modal="true" aria-labelledby="real-title">
-          <span class="real-tag">FOR REAL · OFF-SCREEN</span>
           <button class="real-close" type="button" aria-label="Close" data-real-close>✕</button>
           <h2 class="real-title" id="real-title">TRY IT FOR REAL!</h2>
-          <p class="real-lead">Every snack in this run is a real thing you can buy at Korean convenience stores. Here’s your list:</p>
-          <ul class="real-list" id="real-list"></ul>
-          <div class="real-total"><span>IN KOREA, ABOUT</span><b id="real-total">₩0</b></div>
-          <div class="real-btns">
-            <a class="real-btn primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Korean%20convenience%20store">📍 FIND A KOREAN<br>CONVENIENCE STORE</a>
-            <a class="real-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Korean%20grocery%20store">🧺 FIND A KOREAN<br>GROCERY STORE</a>
-          </div>
-          <p class="real-note">Opens Google Maps in a new tab and searches near you. Outside Korea, Korean grocery stores often carry snacks like these. Show the Korean names to staff if you can’t spot them!</p>
+          <p class="real-lead">Sold at convenience stores across Korea. Save the recipe for your trip!</p>
+          <div class="real-recipes" id="real-recipes"></div>
+          <a class="real-map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Korean%20grocery%20store">Not in Korea? Find a Korean grocery store ↗</a>
         </div>
       </div>
 
@@ -805,7 +799,7 @@
     <svg class="ic-exit" viewBox="0 0 24 24" width="20" height="20"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
   </button>
 
-  <script src="js/data.js?v=206"></script>
-  <script src="js/app.js?v=206"></script>
+  <script src="js/data.js?v=210"></script>
+  <script src="js/app.js?v=210"></script>
 </body>
 </html>

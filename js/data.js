@@ -143,6 +143,10 @@ window.CUS_SHOPS = {
       counter: 'img/sweet_kid/common/계산대.png',
       prices: { banana: 1700, choco: 1500, ice: 900 },   // ₩
       ko: { banana: '바나나맛우유', choco: '초코에몽', ice: '얼음컵' },   // Korean names on the real packs (TRY IT FOR REAL list)
+      // recipe cards (TRY IT FOR REAL → SAVING IT FOR YOUR TRIP?) — one PNG per food: its products + how to make it
+      recipes: [
+        { title: 'Banana + Choco Milk', items: ['banana', 'choco', 'ice'], steps: ['Pour banana milk into the ice cup, about 2/3 full.', 'Top it up with choco milk and watch it marble.', 'Stir and sip. Mind the brain freeze!'] }
+      ],
       // how tall each item stands on the counter (px, panel coords) — ~11 cm bottle, ~12 cm carton/cup
       counterH: { banana: 122, choco: 138, ice: 132 },
       card: '0711',
@@ -186,6 +190,10 @@ window.CUS_SHOPS = {
       counter: 'img/sweet_kid/common/계산대.png',
       prices: { milkbread: 3100, chocobread: 3100 },   // ₩, from the shelf tags
       ko: { milkbread: '우유크림빵', chocobread: '초코크림빵' },
+      recipes: [
+        { title: 'Yonsei Milk Cream Bread', items: ['milkbread'], steps: ['Look for the Yonsei Milk pack with blue letters.', 'Tear the bag open. No cooking needed.', 'Split it in half: the milk cream is the best part.'] },
+        { title: 'Yonsei Choco Cream Bread', items: ['chocobread'], steps: ['Its choco twin sits right next to the milk one.', 'Tear the bag open. No cooking needed.', 'Choco cream + crunchy chips. Great with milk.'] }
+      ],
       counterH: { milkbread: 168, chocobread: 168 },  // a soft bread bag stands taller than a milk bottle
       queueX: [140, 290], doneX: [640, 770],
       card: '0711',
@@ -241,6 +249,10 @@ window.CUS_SHOPS = {
       counter: 'img/sweet_kid/common/계산대.png',
       prices: { omori: 1500, tunamayo: 1500 },        // ₩ — ramen from the shelf tag
       ko: { omori: '오모리 김치찌개라면', tunamayo: '참치마요 삼각김밥' },
+      recipes: [
+        { title: 'Omori Kimchi Stew Ramen', items: ['omori'], steps: ['Peel the lid halfway, add the kimchi and soup packets.', 'Fill to the line from the store’s hot water dispenser.', 'Hold the lid down with chopsticks and wait 3 minutes.'] },
+        { title: 'Tuna Mayo Rice Ball', items: ['tunamayo'], steps: ['Pull the middle strip (1) all the way down.', 'Slide off the right wrap (2), then the left one (3).', 'The seaweed stays crisp. Eat it with the ramen!'] }
+      ],
       counterH: { omori: 162, tunamayo: 84 },        // big cup clearly taller than a hand-sized rice ball
       queueX: [140, 300], doneX: [612, 760],
       card: '0000',
@@ -358,6 +370,10 @@ window.CUS_SHOPS = {
       counter: 'img/sweet_kid/common/계산대.png',
       prices: { tteok: 1500, kokkok: 1500, hotbar: 2000, cheese: 1500, bbang1: 1800, bbangchoco: 1800, bbangtoa: 2500 },   // ₩ — shelf tags (hot bar / cheese: typical store prices)
       ko: { tteok: '자이언트 떡볶이', kokkok: '콕콕콕 스파게티', hotbar: '핫바', cheese: '스트링치즈', bbang1: '빵부장 소금빵', bbangchoco: '빵부장 초코빵', bbangtoa: '빵또아', choco: '크런키' },
+      recipes: [
+        { title: 'Mark’s Meal', items: ['tteok', 'kokkok', 'hotbar', 'cheese'], steps: ['Cook the tteokbokki and spaghetti ramen, then mix.', 'Slice in the hot bar and top with string cheese.', 'Microwave 30 s until the cheese melts.'] },
+        { title: 'Crunky Bbangtoa Dessert', items: ['bbangtoa', 'choco', 'bbang1', 'bbangchoco'], steps: ['Press a Crunky bar onto the Bbangtoa ice cream.', 'Close the bread lid and squash it flat.', 'Share the salt and choco bread snacks on the side.'] }
+      ],
       counterH: { tteok: 132, kokkok: 126, hotbar: 118, cheese: 120, bbang1: 146, bbangchoco: 146, bbangtoa: 62 },   // big cups & snack bags; overlap is fine
       queueX: [76, 150, 206, 246, 300, 376, 446, 492], doneX: [596, 664, 712, 744, 780, 816, 812, 700],   // all left of the card reader
       card: '1004', cardImg: 'img/여중딩/images.png', cardShape: 'is-portrait', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',

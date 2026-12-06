@@ -48,8 +48,10 @@ Figma 디자인(webtoon v2 시작·캐릭터 선택 + v3 만화 칸 상세)을 H
    - 이미지: `img/여중딩/` (1·2·3.png, 마크정식/, 디저트/), 계산대는 초등학생 것 재사용
    - 테스트용 바로가기: `index.html#mix`(대화), `#mixshop`, `#mixpay`, `#mixcook`
 
-10. **TRY IT FOR REAL** (모든 엔딩 공통) — SWEET 01·02 콤보 카드, MIX 01 COMBO COMPLETE, FUEL 01 THE END에 `🛒 TRY IT FOR REAL ↗` 버튼 → 웹툰 카드 팝업(`#real-panel`)에 이번 판에서 산 물건(영어 이름 + 한국어 이름 + ₩ 가격, 합계)이 뜨고, `FIND A KOREAN CONVENIENCE STORE` / `FIND A KOREAN GROCERY STORE` 버튼이 새 탭으로 Google 지도 검색을 엶 (Esc·X·바깥 클릭으로 닫기)
-   - 한국어 이름은 `js/data.js` 각 콤보 `pay.ko`, 가격은 `pay.prices`
+10. **TRY IT FOR REAL** (모든 엔딩 공통) — SWEET 01·02 콤보 카드, MIX 01 COMBO COMPLETE, FUEL 01 THE END에 `🛒 TRY IT FOR REAL ↗` 버튼 → 웹툰 카드 팝업(`#real-panel`)에 음식별 레시피 카드가 그대로 보이고, 카드마다 동그란 저장(↓) 아이콘 버튼으로 PNG 저장(`cus-recipe-<콤보>[-번호].png`). 맨 아래 작은 링크 `Not in Korea? Find a Korean grocery store ↗`는 새 탭 Google 지도 검색 (Esc·X·바깥 클릭으로 닫기)
+   - 레시피 카드(canvas로 그림): 큰 실제 상품 사진 + 영어·한국어 이름 + HOW TO MAKE IT 3단계 (가격·캐릭터·링크 없음)
+   - SWEET 01: 바나나+초코 우유 1장 · SWEET 02: 우유크림빵 / 초코크림빵 2장 · FUEL 01: 오모리 라면 / 참치마요 삼각김밥 2장 · MIX 01: 마크정식 / 크런키 빵또아 디저트 2장
+   - 한국어 이름은 `js/data.js` 각 콤보 `pay.ko`, 레시피 카드는 `pay.recipes`(`title`, `items`, `steps`)
 
 ## 폴더
 ```

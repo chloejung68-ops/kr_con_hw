@@ -545,6 +545,7 @@
 
   function openShop(key) {
     shop.data = window.CUS_SHOPS[key];
+    shop.key = key;
     setTrack(shop.data.music);
     shop.got.clear();
     shopEl.items.innerHTML = '';
@@ -3129,30 +3130,152 @@
       : (shop.got.size ? all.filter(it => shop.got.has(it.id)) : all);
     const seen = new Set(), extra = cfg.interrupt ? [cfg.interrupt.add] : [];   // the snuck-in Crunky is always part of the haul
     return list.concat(extra).filter(it => !seen.has(it.id) && seen.add(it.id)).map(it => ({
-      img: it.img, name: it.name, ko: ko[it.id] || '',
+      id: it.id, img: it.img, name: it.name, ko: ko[it.id] || '',
       price: prices[it.id] || (cfg.interrupt && cfg.interrupt.add.id === it.id ? cfg.interrupt.add.price : 0)
     }));
   }
   function openReal() {
-    const items = realItems(), ul = $('#real-list');
-    ul.innerHTML = '';
-    items.forEach(it => {
-      const li = document.createElement('li');
-      li.innerHTML = '<img alt=""><span class="rl-name"><b></b><i lang="ko"></i></span><b class="rl-price"></b>';
-      li.querySelector('img').src = it.img;
-      li.querySelector('.rl-name b').textContent = it.name;
-      li.querySelector('.rl-name i').textContent = it.ko;
-      li.querySelector('.rl-price').textContent = it.price ? won(it.price) : '';
-      ul.appendChild(li);
-    });
-    ul.classList.toggle('is-long', items.length > 5);
-    $('#real-total').textContent = won(items.reduce((n, it) => n + it.price, 0));
+    renderRecipes();
     realEl.setAttribute('aria-hidden', 'false');
     realEl.classList.remove('is-on'); void realEl.offsetWidth; realEl.classList.add('is-on');
     try { panelPop(); } catch (e) { /* no audio */ }
     setTimeout(() => realEl.querySelector('.real-close').focus(), 50);
   }
   function closeReal() { realEl.classList.remove('is-on'); realEl.setAttribute('aria-hidden', 'true'); }
+
+  // SAVING IT FOR YOUR TRIP? — one PNG recipe card per food: big product photos (English + Korean name) + how to make it
+  const recipeList = () => ((shop.data && shop.data.pay && shop.data.pay.recipes) || []);
+  const cardFile = i => 'cus-recipe-' + (shop.key || 'card') + (recipeList().length > 1 ? '-' + (i + 1) : '') + '.png';
+  function loadImg(src) {
+    return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  }
+  function wrapLines(ctx, text, maxW) {
+    const words = text.split(' '), lines = []; let line = '';
+    words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function drawContain(ctx, im, x, y, w, h) {
+    if (!im) return;
+    const k = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+    ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+  async function buildRecipeCard(i) {
+    const recipes = recipeList(), r = recipes[i], all = realItems();
+    const items = r.items.map(id => all.find(it => it.id === id)).filter(Boolean);
+    const INK = '#1B1530', YEL = '#FFEC8F', GREY = '#5b5470', TILE = '#F5F0FF',
+      DISP = '"Black Han Sans", "Noto Sans KR", sans-serif', BODY = '"Noto Sans KR", sans-serif', COMIC = '"Comic Neue", "Comic Sans MS", cursive';
+    const koText = items.map(it => it.ko).join('');
+    try {
+      await Promise.all([document.fonts.load('76px "Black Han Sans"'), document.fonts.load('700 30px "Comic Neue"'),
+        document.fonts.load('800 30px "Noto Sans KR"', koText + 'A'), document.fonts.load('500 26px "Noto Sans KR"', koText)]);
+    } catch (e) { /* fall back to system fonts */ }
+    const imgs = await Promise.all(items.map(it => loadImg(it.img)));
+
+    const W = 1080, H = 2000, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    const P = { x: 40, y: 40, w: 984 }, L = P.x + 40, CW = P.w - 80;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+
+    // yellow label (+ 1/2 when the combo has more than one food)
+    x.save(); x.translate(P.x + 34, P.y + 42); x.rotate(-0.03);
+    x.font = '30px ' + DISP; const lab = 'MY C:US RECIPE', lw = x.measureText(lab).width + 36;
+    x.fillStyle = YEL; x.fillRect(0, -26, lw, 52); x.lineWidth = 5; x.strokeStyle = INK; x.strokeRect(0, -26, lw, 52);
+    x.fillStyle = INK; x.textBaseline = 'middle'; x.fillText(lab, 18, 2); x.restore();
+    if (recipes.length > 1) { x.font = '30px ' + DISP; x.fillStyle = GREY; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText((i + 1) + ' / ' + recipes.length, P.x + P.w - 40, P.y + 44); x.textAlign = 'left'; }
+    x.textBaseline = 'alphabetic';
+
+    // title — if it needs two lines and has a "+", break right after the "+"
+    const T = r.title.toUpperCase(), plus = T.indexOf(' + ');
+    let fs = 96, tl;
+    do {
+      fs -= 4; x.font = fs + 'px ' + DISP;
+      tl = x.measureText(T).width <= CW ? [T] : plus > 0 ? [T.slice(0, plus) + ' +', T.slice(plus + 3)] : wrapLines(x, T, CW);
+    } while ((tl.length > 2 || tl.some(l => x.measureText(l).width > CW)) && fs > 44);
+    let y = P.y + 92 + fs;
+    x.fillStyle = INK; tl.forEach((l, k) => x.fillText(l, L, y + k * (fs + 4)));
+    y += (tl.length - 1) * (fs + 4) + 34;
+    x.fillRect(L - 4, y, CW + 8, 6); y += 40;
+
+    // product photos, big
+    const n = items.length, cols = n === 1 ? 1 : n === 3 ? 3 : 2, gap = 26;
+    const tileW = n === 1 ? 620 : (CW - gap * (cols - 1)) / cols, imgH = n === 1 ? 460 : n === 2 ? 380 : n === 3 ? 280 : 250;
+    const gridX = n === 1 ? (W - tileW) / 2 : L, nameSize = n >= 3 ? 27 : 32, koSize = n >= 3 ? 23 : 27;
+    const tiles = items.map((it, k) => {
+      x.font = '800 ' + nameSize + 'px ' + BODY;
+      const nl = wrapLines(x, it.name, tileW - 30);
+      return { it, im: imgs[k], nl, h: 22 + imgH + 18 + nl.length * (nameSize + 6) + koSize + 30 };
+    });
+    let top = y;
+    for (let r0 = 0; r0 < n; r0 += cols) {
+      const row = tiles.slice(r0, r0 + cols), rh = Math.max(...row.map(t => t.h));
+      row.forEach((t, ci) => {
+        const tx = gridX + ci * (tileW + gap);
+        x.fillStyle = TILE; x.fillRect(tx, top, tileW, rh);
+        x.lineWidth = 4; x.strokeStyle = INK; x.strokeRect(tx, top, tileW, rh);
+        drawContain(x, t.im, tx + 18, top + 22, tileW - 36, imgH);
+        let ty = top + 22 + imgH + 18 + nameSize;
+        x.textAlign = 'center'; x.fillStyle = INK; x.font = '800 ' + nameSize + 'px ' + BODY;
+        t.nl.forEach(l => { x.fillText(l, tx + tileW / 2, ty); ty += nameSize + 6; });
+        x.fillStyle = GREY; x.font = '500 ' + koSize + 'px ' + BODY; x.fillText(t.it.ko, tx + tileW / 2, ty + 2);
+        x.textAlign = 'left';
+      });
+      top += rh + gap;
+    }
+    y = top - gap + 56;
+
+    // how to make it
+    x.font = '30px ' + DISP; const hl = 'HOW TO MAKE IT', hw = x.measureText(hl).width + 32;
+    x.fillStyle = INK; x.fillRect(L - 4, y, hw, 50); x.fillStyle = YEL; x.textBaseline = 'middle'; x.fillText(hl, L + 12, y + 26);
+    x.textBaseline = 'alphabetic'; y += 104;
+    r.steps.forEach((st, k) => {
+      x.fillStyle = YEL; x.beginPath(); x.arc(L + 22, y - 12, 24, 0, 7); x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke();
+      x.fillStyle = INK; x.font = '28px ' + DISP; x.textAlign = 'center'; x.fillText(String(k + 1), L + 22, y - 1); x.textAlign = 'left';
+      x.font = '700 33px ' + COMIC;
+      wrapLines(x, st, CW - 70).forEach((l, j) => { if (j) y += 40; x.fillText(l, L + 64, y); });
+      y += 62;
+    });
+
+    // crop to the content and frame it like a webtoon panel
+    const bottom = y - 4, out = document.createElement('canvas');
+    out.width = W; out.height = bottom + 56;
+    const o = out.getContext('2d');
+    o.fillStyle = '#FFF8E7'; o.fillRect(0, 0, W, out.height);
+    o.fillStyle = INK; o.fillRect(P.x + 16, P.y + 16, P.w, bottom - P.y);
+    o.drawImage(c, P.x, P.y, P.w, bottom - P.y, P.x, P.y, P.w, bottom - P.y);
+    o.lineWidth = 8; o.strokeStyle = INK; o.strokeRect(P.x, P.y, P.w, bottom - P.y);
+    return out;
+  }
+  const cardBlob = i => buildRecipeCard(i).then(c => new Promise(res => c.toBlob(res, 'image/png')));
+  // the popup shows each card exactly as it will be saved; SAVE IMAGE downloads that PNG
+  const recipesEl = $('#real-recipes');
+  let recipeRun = 0, recipeUrls = [];
+  function renderRecipes() {
+    const run = ++recipeRun, recipes = recipeList();
+    recipeUrls.forEach(u => URL.revokeObjectURL(u)); recipeUrls = [];
+    recipesEl.innerHTML = '';
+    recipesEl.classList.toggle('is-two', recipes.length > 1);
+    recipes.forEach((r, i) => {
+      const fig = document.createElement('figure');
+      fig.className = 'real-recipe is-loading';
+      fig.innerHTML = '<div class="rr-img"><img alt=""></div><button class="real-save" type="button" disabled title="Save image"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>';
+      const img = fig.querySelector('img'), btn = fig.querySelector('button');
+      img.alt = r.title + ' recipe card';
+      btn.setAttribute('aria-label', 'Save ' + r.title + ' recipe image');
+      recipesEl.appendChild(fig);
+      cardBlob(i).then(blob => {
+        if (run !== recipeRun || !blob) return;
+        const url = URL.createObjectURL(blob); recipeUrls.push(url);
+        img.src = url; fig.classList.remove('is-loading'); btn.disabled = false;
+        btn.addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = url; a.download = cardFile(i); document.body.appendChild(a); a.click(); a.remove();
+        });
+      });
+    });
+  }
   document.querySelectorAll('[data-real-open]').forEach(b => b.addEventListener('click', openReal));
   realEl.querySelectorAll('[data-real-close]').forEach(b => b.addEventListener('click', closeReal));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && realEl.classList.contains('is-on')) closeReal(); });
