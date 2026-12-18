@@ -84,9 +84,9 @@ kr_con_hw/
    │  │  ├─ make/               밀키스만 담긴 컵 → 완성품(빨대 없이 끝), 밀키스·레몬에이드 붓는 그림(줄기 끝은 CSS 그라데이션으로 흐려짐)
    │  │  └─ story/              마시는중·마시고 맛있다, 아련(+아련_front 옆모습만), 놀람(폰 진동에 살짝 놀란 옆모습), 띠링(야근 빌딩 배경 · Figma AI · 메시지 뒤 골치 아픈 표정 + 한숨 소리로 끝), 여고생들, 학생때
    │  └─ 02_jollypong_latte/    바닐라라떼 + 죠리퐁 "오후 3시, 유주 생각나는 맛" (#latte · #lattepay · #lattemake · #lattestory)
-   │     ├─ shop/               과자 진열대(죠리퐁), 죠리퐁, 바닐라라떼(임시: 얼음컵 냉동고 윗칸에서 잘라낸 것)
-   │     ├─ make/               실내 제조 배경, 라떼만 담긴 컵 → 완성품(죠리퐁 산), 죠리퐁 붓기, 바닐라라떼 붓기(임시)
-   │     └─ story/              냠냠·사진찍는 중·가보자(실내 배경 합성), 사진(찍은 사진 · 카톡 첨부), 유주(회상 컷), 커플톡방 배경(카톡 배경)
+   │     ├─ shop/               과자 진열대(죠리퐁), 죠리퐁, 바닐라라떼(delaffe 파우치)
+   │     ├─ make/               실내 제조 배경, 라떼만 담긴 컵 → 완성품(죠리퐁 산), 뜯은 바닐라라떼, 바닐라라떼 붓기, 죠리퐁 붓기(+알갱이는 CSS로 우수수)
+   │     └─ story/              냠냠·사진찍는 중·가보자(실내 배경 합성), 사진(찍은 사진 · 카톡 첨부), 음미(첫 모금 · 파스텔 노랑 디저트 패턴 위), 유주(오프닝 판넬), 유주신남("Loves sweets!" 낙서 화살표 판넬), yuju_panel_bg(파스텔 노랑 디저트 패턴 · Figma AI), yuju_pink_bg(연핑크 낙서 꽃 패턴 · Figma AI), 카톡보냄(엔딩: 유주에게 보낸 카톡 · 알콩달콩 하트 패턴 배경 · Figma AI), 커플톡방 배경(카톡 배경)
    └─ fuel_student/             고등학생(FUEL) 섹션 전용
       ├─ common/                고민하는 표정, 무표정, 회상 (상반신)
       └─ 01_kimchi_ramen/       FUEL 01 김치찌개라면 + 삼각김밥
@@ -106,6 +106,7 @@ kr_con_hw/
 - `sound/2am-lofi-vibes.mp3` (고등학생 FUEL 01 배경음악) — "2AM Lofi Vibes | Soft Ambient Chill | Study Sleep Flow" by Music-for-Videos, [Pixabay](https://pixabay.com/music/beats-2am-lofi-vibes-soft-ambient-chill-study-sleep-flow-340654/), Pixabay Content License
 - `sound/happy-pop.mp3` + `sound/spring-boing.mp3` (크림빵 컷 등장 "뽀잉~") — "Happy Pop 2" by floraphonic ([Pixabay](https://pixabay.com/sound-effects/film-special-effects-happy-pop-2-185287/)) + "Spring Boing" by universfield ([Pixabay](https://pixabay.com/sound-effects/film-special-effects-spring-boing-229170/)), Pixabay Content License
 - `sound/hurry-up-to-be-in-time.m4a` (회사원 BREAK 01 배경음악, 128k AAC로 변환) — "Hurry up to be in time" by Music_for_Creators, [Pixabay](https://pixabay.com/music/modern-jazz-hurry-up-to-be-in-time-126334/), Pixabay Content License
+- `sound/morning-coffee-shop.m4a` (회사원 BREAK 02 죠리퐁 라떼 배경음악, 128k AAC로 변환) — "Coffee - Morning Coffee Shop Music" by MondaMusic, [Pixabay](https://pixabay.com/music/ambient-coffee-morning-coffee-shop-music-499186/), Pixabay Content License
 - `sound/girls-giggling.m4a` (회사원 스토리 여학생들 웃음, 앞 10초만 잘라 음량 키움) — "046547_young girls giggling and laughing.wav" by freesound_community, [Pixabay](https://pixabay.com/sound-effects/people-046547-young-girls-giggling-and-laughingwav-71639/), Pixabay Content License
 - `sound/kids-playful.mp3` (배경음악) — "Kids Playful" by The_Mountain, [Pixabay](https://pixabay.com/music/happy-childrens-tunes-kids-playful-634008/), Pixabay Content License
 - `sound/ice-shake.mp3` (원본) / `sound/ice-shake-2s.m4a` (앞 2초) — "Ice Cubes" by VoiceBosch, [Pixabay](https://pixabay.com/sound-effects/film-special-effects-ice-cubes-201294/), Pixabay Content License

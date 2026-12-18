@@ -2406,3 +2406,113 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .v-latte .drink-choco  { left: 912px; top: 340px; width: 214px; height: 252px; }
 .v-latte .pour-a       { left: 520px; top: 70px; width: 330px; height: 378px; }
 .v-latte .choco-pour   { left: 560px; top: 96px; width: 360px; height: 330px; }
+/* LATTE make: Jolly Pong tumbles out of the bag (dry cereal, not a stream) and piles up from the latte surface */
+.v-latte .choco-pour { left: 488px; top: 76px; width: 300px; height: 274px; -webkit-mask-image: none; mask-image: none; }
+.v-latte .choco-pour.is-on { animation: bag-shake .16s ease-in-out infinite alternate; }
+@keyframes bag-shake { from { transform: rotate(-1.5deg); } to { transform: translate(2px, 3px) rotate(2deg); } }
+.v-latte .cup-mix {
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 60%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 60%, transparent 100%);
+  -webkit-mask-position: 0 0%; mask-position: 0 0%;
+}
+.v-latte .cup-mix.is-mixing { -webkit-mask-position: 0 100%; mask-position: 0 100%; transition: -webkit-mask-position 3s ease-out, mask-position 3s ease-out; }
+.cereal-bit { position: absolute; z-index: 6; width: 17px; height: 11px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 35% 30%, #F6CF7E 0 25%, #D99A3E 60%, #B06F24 100%); box-shadow: inset 0 0 0 1.5px rgba(90,50,10,.7); }
+
+/* chat panels with their own pattern background (OFFICE latte: Yuju on pastel desserts) */
+.chat-cut .cc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.chat-cut.has-bg .cc-lines, .chat-cut.has-bg .cc-dots { display: none; }
+
+/* LATTE finale: Yuju (excited) panel beside him — pale-pink doodle flowers, a doodle arrow: "Loves sweets!" */
+.screen-story.v-latte .cut-memory { left: 60px; top: 372px; width: 600px; height: 400px; --r: -2deg; }
+.screen-story.v-latte .cut-memory .cut-art { left: 190px; top: 70px; width: 390px; height: 330px; object-fit: contain; object-position: 50% 100%; }
+.screen-story.v-latte .memory-bubble { display: none; }
+.screen-story.v-latte .cut-memory .heh { left: 520px; top: 40px; }
+.cut-note { display: none; }
+.screen-story.v-latte .cut-note { display: block; position: absolute; left: 26px; top: 30px; width: 230px; height: 190px; pointer-events: none; }
+.cut-note b { position: absolute; left: 0; top: 0; font: 700 30px/1 var(--f-comic); color: #D9467A; transform: rotate(-6deg); white-space: nowrap; }
+.cut-note svg { position: absolute; left: 30px; top: 40px; width: 200px; height: 150px; overflow: visible; }
+.cut-note path { fill: none; stroke: #D9467A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cut-note .cn-arrow { stroke-dasharray: 220; stroke-dashoffset: 220; }
+.cut-note .cn-head { stroke-dasharray: 60; stroke-dashoffset: 60; }
+.cut-note b { opacity: 0; }
+.story-cut.is-on .cut-note b { animation: sfx-slam .4s var(--bouncy) .6s both; opacity: 1; }
+.story-cut.is-on .cut-note .cn-arrow { animation: cn-draw .5s ease-out .9s forwards; }
+.story-cut.is-on .cut-note .cn-head { animation: cn-draw .2s ease-out 1.35s forwards; }
+@keyframes cn-draw { to { stroke-dashoffset: 0; } }
+/* LATTE make: the real vanilla-latte pouch, tipped right over the cup */
+.v-latte .pour-a { left: 699px; top: 177px; width: 292px; height: 195px; -webkit-mask-image: none; mask-image: none; }
+
+/* LATTE tasting: he's on the left → bubble right of his head (tail back toward him); Yuju's panel smaller, on the right */
+.story-bubble.is-head { left: 520px; top: 70px; width: 340px; height: 150px; }
+.story-bubble.is-head img { transform: scaleX(-1); }
+.story-bubble.is-head p { left: 30px; top: 16px; width: 286px; height: 104px; font-size: 26px; }
+.screen-story.v-latte .cut-memory { left: 930px; top: 250px; width: 380px; height: 270px; --r: 2deg; }
+.screen-story.v-latte .cut-memory .cut-art { left: 40px; top: 30px; width: 300px; height: 240px; }
+.screen-story.v-latte .cut-memory .heh { left: 318px; top: 16px; font-size: 38px; }
+.screen-story.v-latte .cut-note { left: -190px; top: -96px; width: 300px; height: 200px; }
+.screen-story.v-latte .cut-note b { left: 0; top: 0; font-size: 34px; text-shadow: 0 0 6px #fff, 0 0 3px #fff; }
+.screen-story.v-latte .cut-note svg { left: 60px; top: 42px; width: 190px; height: 150px; }
+.screen-story.v-latte .cut-note path { filter: drop-shadow(0 0 2px #fff); }
+/* note sits below-left of Yuju's panel (clear of his bubble); arrow curls up into the panel */
+.screen-story.v-latte .cut-note { left: -210px; top: 120px; width: 300px; height: 230px; }
+.screen-story.v-latte .cut-note b { left: 0; top: 168px; transform: rotate(-5deg); }
+.screen-story.v-latte .cut-note svg { left: 70px; top: 0; width: 190px; height: 150px; transform: scaleY(-1); }
+/* Yuju's panel a bit lower; a shorter doodle arrow */
+.screen-story.v-latte .cut-memory { top: 370px; }
+.screen-story.v-latte .cut-note { left: -175px; top: 120px; width: 240px; height: 160px; }
+.screen-story.v-latte .cut-note b { top: 104px; }
+.screen-story.v-latte .cut-note svg { left: 64px; top: 0; width: 120px; height: 96px; }
+.story-bubble.is-head { left: 445px; }   /* follows him further left */
+.story-bubble.is-head { left: 478px; top: 318px; }   /* tail right beside his mouth */
+.story-bubble.is-head { left: 520px; }
+/* LATTE: Yuju's panel — bigger, soft rounded card instead of the jagged cut */
+.screen-story.v-latte .cut-memory { left: 872px; top: 318px; width: 470px; height: 340px; --r: 2deg; }
+.screen-story.v-latte .cut-memory .cut-clip { clip-path: none; border-radius: 56px; border: 5px solid var(--ink); }
+.screen-story.v-latte .cut-memory::before { clip-path: none; border-radius: 56px; }
+.screen-story.v-latte .cut-memory .cut-line { display: none; }
+.screen-story.v-latte .cut-memory .cut-art { left: 45px; top: 40px; width: 380px; height: 300px; }
+.screen-story.v-latte .cut-memory .heh { left: 396px; top: 26px; }
+.screen-story.v-latte .cut-note { left: -205px; top: 150px; }
+/* LATTE: Yuju bigger, popping out over the top of her rounded panel (only her cut-off bottom stays tucked inside) */
+.screen-story.v-latte .cut-memory .cut-clip { overflow: visible; border: 0; border-radius: 0; }
+.screen-story.v-latte .cut-memory .cut-bg { box-sizing: border-box; border: 5px solid var(--ink); border-radius: 56px; }
+.screen-story.v-latte .cut-memory .cut-art { left: -42px; top: -85px; width: 554px; height: 420px; object-fit: contain; object-position: 50% 100%; }
+.screen-story.v-latte .cut-memory .heh { left: 418px; top: 6px; }
+
+/* OFFICE shops: point out what to buy — a soft pulsing glow + a marching dashed outline (until it's picked) */
+.has-guide .hot:not(.is-picked):not(.is-later)::before {
+  content: ''; position: absolute; inset: -6px; z-index: 0; border-radius: 26px; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,236,140,.42) 0%, rgba(255,214,70,.22) 55%, rgba(255,214,70,0) 75%);
+  box-shadow: 0 0 22px 8px rgba(255,214,70,.55), inset 0 0 18px 4px rgba(255,236,140,.45);
+  animation: guide-glow 1.4s ease-in-out infinite alternate;
+}
+.has-guide .hot:not(.is-picked)::after {
+  border: 4px dashed #FFD23F; filter: drop-shadow(0 0 1.5px var(--ink)) drop-shadow(0 0 6px rgba(255,200,40,.9));
+  animation: dash-wobble .9s ease-in-out infinite alternate;
+}
+.has-guide .hot:not(.is-picked) .pick-tag { opacity: 1; transform: translate(-50%, 0) rotate(-3deg) scale(1); }
+@keyframes guide-glow { from { opacity: .55; transform: scale(.98); } to { opacity: 1; transform: scale(1.03); } }
+
+/* stronger guide: brighter glow, thicker dashes with a dark edge so they read on busy shelves */
+.has-guide .hot:not(.is-picked):not(.is-later)::before {
+  inset: -4px; background: radial-gradient(ellipse at center, rgba(255,240,150,.30) 0%, rgba(255,220,60,.18) 60%, rgba(255,220,60,0) 80%);
+  box-shadow: 0 0 34px 14px rgba(255,214,40,.75), inset 0 0 26px 8px rgba(255,236,120,.55);
+}
+.has-guide .hot:not(.is-picked)::after {
+  inset: 2px; border: 6px dashed #FFE03A;
+  box-shadow: 0 0 0 3px rgba(27,21,48,.9), inset 0 0 0 3px rgba(27,21,48,.9);
+  filter: drop-shadow(0 0 8px rgba(255,200,40,1));
+}
+/* white dashes on a dark edge read on yellow (Jolly Pong) and blue (lemonade) packs alike; glow stays warm */
+.has-guide .hot:not(.is-picked)::after { border-color: #FFFFFF; box-shadow: 0 0 0 4px rgba(27,21,48,.92), inset 0 0 0 4px rgba(27,21,48,.92); filter: drop-shadow(0 0 10px rgba(255,205,40,1)); }
+/* LATTE ending: he's on the left, Yuju's chat on the right, THE END card bottom-centre over his suit */
+.v-latte .story-kakao { left: 1000px; top: 96px; }
+.v-latte .story-kakao.is-on { transform: rotate(3deg); }
+.v-latte .story-end { left: 590px; top: 590px; }
+.v-latte .story-end { top: 560px; }
+/* THE END back in its usual bottom-right spot; the chat phone sits between him and the card */
+.v-latte .story-end { left: 1010px; top: 560px; }
+.v-latte .story-kakao { left: 690px; top: 80px; }
+.v-latte .story-kakao { left: 620px; }
+.v-latte .story-kakao { left: 665px; }

@@ -557,6 +557,7 @@
     shopEl.kidPanel.style.setProperty('--tone', CHARS[idx].tone);
     screens.shop.classList.remove('talk-big');
     if (shop.data.talk) screens.shop.classList.add(shop.data.talk);
+    screens.shop.classList.toggle('has-guide', !!shop.data.guide);   // highlight what to buy
     if (shop.data.panelDots) shopEl.kidPanel.style.setProperty('--dots', shop.data.panelDots); else shopEl.kidPanel.style.removeProperty('--dots');
     loadStage(0);
     screens.shop.classList.remove('is-in');
@@ -610,11 +611,12 @@
   function addHot(item) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'hot' + (item.sparkle ? ' is-sparkly' : '') + (item.sparkle === 'gold' ? ' is-gold' : '') + (item.after ? ' is-later' : '');
+    const sparkle = item.sparkle || (shop.data && shop.data.guide ? 'gold' : false);   // guided shops: gold glints on what to buy
+    b.className = 'hot' + (sparkle ? ' is-sparkly' : '') + (sparkle === 'gold' ? ' is-gold' : '') + (item.after ? ' is-later' : '');
     b.dataset.id = item.id;
     b.setAttribute('aria-label', 'Grab ' + item.name);
     b.style.cssText = `--x:${item.hot.x}px;--y:${item.hot.y}px;--w:${item.hot.w}px;--h:${item.hot.h}px`;
-    b.innerHTML = (item.sparkle ? '<i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>' : '') +
+    b.innerHTML = (sparkle ? '<i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>' : '') +
       (item.show ? `<img class="hot-img" src="${item.img}" alt="">` : '') +
       `<span class="pick-tag">${item.show ? 'TAP TO ADD' : item.after ? 'ONE MORE!' : 'TAP TO GRAB'}</span><span class="got">GOT IT!</span>`;
     b.addEventListener('click', () => grab(item, b));
@@ -1179,6 +1181,36 @@
       src.connect(hp).connect(g).connect(ac.destination); src.start(t0); src.stop(t0 + dur);
     } catch (e) { /* no audio */ }
   }
+  function cerealSound(dur) {                    // 우수수 — dry cereal tumbling out of a bag onto a pile (lots of tiny ticks + bag crinkle)
+    try {
+      const ac = ctx(), t0 = ac.currentTime, n = Math.floor(dur * 70);
+      for (let i = 0; i < n; i++) {
+        const p = i / n, at = t0 + p * dur + Math.random() * .03;
+        const env = Math.min(1, p * 6) * Math.min(1, (1 - p) * 4);          // swell in, taper off
+        noiseHit(ac, at, .012 + Math.random() * .02, 2600 + Math.random() * 4200, (.08 + Math.random() * .14) * env);
+      }
+      for (let k = 0; k < dur / .32; k++) noiseHit(ac, t0 + k * .32 + Math.random() * .05, .09, 1300 + Math.random() * 500, .06);   // the bag crinkling as it shakes
+    } catch (e) { /* no audio */ }
+  }
+  function cerealRain(ms) {                      // little Jolly Pong grains drop from the bag mouth into the cup
+    const v = makeEl.view, end = performance.now() + ms;
+    (function drop() {
+      if (performance.now() > end || !v.isConnected) return;
+      for (let k = 0; k < 2; k++) {
+        const b = document.createElement('i'); b.className = 'cereal-bit';
+        const x0 = 750 + Math.random() * 26, y0 = 150 + Math.random() * 14;
+        const x1 = 700 + Math.random() * 120, y1 = 318 + Math.random() * 30, r = Math.random() * 540 - 270, sc = .75 + Math.random() * .45;
+        b.style.left = x0 + 'px'; b.style.top = y0 + 'px';
+        v.appendChild(b);
+        b.animate([
+          { transform: `scale(${sc}) rotate(0deg)`, opacity: 1 },
+          { offset: .85, opacity: 1 },
+          { transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(${sc}) rotate(${r}deg)`, opacity: 0 }
+        ], { duration: 520 + Math.random() * 160, easing: 'cubic-bezier(.45, 0, .9, .6)' }).onfinish = () => b.remove();
+      }
+      setTimeout(drop, 55);
+    })();
+  }
   function makeTalk(text) { makeEl.line.textContent = text; restart(makeEl.line.parentElement, 'is-pop'); }
   function setStream(el, state) { el.classList.remove('is-on', 'is-off'); if (state) { void el.offsetWidth; el.classList.add(state); } }
 
@@ -1308,7 +1340,8 @@
     c.classList.remove('is-next'); c.classList.add('is-used', 'is-gone'); c.disabled = true;
     const fxB = (make.cfg.fx && make.cfg.fx.b) || ['RIP!', 'GLUG GLUG!'];
     const sndB = make.cfg.snd && make.cfg.snd.b;
-    if (sndB === 'fizz') fizzSound(); else if (sndB === 'rip') { try { ripSound(); } catch (e) { /* no audio */ } } else blip(650, 1200, .1, .25);
+    const cereal = sndB === 'cereal';                               // LATTE: dry Jolly Pong, not a drink
+    if (sndB === 'fizz') fizzSound(); else if (sndB === 'rip' || cereal) { try { ripSound(); } catch (e) { /* no audio */ } } else blip(650, 1200, .1, .25);
     makeFx(fxB[0], 1010, 330, { size: 36, r: 8 });
     const pourImg = makeEl.chocoPour;
     pourImg.classList.add('is-on');
@@ -1320,7 +1353,7 @@
     ], { duration: 700, easing: 'cubic-bezier(.3, 0, .2, 1)' });
     await wait(650);
     setStream(makeEl.streamChoco, 'is-on');                        // 꼴꼴꼴
-    pourSound(.9);
+    if (cereal) { cerealSound(3.2); cerealRain(3000); } else pourSound(.9);
     makeFx(fxB[1], 930, 210, { size: 34, r: -6 });
     await wait(250);
     makeEl.cupMix.classList.add('is-mixing');                       // chocolate marbles down into the banana milk (3 s)
@@ -2273,7 +2306,7 @@
   Object.values(window.CUS_SHOPS || {}).forEach(d => {
     if (!d.story) return;
     const s = d.story;
-    [s.sipping, s.smile, s.huh, s.shock, s.phone, s.front, s.photo, s.go, s.shot, s.kakao && s.kakao.wall, s.buzz && s.buzz.scene, s.kid && s.kid.art, s.kid && s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
+    [s.sipping, s.taste, s.sent, s.smile, s.huh, s.shock, s.phone, s.front, s.photo, s.go, s.shot, s.kakao && s.kakao.wall, s.buzz && s.buzz.scene, s.kid && s.kid.art, s.kid && s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
   });
   function stFx(text, x, y, opts) { const keep = shopEl.fx; shopEl.fx = stEl.fx; fxWord(text, 40 + x, 100 + y, opts || {}); shopEl.fx = keep; }
   function stScene(src) {                                // cross-fade between two scene layers
@@ -2496,7 +2529,7 @@
     const nt = $('#story-notify'); nt.classList.remove('is-on', 'is-off');
     if (cfg.notify) { $('#sn-app').textContent = cfg.notify.app; $('#sn-from').textContent = cfg.notify.from; $('#sn-text').textContent = cfg.notify.text; }
     story.beat = 0; story.front = 'a';
-    stEl.a.src = cfg.sipping || cfg.smile; stEl.a.classList.add('is-on'); stEl.b.classList.remove('is-on');
+    stEl.a.src = cfg.taste || cfg.sipping || cfg.smile; stEl.a.classList.add('is-on'); stEl.b.classList.remove('is-on');
     stEl.dim.classList.remove('is-on'); stEl.hum.classList.remove('is-on');
     $('#story-front').classList.remove('is-on', 'is-top');
     screens.story.classList.toggle('v-office', !!cfg.notify || latte);
@@ -2511,6 +2544,7 @@
       document.querySelectorAll('#story-kakao .kk-time').forEach(t => { t.textContent = cfg.kakao.time; });
     }
     document.querySelector('#cut-memory .heh').textContent = cfg.memory.sfx || 'heh.';
+    document.querySelector('#cut-note-text').textContent = cfg.memory.note || '';
     [stEl.cutKid, stEl.cutMem].forEach(c => c.className = c.className.replace(/\bis-\S+/g, '').trim());
     if (cfg.kid) { $('#cut-kid-bg').src = cfg.kid.bg; $('#cut-kid-art').src = cfg.kid.art; }
     $('#cut-memory-bg').src = cfg.memory.bg; $('#cut-memory-art').src = cfg.memory.art;
@@ -2519,13 +2553,15 @@
     stEl.cta.classList.remove('is-hidden');
     stNext(cfg.hints[0], 99999);
     stEl.step.textContent = cfg.steps[0];
-    stEl.bubble.classList.add('is-hide'); stEl.bubble.classList.remove('is-right');
+    stEl.bubble.classList.add('is-hide'); stEl.bubble.classList.remove('is-right', 'is-head');
+    if (latte) stEl.bubble.classList.add('is-head');      // LATTE: he sits on the left, his lines sit right of his head
     screens.story.classList.remove('is-in');
     show('story');
     requestAnimationFrame(() => requestAnimationFrame(() => screens.story.classList.add('is-in')));
-    if (latte) {                                         // LATTE: the first spoonful, crunch crunch… 우옷?
-      story.timers.push(setTimeout(() => { crunchSound(4); stFx('CRUNCH!', 760, 300, { size: 44, r: -8 }); }, 600));
-      story.timers.push(setTimeout(() => { stSay(cfg.lines.smile); stNext(cfg.hints[0], 900); }, 1500));
+    if (latte) {                                         // LATTE: the first sip, savoring it (음미)… 우옷?
+      story.timers.push(setTimeout(() => { slurp(1.1); stFx('SLURP…', 760, 190, { size: 40, r: -8 }); }, 600));
+      story.timers.push(setTimeout(() => { crunchSound(3); stFx('CRUNCH!', 1250, 330, { size: 40, r: 8 }); }, 1500));
+      story.timers.push(setTimeout(() => { stSay(cfg.lines.smile); stNext(cfg.hints[0], 900); }, 2100));
     } else if (cfg.sipping) {                            // OFFICE: a long sip through the straw… then 크으
       story.timers.push(setTimeout(() => { slurp(1.6); stFx('SLUUURP~', 880, 250, { size: 42, r: -6 }); }, 700));
       story.timers.push(setTimeout(() => {
@@ -2592,46 +2628,33 @@
   // LATTE finale: 우옷 맛있네? → crunch, 유주가 좋아할 맛 → Yuju's tip → 찰칵! → KakaoTalk to 유주❤️ → back to work
   function latteBeat(cfg) {
     const T = (ms, fn) => story.timers.push(setTimeout(fn, ms));
-    if (story.beat === 1) {                              // one more spoonful
-      stEl.bubble.classList.add('is-hide');
+    if (story.beat === 1) {                              // 완전 달다… 딱 유주가 좋아할 맛 — Yuju (excited) pops in beside him
+      stSay(cfg.lines.sweet);
       stEl.step.textContent = cfg.steps[1];
-      T(250, () => { crunchSound(5); stFx('CRUNCH', 700, 250, { size: 40, r: -10 }); });
-      T(800, () => stFx('CRUNCH!', 1180, 380, { size: 46, r: 8 }));
-      T(1400, () => stSay(cfg.lines.sweet));
-      stNext(cfg.hints[1], 2000);
-    } else if (story.beat === 2) {                       // what Yuju said
-      stEl.bubble.classList.add('is-hide');
-      stEl.cutMem.classList.add('is-on');
-      try { chime(.1); } catch (e) { /* no audio */ }
-      stEl.step.textContent = cfg.steps[2];
-      stNext(cfg.hints[2], 1500);
-    } else if (story.beat === 3) {                       // 찰칵! — finding the angle
+      T(500, () => { stEl.cutMem.classList.add('is-on'); panelPop(); });
+      stNext(cfg.hints[1], 1800);
+    } else if (story.beat === 2) {                       // 찰칵! — finding the angle
       stEl.cutMem.classList.add('is-gone');
+      stEl.bubble.classList.remove('is-head');
       stScene(cfg.photo);
       stSay(cfg.lines.photo);
-      stEl.step.textContent = cfg.steps[3];
+      stEl.step.textContent = cfg.steps[2];
       [900, 1600].forEach((d, k) => T(d, () => {
         shutterSound(); restart($('#story-flash'), 'is-on');
         stFx(k ? 'CLICK!' : 'CLICK', k ? 1180 : 860, k ? 160 : 120, { size: 46, r: k ? 8 : -8 });
       }));
       T(1600, () => stEl.bubble.classList.add('is-hide'));
       T(2000, () => $('#story-photo').classList.add('is-on'));
-      stNext(cfg.hints[3], 2400);
-    } else if (story.beat === 4) {                       // send it to 유주❤️
+      stNext(cfg.hints[2], 2400);
+    } else if (story.beat === 3) {                       // send it to 유주❤️ — the ending, on a lovey-dovey pattern
       $('#story-photo').classList.add('is-off');
-      stScene(cfg.smile);
-      stEl.step.textContent = cfg.steps[4];
+      stScene(cfg.sent || cfg.smile);
+      stEl.step.textContent = cfg.steps[3];
+      stEl.cta.classList.add('is-hidden');
       T(250, () => $('#story-kakao').classList.add('is-on'));
       T(1000, () => { $('#kk-pic').classList.add('is-on'); kakaoSound(); });
       T(1800, () => { $('#kk-text').classList.add('is-on'); kakaoSound(); });
-      stNext(cfg.hints[4], 2600);
-    } else if (story.beat === 5) {                       // one more sip, a grin… back to work
-      $('#story-kakao').classList.add('is-off');
-      stScene(cfg.go);
-      stEl.step.textContent = cfg.steps[5];
-      stEl.cta.classList.add('is-hidden');
-      T(500, () => stSay(cfg.lines.go));
-      T(2300, () => stEl.end.classList.add('is-on'));
+      T(3000, () => stEl.end.classList.add('is-on'));
     }
   }
 
@@ -2725,11 +2748,11 @@
     chatEl.tag.textContent = cfg.tag;
     chatEl.panels.innerHTML = '';
     chat.cuts = cfg.panels.map(p => {
-      const [tint, dot] = CHAT_TINT[p.girl] || CHAT_TINT[1], clip = CHAT_CLIP[p.side];
+      const [tint, dot] = p.tint || CHAT_TINT[p.girl] || CHAT_TINT[1], clip = CHAT_CLIP[p.side];
       const cut = document.createElement('div');
-      cut.className = 'chat-cut side-' + p.side;
+      cut.className = 'chat-cut side-' + p.side + (p.img ? ' is-bust' : '') + (p.bg ? ' has-bg' : '');   // OFFICE latte: 김대리 / 유주 busts, Yuju on a dessert pattern
       cut.style.cssText = `--clip:${clip};--tint:${tint};--dot:${dot}`;
-      cut.innerHTML = `<div class="cc-sh"></div><div class="cc-clip"><div class="cc-lines"></div><div class="cc-dots"></div><img class="cc-girl" src="${d.girls[p.girl]}" alt="Friend ${p.girl}"></div>` +
+      cut.innerHTML = `<div class="cc-sh"></div><div class="cc-clip">${p.bg ? `<img class="cc-bg" src="${p.bg}" alt="">` : ''}<div class="cc-lines"></div><div class="cc-dots"></div><img class="cc-girl" src="${p.img || d.girls[p.girl]}" alt="${p.alt || 'Friend ' + p.girl}"></div>` +
         `<svg class="cc-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${clipPts(clip)}"/></svg>` +
         `<div class="talk-bubble"><img src="img/sweet_kid/bubbles/talk_down.svg" alt=""><p></p></div>`;   // tail points straight down at her (bubble made in Figma)
       cut.querySelector('p').textContent = p.line;
@@ -3599,9 +3622,10 @@
       if (h === 'mixcook') openMixCook();
       return;
     }
-    if (/^latte(pay|make|story)?$/.test(h)) {                        // #latte → OFFICE ESCAPEE · combo 02 (snack shelf), #lattepay, #lattemake, #lattestory
+    if (/^latte(pay|make|story)?$/.test(h)) {                        // #latte → OFFICE ESCAPEE · combo 02 (sugar crash → Yuju's tip panels), #lattepay, #lattemake, #lattestory
       idx = CHARS.findIndex(c => c.key === 'break'); fill(CHARS[idx], idx); combo.sel = '02';
       screens.start.classList.remove('is-intro');
+      if (h === 'latte') { openChat('break-02'); return; }
       openShop('break-02');
       if (h !== 'latte') { shop.data.stages.forEach(st => st.items.forEach(it => shop.got.add(it.id))); openPay(); }
       if (h === 'lattemake' || h === 'lattestory') openMake();

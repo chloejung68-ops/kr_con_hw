@@ -355,6 +355,7 @@ window.CUS_SHOPS = {
   // THE OFFICE ESCAPEE · combo 01 — Milkis + Blue Lemonade (김대리's five-minute escape before overtime)
   'break-01': {
     total: 3,
+    guide: true,   // busy office shelves: glow + dashed outline on what to buy, so it's easy to spot
     music: 'sound/hurry-up-to-be-in-time.m4a',   // "Hurry up to be in time" by Music_for_Creators (Pixabay) — busy, late-for-work jazz
     kidRest: 'img/office_worker/common/고민.webp',
     kidFit: { happy: { x: -44, y: -64, w: 300 } },
@@ -441,10 +442,22 @@ window.CUS_SHOPS = {
   },
   'break-02': {
     total: 3,
-    music: 'sound/hurry-up-to-be-in-time.m4a',
+    guide: true,
+    music: 'sound/morning-coffee-shop.m4a',   // "Coffee - Morning Coffee Shop Music" by MondaMusic (Pixabay) — sleepy, lazy afternoon
     kidRest: 'img/office_worker/common/고민.webp',
     kidFit: { happy: { x: -44, y: -64, w: 300 } },
     panelDots: '#E9C46A',
+    // OPENING — 3 PM sugar crash… then what Yuju said about Jolly Pong lattes
+    chat: {
+      tag: '3 PM · SUGAR CRASH',
+      panels: [
+        { side: 'left', img: 'img/office_worker/common/한숨.webp', alt: '김대리, rubbing his neck', tint: ['#E4E7EE', '#B7BECC'],
+          line: 'Nope… I need more sugar.\nOvertime tonight, for sure…' },          // 안되겠다 당을 더 채워야겠다… 오늘 야근각이네..
+        { side: 'right', img: 'img/office_worker/02_jollypong_latte/story/유주.webp', alt: 'Yuju, laughing', bg: 'img/office_worker/02_jollypong_latte/story/yuju_panel_bg.webp', tint: ['#FFF0BE', '#F2C94C'],
+          line: 'Try a Jolly Pong latte!\nIt’s sooo good ♡' }                         // 죠리퐁 라떼 함 마셔봐 이거 짱 맛있음
+      ],
+      cta: { next: 'NEXT ➜', go: 'LET’S<br>SHOP!', hint: 'To the snack aisle!' }
+    },
     make: {
       desk: 'img/office_worker/02_jollypong_latte/make/제조배경.webp',                 // inside the store, at the window table
       variant: 'office v-latte',
@@ -454,12 +467,12 @@ window.CUS_SHOPS = {
         fill: 'img/office_worker/02_jollypong_latte/make/라떼만.webp',
         mix: 'img/office_worker/02_jollypong_latte/make/완성품.webp',
         final: 'img/office_worker/02_jollypong_latte/make/완성품.webp',
-        aClosed: 'img/office_worker/02_jollypong_latte/shop/바닐라라떼.webp', aOpened: 'img/office_worker/02_jollypong_latte/shop/바닐라라떼.webp',
+        aClosed: 'img/office_worker/02_jollypong_latte/shop/바닐라라떼.webp', aOpened: 'img/office_worker/02_jollypong_latte/make/뜯은 바닐라라떼.webp',
         bClosed: 'img/office_worker/02_jollypong_latte/shop/죠리퐁.webp',
         pourA: 'img/office_worker/02_jollypong_latte/make/바닐라라떼 붓기.webp', pourB: 'img/office_worker/02_jollypong_latte/make/죠리퐁 붓기.webp'
       },
-      snd: { a: 'rip', b: 'rip' },
-      fx: { a: ['RIP!', 'GLUG GLUG…'], b: ['CRINKLE!', 'RATTLE RATTLE!'] },
+      snd: { a: 'rip', b: 'cereal' },   // b: dry cereal tumbling, not a pour
+      fx: { a: ['RIP!', 'GLUG GLUG…'], b: ['RIP!', 'RATTLE RATTLE~'] },
       alt: { a: 'Vanilla latte pouch', b: 'Jolly Pong bag', aBtn: 'Open and pour the vanilla latte', bBtn: 'Open the Jolly Pong and pile it on', final: 'Finished Jolly Pong latte — vanilla latte over ice with a mountain of Jolly Pong on top' },
       kid: ['Latte first… glug, glug.', 'Now the Jolly Pong… a whole mountain of it.', 'Hmm… is this enough?'],
       steps: ['STEP 1 · TAP THE VANILLA LATTE', 'STEP 2 · TAP THE JOLLY PONG', 'DONE · A JOLLY PONG MOUNTAIN!']
@@ -468,9 +481,11 @@ window.CUS_SHOPS = {
     story: {
       ep: '<b>EP.5</b>BREAK',
       mode: 'latte',
+      sent: 'img/office_worker/02_jollypong_latte/story/카톡보냄.webp',   // the ending: sent to Yuju — smiling on a lovey-dovey heart pattern (Figma AI), no cup
+      taste: 'img/office_worker/02_jollypong_latte/story/음미.webp',   // the first sip, savoring it — on the pastel dessert pattern from Yuju's panel
       smile: 'img/office_worker/02_jollypong_latte/story/냠냠.webp', photo: 'img/office_worker/02_jollypong_latte/story/사진찍는 중.webp', go: 'img/office_worker/02_jollypong_latte/story/가보자.webp',
       shot: 'img/office_worker/02_jollypong_latte/story/사진.webp',
-      memory: { art: 'img/office_worker/02_jollypong_latte/story/유주.webp', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: '“Put Jolly Pong\nin a latte —\nit’s sooo good!”', sfx: '♡' },
+      memory: { art: 'img/office_worker/02_jollypong_latte/story/유주신남.webp', bg: 'img/office_worker/02_jollypong_latte/story/yuju_pink_bg.webp', line: '', note: 'Loves sweets!', sfx: '♡' },   // Yuju (excited) on pale-pink doodle flowers, a doodle arrow: 단거 좋아함
       kakao: {
         room: '유주 ❤️', wall: 'img/office_worker/02_jollypong_latte/story/커플톡방 배경.webp', time: '3:02 PM',
         text: 'Yuju, I tried it your way — it’s seriously so good lol'   // 유주야, 너 말대로 먹어봤는데 진짜 맛있더라ㅋㅋ
@@ -481,8 +496,8 @@ window.CUS_SHOPS = {
         photo: 'Hold on… one photo.',
         go: 'Sugar: refilled.\nOkay, back to work!'           // 당 채웠으니까, 이제 다시 일하러 가자
       },
-      hints: ['One more bite', 'Yuju would love this', 'Take a photo', 'Send it to Yuju', 'Back to work'],
-      steps: ['THE FIRST CRUNCHY BITE', 'ONE MORE BITE…', 'YUJU SAID SO', 'CLICK!', 'TO YUJU ❤️', 'BACK TO WORK'],
+      hints: ['Yuju would love this', 'Take a photo', 'Send it to Yuju'],
+      steps: ['THE FIRST SIP', 'YUJU’S KIND OF TASTE', 'CLICK!', 'TO YUJU ❤️'],
       verdict: 'Vanilla latte + Jolly Pong: crunchy, sweet, and a little bit in love.'
     },
     pay: {
@@ -506,7 +521,7 @@ window.CUS_SHOPS = {
         shelf: 'img/office_worker/02_jollypong_latte/shop/과자진열대.webp', align: 'center',
         kid: 'img/office_worker/common/한숨.webp', kidFit: { x: 36, y: -2, w: 168 },
         mission: 'MISSION · 1 JOLLY PONG',
-        lines: ['Haa… I need something sweet.', 'Oh right… Yuju said this is amazing in a latte.'],   // 아 맞다... 저번에 유주가 이거 이렇게 먹으면 엄청 맛있다 그랬었지
+        lines: ['Jolly Pong… where are you…', 'Found it. A latte’s next, just like Yuju said.'],   // 안되겠다 당을 더 채워야겠다… 오늘 야근각이네.. / 아 맞다... 저번에 유주가 이거 이렇게 먹으면 엄청 맛있다 그랬었지
         items: [
           { id: 'jolly', name: 'Jolly Pong', img: 'img/office_worker/02_jollypong_latte/shop/죠리퐁.webp', sfx: 'CRINKLE!',
             hot: { x: 406, y: 572, w: 214, h: 164 }, slot: { x: 196, y: 128, w: 104, h: 124, r: 6 } }
