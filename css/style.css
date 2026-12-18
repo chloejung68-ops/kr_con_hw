@@ -2539,3 +2539,38 @@ img.cereal-bit { width: 22px; height: auto; border-radius: 0; background: none; 
 /* guide: no big dashed frame — just the glow, sparkles and the TAP TO GRAB tag */
 .has-guide .hot::after, .has-guide .hot:hover::after, .has-guide .hot:focus-visible::after { border-color: transparent; box-shadow: none; filter: none; animation: none; }
 .has-guide .hot:not(.is-picked)::after, .has-guide .hot:not(.is-picked):hover::after, .has-guide .hot:not(.is-picked):focus-visible::after { border-color: transparent; box-shadow: none; filter: none; animation: none; }
+
+/* side-tail chat bubbles: text centred in the body (the tail takes the first ~27px) */
+.chat-cut.bubble-side .talk-bubble p { left: 44px; top: 22px; width: 306px; }
+.chat-cut.bubble-left .talk-bubble p { left: 20px; top: 22px; width: 306px; }
+
+/* Jolly Pong: its TAP TO GRAB tag drops below the kid's speech bubble */
+.hot.tag-low .pick-tag { top: 96px; }
+
+/* office worker's own card: matte black with gold, a contactless mark — not mom's purple toy card */
+.mom-card .card-wave { display: none; }
+.mom-card.is-office {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.14) 0%, transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #2B2838 0%, #15121F 60%, #0B0912 100%);
+  color: #E9D9A6;
+}
+.mom-card.is-office::after {               /* thin gold stripe along the bottom */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 5px; height: 3px;
+  background: linear-gradient(90deg, transparent, #D8B45E 20%, #F3DE9A 50%, #D8B45E 80%, transparent);
+  opacity: .85;
+}
+.mom-card.is-office .card-brand { color: #F3DE9A; letter-spacing: .12em; font-size: 13px; }
+.mom-card.is-office .card-chip { left: 16px; top: 33px; background: linear-gradient(135deg, #FBEBB0, #C99A3C 60%, #9C7428); border-color: rgba(0,0,0,.55); }
+.mom-card.is-office .card-name { top: 62px; color: #FFFFFF; font-size: 15px; letter-spacing: .1em; }
+.mom-card.is-office .card-num { top: 82px; color: #CFC6A8; letter-spacing: .14em; }
+.mom-card.is-office .card-wave {
+  display: block; position: absolute; left: 52px; top: 35px; width: 18px; height: 18px;
+  border: 2.5px solid #E9D9A6; border-color: #E9D9A6 #E9D9A6 transparent transparent; border-radius: 50%;
+  transform: rotate(45deg); opacity: .8;
+  box-shadow: 4px -4px 0 -2.5px transparent;
+}
+.mom-card .card-pre { font-style: normal; }
+.mom-card.is-office .card-pre { font-size: 0; }
+.mom-card.is-office .card-pre::before { content: '•••• •••• '; font-size: 10px; letter-spacing: .1em; }

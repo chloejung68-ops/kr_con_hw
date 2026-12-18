@@ -612,7 +612,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     const sparkle = item.sparkle || (shop.data && shop.data.guide ? 'gold' : false);   // guided shops: gold glints on what to buy
-    b.className = 'hot' + (sparkle ? ' is-sparkly' : '') + (sparkle === 'gold' ? ' is-gold' : '') + (item.after ? ' is-later' : '');
+    b.className = 'hot' + (sparkle ? ' is-sparkly' : '') + (sparkle === 'gold' ? ' is-gold' : '') + (item.after ? ' is-later' : '') + (item.tag ? ' tag-' + item.tag : '');   // tag-low: TAP TO GRAB sits lower (kid's bubble covers the top)
     b.dataset.id = item.id;
     b.setAttribute('aria-label', 'Grab ' + item.name);
     b.style.cssText = `--x:${item.hot.x}px;--y:${item.hot.y}px;--w:${item.hot.w}px;--h:${item.hot.h}px`;
@@ -920,9 +920,10 @@
     payEl.kidPanel.style.setProperty('--tone', CHARS[idx].tone);
     if (d.panelDots) payEl.kidPanel.style.setProperty('--dots', d.panelDots); else payEl.kidPanel.style.removeProperty('--dots');
     // whose card: mom's (default) or the character's own (cfg.cardImg, e.g. a portrait student card)
-    payEl.card.classList.remove('is-portrait');
+    payEl.card.classList.remove('is-portrait', 'is-office');
     if (cfg.cardShape) payEl.card.classList.add(cfg.cardShape);
-    const photo = cfg.cardImg || momPhoto;
+    if (cfg.cardSkin) payEl.card.classList.add(cfg.cardSkin);     // office worker: his own black card, not mom's purple one
+    const photo = cfg.cardImg || (cfg.cardSkin ? '' : momPhoto);
     payEl.card.classList.toggle('has-photo', !!photo);
     if (photo) payEl.cardPhoto.src = photo; else payEl.cardPhoto.removeAttribute('src');
     payEl.card.setAttribute('aria-label', cfg.cardLabel || 'Pay with mom’s card');
@@ -2766,7 +2767,7 @@
       cut.style.cssText = `--clip:${clip};--tint:${tint};--dot:${dot}`;
       cut.innerHTML = `<div class="cc-sh"></div><div class="cc-clip">${p.bg ? `<img class="cc-bg" src="${p.bg}" alt="">` : ''}<div class="cc-lines"></div><div class="cc-dots"></div><img class="cc-girl" src="${p.img || d.girls[p.girl]}" alt="${p.alt || 'Friend ' + p.girl}"></div>` +
         `<svg class="cc-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${clipPts(clip)}"/></svg>` +
-        `<div class="talk-bubble"><img src="img/sweet_kid/bubbles/talk_down.svg" alt=""><p></p></div>`;   // tail points straight down at her (bubble made in Figma)
+        `<div class="talk-bubble"><img src="img/sweet_kid/bubbles/${p.bubble ? 'talk_side' : 'talk_down'}.svg" alt=""><p></p></div>`;   // tail down at her (Figma bubble) · side bubbles: tail sideways toward the speaker
       cut.querySelector('p').textContent = p.line;
       chatEl.panels.appendChild(cut);
       return cut;

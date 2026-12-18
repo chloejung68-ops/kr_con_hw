@@ -407,7 +407,7 @@ window.CUS_SHOPS = {
       ],
       counterH: { lemonade: 150, ice: 132, milkis: 126 },
       card: '0915',
-      cardName: 'MY CARD', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
+      cardName: 'MY CARD', cardSkin: 'is-office', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
       cardLabel: 'Pay with my card', paidWith: 'My card',
       mission: 'MISSION · PAY WITH YOUR CARD',
       kid:   ['Beep… beep… beep.', 'My own card. A little treat for tonight.', 'Paid. Okay… five minutes of freedom.'],
@@ -510,7 +510,7 @@ window.CUS_SHOPS = {
       ],
       counterH: { jolly: 150, ice: 132, latte: 140 },
       card: '0915',
-      cardName: 'MY CARD', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
+      cardName: 'MY CARD', cardSkin: 'is-office', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
       cardLabel: 'Pay with my card', paidWith: 'My card',
       mission: 'MISSION · PAY WITH YOUR CARD',
       kid:   ['Beep… beep… beep.', 'A little snack break. Just this once.', 'Paid. Let’s try Yuju’s recipe.'],
@@ -524,7 +524,7 @@ window.CUS_SHOPS = {
         lines: ['Jolly Pong… where are you…', 'Found it. A latte’s next, just like Yuju said.'],   // 안되겠다 당을 더 채워야겠다… 오늘 야근각이네.. / 아 맞다... 저번에 유주가 이거 이렇게 먹으면 엄청 맛있다 그랬었지
         items: [
           { id: 'jolly', name: 'Jolly Pong', img: 'img/office_worker/02_jollypong_latte/shop/죠리퐁.webp', sfx: 'CRINKLE!',
-            hot: { x: 406, y: 572, w: 214, h: 164 }, slot: { x: 170, y: 138, w: 98, h: 116, r: 4 } }
+            tag: 'low', hot: { x: 406, y: 572, w: 214, h: 164 }, slot: { x: 170, y: 138, w: 98, h: 116, r: 4 } }
         ],
         cta: 'LATTE &amp;<br>ICE CUP', ctaOn: 'Next stop: the ice cup freezer'
       },
