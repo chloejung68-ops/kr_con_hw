@@ -868,7 +868,8 @@
 
   function talk(el, text) {
     el.textContent = text;
-    restart(el.parentElement, 'is-pop');
+    el.parentElement.classList.toggle('is-empty', !text);   // '' = he says nothing yet (no bubble)
+    if (text) restart(el.parentElement, 'is-pop');
   }
   function payFx(text, x, y, opts = {}) {      // panel coords → frame coords
     const keep = shopEl.fx; shopEl.fx = payEl.fx;
@@ -1239,6 +1240,7 @@
     if (pic.pourA) makeEl.pourA.src = pic.pourA; else makeEl.pourA.removeAttribute('src');
     makeEl.pourA.classList.remove('is-on'); makeEl.pourA.getAnimations().forEach(an => an.cancel());
     makeEl.view.className = 'make-view' + (cfg.variant ? ' v-' + cfg.variant : '');
+    document.querySelector('#screen-make').classList.toggle('is-office', /office/.test(cfg.variant || ''));   // office: his bubble sits beside his head
     fitKid(makeEl.kid, cfg.kidFit ? { kidFit: { happy: cfg.kidFit } } : {}, cfg.kidImg || CHARS[idx].img, 'happy');   // OFFICE: his calm 'making' face
     makeEl.kidPanel.style.setProperty('--tone', CHARS[idx].tone);
     makeEl.cupBanana.className = 'cup-img cup-fill';

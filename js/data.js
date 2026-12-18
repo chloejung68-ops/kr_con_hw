@@ -410,7 +410,7 @@ window.CUS_SHOPS = {
       cardName: 'MY CARD', cardSkin: 'is-office', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
       cardLabel: 'Pay with my card', paidWith: 'My card',
       mission: 'MISSION · PAY WITH YOUR CARD',
-      kid:   ['Beep… beep… beep.', 'My own card. A little treat for tonight.', 'Paid. Okay… five minutes of freedom.'],
+      kid:   ['', 'My own card. A little treat for tonight.', 'Paid. Okay… five minutes of freedom.'],
       clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.']
     },
     stages: [
@@ -434,7 +434,7 @@ window.CUS_SHOPS = {
         lines: ['Milkis… where is it…', 'Haa… you’re getting me through tonight.'],
         items: [
           { id: 'milkis', name: 'Milkis', img: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp', sfx: 'FIZZY!',
-            hot: { x: 148, y: 16, w: 380, h: 188 }, slot: { x: 200, y: 118, w: 72, h: 152, r: 6 } }
+            hot: { x: 512, y: 243, w: 385, h: 290 }, slot: { x: 200, y: 118, w: 72, h: 152, r: 6 } }
         ],
         cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
       }
@@ -513,7 +513,7 @@ window.CUS_SHOPS = {
       cardName: 'MY CARD', cardSkin: 'is-office', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
       cardLabel: 'Pay with my card', paidWith: 'My card',
       mission: 'MISSION · PAY WITH YOUR CARD',
-      kid:   ['Beep… beep… beep.', 'A little snack break. Just this once.', 'Paid. Let’s try Yuju’s recipe.'],
+      kid:   ['', 'A little snack break. Just this once.', 'Paid. Let’s try Yuju’s recipe.'],
       clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.']
     },
     stages: [
