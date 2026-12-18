@@ -524,7 +524,7 @@ window.CUS_SHOPS = {
         lines: ['Jolly Pong… where are you…', 'Found it. A latte’s next, just like Yuju said.'],   // 안되겠다 당을 더 채워야겠다… 오늘 야근각이네.. / 아 맞다... 저번에 유주가 이거 이렇게 먹으면 엄청 맛있다 그랬었지
         items: [
           { id: 'jolly', name: 'Jolly Pong', img: 'img/office_worker/02_jollypong_latte/shop/죠리퐁.webp', sfx: 'CRINKLE!',
-            hot: { x: 406, y: 572, w: 214, h: 164 }, slot: { x: 196, y: 128, w: 104, h: 124, r: 6 } }
+            hot: { x: 406, y: 572, w: 214, h: 164 }, slot: { x: 170, y: 138, w: 98, h: 116, r: 4 } }
         ],
         cta: 'LATTE &amp;<br>ICE CUP', ctaOn: 'Next stop: the ice cup freezer'
       },

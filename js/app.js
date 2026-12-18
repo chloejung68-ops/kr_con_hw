@@ -2471,8 +2471,18 @@
   function crunchSound(n) {                              // crunchy cereal: a few quick, crackly bites
     try { const ac = ctx(), t = ac.currentTime; for (let i = 0; i < n; i++) { const at = t + i * .17 + Math.random() * .05; noiseHit(ac, at, .07, 2200 + Math.random() * 1800, .55); noiseHit(ac, at + .03, .05, 3800, .3); } } catch (e) { /* no audio */ }
   }
-  function shutterSound() {                              // phone camera: ch-chk
-    try { const ac = ctx(), t = ac.currentTime; noiseHit(ac, t, .045, 3000, .7); noiseHit(ac, t + .07, .06, 1800, .6); } catch (e) { /* no audio */ }
+  function shutterSound() {                              // phone camera: a crisp, loud "찰-칵" (click … clack)
+    try {
+      const ac = ctx(), t = ac.currentTime;
+      const tick = (at, freq, vol, dur, body) => {        // bright click + a short mechanical thunk under it
+        noiseHit(ac, at, dur, freq, vol);
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.setValueAtTime(body, at); o.frequency.exponentialRampToValueAtTime(body * .45, at + .05);
+        g.gain.setValueAtTime(.22, at); g.gain.exponentialRampToValueAtTime(.001, at + .06);
+        o.connect(g).connect(ac.destination); o.start(at); o.stop(at + .07);
+      };
+      tick(t, 5200, 1.6, .03, 420);                        // 찰
+      tick(t + .085, 2600, 1.5, .05, 260);                 // 칵
+    } catch (e) { /* no audio */ }
   }
   function kakaoSound() {                                // message sent: a soft little blip
     try {

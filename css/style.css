@@ -2536,3 +2536,6 @@ img.cereal-bit { width: 22px; height: auto; border-radius: 0; background: none; 
 /* keep Yuju's chat line clear of THE END: a slimmer card nudged right, the phone a touch smaller */
 .v-latte .story-end { left: 1052px; width: 340px; }
 .v-latte .story-kakao.is-on { transform: rotate(3deg) scale(.95); transform-origin: 0 0; }
+/* guide: no big dashed frame — just the glow, sparkles and the TAP TO GRAB tag */
+.has-guide .hot::after, .has-guide .hot:hover::after, .has-guide .hot:focus-visible::after { border-color: transparent; box-shadow: none; filter: none; animation: none; }
+.has-guide .hot:not(.is-picked)::after, .has-guide .hot:not(.is-picked):hover::after, .has-guide .hot:not(.is-picked):focus-visible::after { border-color: transparent; box-shadow: none; filter: none; animation: none; }
