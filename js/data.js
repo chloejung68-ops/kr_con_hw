@@ -9,8 +9,8 @@ window.CUS_CHARACTERS = [
     tone: '#EADFF7',        // character panel background
     toneDots: '#D9C8F2',    // craving panel screentone
     comboDots: 'rgba(156,122,216,.55)', // picked combo screentone
-    bg: 'img/bg_sweet.png',
-    img: 'img/char_sweet.png',
+    bg: 'img/bg_sweet.webp',
+    img: 'img/char_sweet.webp',
     // detail-page cutout box (left, top, width, height)
     cut: { x: 21.6, y: 56, w: 482.7, h: 724 },
     bubble: { x: 353, y: 20, w: 224, h: 191, tw: 151, text: 'Ten minutes until class! Let’s eat something sweet!' },
@@ -38,8 +38,8 @@ window.CUS_CHARACTERS = [
     tone: '#DCEBF7',
     toneDots: '#A9C9E8',
     comboDots: 'rgba(94,155,216,.55)',
-    bg: 'img/bg_fuel.png',
-    img: 'img/char_fuel.png',
+    bg: 'img/bg_fuel.webp',
+    img: 'img/char_fuel.webp',
     cut: { x: 21.5, y: 56, w: 482.7, h: 724 },
     bubble: { x: 316, y: 15, w: 224, h: 163, tw: 151, text: 'Class starts soon… can we make this a proper meal?' },
     tail: { base: [342, 142], tip: [298, 168], spread: 11 },
@@ -65,8 +65,8 @@ window.CUS_CHARACTERS = [
     tone: '#FADDD6',
     toneDots: '#EBB4A7',
     comboDots: 'rgba(236,127,102,.55)',
-    bg: 'img/bg_mix.png',
-    img: 'img/char_mix.png',
+    bg: 'img/bg_mix.webp',
+    img: 'img/char_mix.webp',
     cut: { x: 26, y: 168, w: 525, h: 612 },
     bubble: { x: 291, y: 56, w: 242, h: 146, tw: 169, text: 'Wait, put that in too! We’re making our own combo.' },
     tail: { base: [332, 182], tip: [306, 218], spread: 11 },
@@ -92,8 +92,8 @@ window.CUS_CHARACTERS = [
     tone: '#E5EEDA',
     toneDots: '#BCD2A4',
     comboDots: 'rgba(125,178,87,.55)',
-    bg: 'img/bg_break.png',
-    img: 'img/char_break.png',
+    bg: 'img/bg_break.webp',
+    img: 'img/char_break.webp',
     cut: { x: 21.5, y: 56, w: 482.7, h: 724 },
     bubble: { x: 302, y: 16, w: 267, h: 135, tw: 194, text: 'Just a quick break. Something cool sounds good.' },
     tail: { base: [322, 122], tip: [286, 146], spread: 11 },
@@ -126,21 +126,21 @@ window.CUS_SHOPS = {
     total: 3,
     // EP.4 MAKE — mix it on the window table
     make: {
-      desk: 'img/sweet_kid/01_banana_milk/make/책상.png',
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.webp',
       kid: ['Banana milk goes in first!', 'Now the choco… glug, glug!', 'Ta-da! Banana-choco milk!'],
       steps: ['STEP 1 · TAP THE BANANA MILK', 'STEP 2 · TAP THE CHOCO MILK', 'DONE · BANANA-CHOCO MILK!']
     },
     // FINALE — first sip
     sip: {
-      bg: 'img/sweet_kid/common/마지막_편의점배경.png',
-      kidSip: 'img/sweet_kid/01_banana_milk/sip/mmm_초딩.png',      // sipping, eyes closed — "Mmm…" and "worth it"
-      kidFreeze: 'img/sweet_kid/01_banana_milk/sip/머리띵.png',     // hand on the forehead — brain freeze
+      bg: 'img/sweet_kid/common/마지막_편의점배경.webp',
+      kidSip: 'img/sweet_kid/01_banana_milk/sip/mmm_초딩.webp',      // sipping, eyes closed — "Mmm…" and "worth it"
+      kidFreeze: 'img/sweet_kid/01_banana_milk/sip/머리띵.webp',     // hand on the forehead — brain freeze
       lines: ['Mmm…!', 'BRAIN FREEZE—!!', '…totally worth it. 10/10, would sip again!'],
       verdict: 'Banana + choco = GENIUS.'
     },
     // EP.3 PAY — counter scene after shopping
     pay: {
-      counter: 'img/sweet_kid/common/계산대.png',
+      counter: 'img/sweet_kid/common/계산대.webp',
       prices: { banana: 1700, choco: 1500, ice: 900 },   // ₩
       ko: { banana: '바나나맛우유', choco: '초코에몽', ice: '얼음컵' },   // Korean names on the real packs (TRY IT FOR REAL list)
       // recipe cards (TRY IT FOR REAL → SAVING IT FOR YOUR TRIP?) — one PNG per food: its products + how to make it
@@ -153,27 +153,27 @@ window.CUS_SHOPS = {
       kid:   ['Okay… beep, beep, beep!', 'Mom said I can use her card!', 'Paid! Thanks, Mom!'],
       clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.']
     },
-    kidSearch: 'img/sweet_kid/common/초딩고민.png',   // worried look while hunting
+    kidSearch: 'img/sweet_kid/common/초딩고민.webp',   // worried look while hunting
     stages: [
       {
-        shelf: 'img/sweet_kid/01_banana_milk/shop/1인칭 음료 진열대.png', align: 'center',
+        shelf: 'img/sweet_kid/01_banana_milk/shop/1인칭 음료 진열대.webp', align: 'center',
         mission: 'MISSION · 1 BANANA MILK + 1 CHOCO MILK',
         lines: ['Banana milk and choco milk… where are they?', 'One more to go!', 'Got both! Now… an ice cup!'],
         items: [
-          { id: 'banana', name: 'Banana Milk', img: 'img/sweet_kid/01_banana_milk/shop/바나나우유.png', sfx: 'GRAB!',
+          { id: 'banana', name: 'Banana Milk', img: 'img/sweet_kid/01_banana_milk/shop/바나나우유.webp', sfx: 'GRAB!',
             hot: { x: 108, y: 268, w: 392, h: 262 }, slot: { x: 70, y: 162, w: 112, h: 110, r: -3 } },
-          { id: 'choco', name: 'Choco Milk', img: 'img/sweet_kid/01_banana_milk/shop/초코에몽.png', sfx: 'SNAG!',
+          { id: 'choco', name: 'Choco Milk', img: 'img/sweet_kid/01_banana_milk/shop/초코에몽.webp', sfx: 'SNAG!',
             hot: { x: 510, y: 246, w: 372, h: 284 }, slot: { x: 168, y: 130, w: 70, h: 140, r: 4 } }
         ],
         cta: 'GRAB AN<br>ICE CUP', ctaOn: 'Next stop: the ice cup freezer'
       },
       {
-        shelf: 'img/sweet_kid/01_banana_milk/shop/얼음컵.png', shelfOpen: 'img/sweet_kid/01_banana_milk/shop/얼음컵화면_문열림.png', align: 'left',
+        shelf: 'img/sweet_kid/01_banana_milk/shop/얼음컵.webp', shelfOpen: 'img/sweet_kid/01_banana_milk/shop/얼음컵화면_문열림.webp', align: 'left',
         mission: 'MISSION · 1 ICE CUP (MEDIUM)',
         lines: ['Ice cups are in the freezer… open it up!', 'Medium size — the blue one!', 'All three! Let’s go pay!'],
         handle: { x: 12, y: 486, w: 90, h: 128, label: 'SLIDE TO OPEN →' },
         items: [
-          { id: 'ice', name: 'Ice Cup', img: 'img/sweet_kid/01_banana_milk/shop/얼음컵 중.png', sfx: 'CLINK!', sparkle: true, sound: 'ice',
+          { id: 'ice', name: 'Ice Cup', img: 'img/sweet_kid/01_banana_milk/shop/얼음컵 중.webp', sfx: 'CLINK!', sparkle: true, sound: 'ice',
             hot: { x: 338, y: 488, w: 322, h: 192 }, slot: { x: 116, y: 170, w: 86, h: 102, r: -2 } }
         ],
         cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
@@ -185,9 +185,9 @@ window.CUS_SHOPS = {
   'sweet-02': {
     total: 2,
     music: 'sound/cute-music.mp3',   // "Cute Music" by danyvin (Pixabay) — replaces the default song for this combo
-    kidSearch: 'img/sweet_kid/common/초딩고민.png',
+    kidSearch: 'img/sweet_kid/common/초딩고민.webp',
     pay: {
-      counter: 'img/sweet_kid/common/계산대.png',
+      counter: 'img/sweet_kid/common/계산대.webp',
       prices: { milkbread: 3100, chocobread: 3100 },   // ₩, from the shelf tags
       ko: { milkbread: '우유크림빵', chocobread: '초코크림빵' },
       recipes: [
@@ -203,15 +203,15 @@ window.CUS_SHOPS = {
     },
     // EP.4 EAT — tear a bag → comic insert panel with the cross-section → the kid takes a bite
     eat: {
-      bg: 'img/sweet_kid/common/마지막_편의점배경.png',
+      bg: 'img/sweet_kid/common/마지막_편의점배경.webp',
       // bubbles: vector redraws of the C_US bubbles (img/sweet_kid/bubbles/eat_line.svg, eat_round.svg) + live text — crisp at any size
       start: 'Milk or choco\nwhich one go first?',
       steps: ['TAP A CREAM BREAD TO EAT', 'NOW TAP THE OTHER ONE!', 'DONE · CREAM BREAD PARTY!'],
       breads: [
-        { id: 'milkbread', bag: 'img/sweet_kid/02_cream_bread/shop/우유크림빵.png', cut: 'img/sweet_kid/02_cream_bread/eat/크림반갈.png', kid: 'img/sweet_kid/02_cream_bread/eat/우유크림먹방.png',
+        { id: 'milkbread', bag: 'img/sweet_kid/02_cream_bread/shop/우유크림빵.webp', cut: 'img/sweet_kid/02_cream_bread/eat/크림반갈.webp', kid: 'img/sweet_kid/02_cream_bread/eat/우유크림먹방.webp',
           title: 'YONSEI MILK CREAM BREAD', sfx: 'FLUFFY~!', sfx2: 'SO CREAMY!', bite: 'NOM!',
           line: 'Mmm… the milk\ncream is SO soft…!!' },
-        { id: 'chocobread', bag: 'img/sweet_kid/02_cream_bread/shop/초코크림빵.png', cut: 'img/sweet_kid/02_cream_bread/eat/초코반갈.png', kid: 'img/sweet_kid/02_cream_bread/eat/초코크림먹방.png',
+        { id: 'chocobread', bag: 'img/sweet_kid/02_cream_bread/shop/초코크림빵.webp', cut: 'img/sweet_kid/02_cream_bread/eat/초코반갈.webp', kid: 'img/sweet_kid/02_cream_bread/eat/초코크림먹방.webp',
           title: 'YONSEI CHOCO CREAM BREAD', sfx: 'CHOCO!!', sfx2: 'CRUNCHY CHIPS!', bite: 'CHOMP!',
           line: 'Choco chips?! Crunchy AND creamy!' }
       ],
@@ -220,13 +220,13 @@ window.CUS_SHOPS = {
     },
     stages: [
       {
-        shelf: 'img/sweet_kid/02_cream_bread/shop/크림빵_진열대.png', align: 'center',
+        shelf: 'img/sweet_kid/02_cream_bread/shop/크림빵_진열대.webp', align: 'center',
         mission: 'MISSION · 1 MILK CREAM BREAD + 1 CHOCO CREAM BREAD',
         lines: ['Yonsei cream bread… milk and choco. Where are they?', 'One more — the choco one!', 'Got both! Let’s go pay!'],
         items: [
-          { id: 'milkbread', name: 'Milk Cream Bread', img: 'img/sweet_kid/02_cream_bread/shop/우유크림빵.png', sfx: 'GRAB!',
+          { id: 'milkbread', name: 'Milk Cream Bread', img: 'img/sweet_kid/02_cream_bread/shop/우유크림빵.webp', sfx: 'GRAB!',
             hot: { x: 300, y: 256, w: 192, h: 258 }, slot: { x: 40, y: 50, w: 160, h: 138, r: -9 } },
-          { id: 'chocobread', name: 'Choco Cream Bread', img: 'img/sweet_kid/02_cream_bread/shop/초코크림빵.png', sfx: 'SNAG!',
+          { id: 'chocobread', name: 'Choco Cream Bread', img: 'img/sweet_kid/02_cream_bread/shop/초코크림빵.webp', sfx: 'SNAG!',
             hot: { x: 508, y: 256, w: 192, h: 258 }, slot: { x: 124, y: 62, w: 160, h: 138, r: 7 } }
         ],
         cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
@@ -238,15 +238,15 @@ window.CUS_SHOPS = {
   'fuel-01': {
     total: 2,
     music: 'sound/2am-lofi-vibes.mp3',   // "2AM Lofi Vibes" by Music-for-Videos (Pixabay) — sleepy late-night study beat
-    kidSearch: 'img/fuel_student/common/고민하는 표정.png',   // blank, half-asleep look while hunting
-    kidRest: 'img/fuel_student/common/무표정.png',            // every other bust shot: deadpan (same framing as the search face)
+    kidSearch: 'img/fuel_student/common/고민하는 표정.webp',   // blank, half-asleep look while hunting
+    kidRest: 'img/fuel_student/common/무표정.webp',            // every other bust shot: deadpan (same framing as the search face)
     // where the cutout sits in the little kid panel (240 × 220): search face / every other shot
     kidFit: { search: { x: -64, y: -66, w: 365 }, happy: { x: -64, y: -66, w: 365 } },
     panelDots: '#5E9BD8',
     talk: 'talk-big',
     // EP.3 PAY — same counter, pays with his own student check card
     pay: {
-      counter: 'img/sweet_kid/common/계산대.png',
+      counter: 'img/sweet_kid/common/계산대.webp',
       prices: { omori: 1500, tunamayo: 1500 },        // ₩ — ramen from the shelf tag
       ko: { omori: '오모리 김치찌개라면', tunamayo: '참치마요 삼각김밥' },
       recipes: [
@@ -256,7 +256,7 @@ window.CUS_SHOPS = {
       counterH: { omori: 162, tunamayo: 84 },        // big cup clearly taller than a hand-sized rice ball
       queueX: [140, 300], doneX: [612, 760],
       card: '0000',
-      cardImg: 'img/fuel_student/01_kimchi_ramen/pay/학생체크카드_crop.png', cardShape: 'is-portrait',
+      cardImg: 'img/fuel_student/01_kimchi_ramen/pay/학생체크카드_crop.webp', cardShape: 'is-portrait',
       cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your student card on the reader',
       cardLabel: 'Pay with my student card', paidWith: 'Student card',
       mission: 'MISSION · PAY WITH YOUR STUDENT CARD',
@@ -266,16 +266,16 @@ window.CUS_SHOPS = {
     },
     // EP.4 COOK — same window table as SWEET's MAKE: tear the lid, then rip & pour both soup packets (any order)
     cook: {
-      desk: 'img/sweet_kid/01_banana_milk/make/책상.png',
-      cup: 'img/fuel_student/01_kimchi_ramen/shop/오모리라면.png', cupOpen: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 오모리.png',
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.webp',
+      cup: 'img/fuel_student/01_kimchi_ramen/shop/오모리라면.webp', cupOpen: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 오모리.webp',
       packets: [
-        { id: 'kimchi', kind: 'kimchi', name: 'kimchi soup', img: 'img/fuel_student/01_kimchi_ramen/cook/오모리 김치 스프.png', open: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 오모리 김치 스프.png',
-          topping: 'img/fuel_student/01_kimchi_ramen/cook/김치스프.png', sfx: 'SQUISH…' },
-        { id: 'powder', kind: 'powder', name: 'soup powder', img: 'img/fuel_student/01_kimchi_ramen/cook/오모리 분말스프.png', open: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 분말 스프.png',
-          topping: 'img/fuel_student/01_kimchi_ramen/cook/라면스프.png', sfx: 'SHHHH…' }
+        { id: 'kimchi', kind: 'kimchi', name: 'kimchi soup', img: 'img/fuel_student/01_kimchi_ramen/cook/오모리 김치 스프.webp', open: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 오모리 김치 스프.webp',
+          topping: 'img/fuel_student/01_kimchi_ramen/cook/김치스프.webp', sfx: 'SQUISH…' },
+        { id: 'powder', kind: 'powder', name: 'soup powder', img: 'img/fuel_student/01_kimchi_ramen/cook/오모리 분말스프.webp', open: 'img/fuel_student/01_kimchi_ramen/cook/뜯은 분말 스프.webp',
+          topping: 'img/fuel_student/01_kimchi_ramen/cook/라면스프.webp', sfx: 'SHHHH…' }
       ],
       // hot water: comic panel over the dispenser photo — animated stream, splashes, steam
-      water: { img: 'img/fuel_student/01_kimchi_ramen/cook/정수기.png', sfx: 'GLUG GLUG…', sfx2: '90°C · HOT!' },
+      water: { img: 'img/fuel_student/01_kimchi_ramen/cook/정수기.webp', sfx: 'GLUG GLUG…', sfx2: '90°C · HOT!' },
       steps: ['STEP 1 · GRAB THE LID & PULL IT BACK', 'STEP 2 · TAP A SOUP PACKET TO POUR', 'NOW THE OTHER PACKET!',
               'STEP 3 · TAP THE CUP FOR HOT WATER', 'DONE · NOW WAIT 3 MINUTES'],
       kid: ['Lid first… grab the tab and peel.', 'Kimchi soup, powder soup… whatever, one at a time.', 'One more packet…',
@@ -283,7 +283,7 @@ window.CUS_SHOPS = {
       cta: { word: 'LET IT<br>COOK!', hint: 'Hot water first', on: 'Next: wait 3 minutes' },
       // 3-minute wait: chopsticks hold the lid shut, the timer ticks a little… time skip → 00:00, beep beep beep
       wait: {
-        img: 'img/fuel_student/01_kimchi_ramen/cook/젓가락 고정.png', seconds: 180, tick: 3,
+        img: 'img/fuel_student/01_kimchi_ramen/cook/젓가락 고정.webp', seconds: 180, tick: 3,
         skip: 'A LITTLE WHILE LATER…',
         steps: ['STEP 4 · WAIT 3 MINUTES', 'DONE · RAMEN READY!'],
         kid: ['Chopsticks on the lid… now we wait.', 'Huh…? Did I just doze off?', 'It’s ready! Finally… food.']
@@ -293,10 +293,10 @@ window.CUS_SHOPS = {
     },
     // EP.5 MEAL — a table in the store: chopsticks off the ramen, unwrap the rice ball the proper way (strip ↓, right →, left ←)
     meal: {
-      bg: 'img/fuel_student/01_kimchi_ramen/eat/뷰.png',
-      cupWait: 'img/fuel_student/01_kimchi_ramen/cook/젓가락 고정.png', cupDone: 'img/fuel_student/01_kimchi_ramen/eat/조리완 오모리.png',
+      bg: 'img/fuel_student/01_kimchi_ramen/eat/뷰.webp',
+      cupWait: 'img/fuel_student/01_kimchi_ramen/cook/젓가락 고정.webp', cupDone: 'img/fuel_student/01_kimchi_ramen/eat/조리완 오모리.webp',
       onigiri: {
-        base: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯1.png', left: 'img/fuel_student/01_kimchi_ramen/eat/왼쪽비닐.png', nori: 'img/fuel_student/01_kimchi_ramen/eat/비닐 다 벗긴 삼각김밥.png', strip: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯1(뜯긴 부분).png', right: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯2_비닐_오른쪽.png',
+        base: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯1.webp', left: 'img/fuel_student/01_kimchi_ramen/eat/왼쪽비닐.webp', nori: 'img/fuel_student/01_kimchi_ramen/eat/비닐 다 벗긴 삼각김밥.webp', strip: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯1(뜯긴 부분).webp', right: 'img/fuel_student/01_kimchi_ramen/eat/삼김_뜯2_비닐_오른쪽.webp',
         tags: { strip: '① PULL THE STRIP DOWN ↓', right: '② SLIDE THE RIGHT SIDE OFF →', left: '③ NOW THE LEFT SIDE ←' }
       },
       steps: { both: 'TAP THE CHOPSTICKS · UNWRAP THE RICE BALL', ramen: 'NOW TAP THE CHOPSTICKS', og: 'NOW UNWRAP THE RICE BALL', done: 'DONE · READY TO EAT!' },
@@ -313,10 +313,10 @@ window.CUS_SHOPS = {
     },
     // EP.6 BREAK — mukbang, a humming kid outside, a memory… and then the clock
     story: {
-      smile: 'img/fuel_student/01_kimchi_ramen/story/싱긋.png', huh: 'img/fuel_student/01_kimchi_ramen/story/물음표.png',   // "?.png" — the ? must be URL-escaped
-      shock: 'img/fuel_student/01_kimchi_ramen/story/헉.png', shockFront: 'img/fuel_student/01_kimchi_ramen/story/헉_front.png',
-      kid: { art: 'img/fuel_student/01_kimchi_ramen/story/남초딩신남.png', bg: 'img/fuel_student/01_kimchi_ramen/story/kid_panel_bg.png' },          // big pastel cream-bun & candy doodles (Figma AI)
-      memory: { art: 'img/fuel_student/common/회상.png', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: 'I used to smile\nlike that over\nlittle things too…' },
+      smile: 'img/fuel_student/01_kimchi_ramen/story/싱긋.webp', huh: 'img/fuel_student/01_kimchi_ramen/story/물음표.webp',   // "?.png" — the ? must be URL-escaped
+      shock: 'img/fuel_student/01_kimchi_ramen/story/헉.webp', shockFront: 'img/fuel_student/01_kimchi_ramen/story/헉_front.webp',
+      kid: { art: 'img/fuel_student/01_kimchi_ramen/story/남초딩신남.webp', bg: 'img/fuel_student/01_kimchi_ramen/story/kid_panel_bg.webp' },          // big pastel cream-bun & candy doodles (Figma AI)
+      memory: { art: 'img/fuel_student/common/회상.webp', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: 'I used to smile\nlike that over\nlittle things too…' },
       lines: {
         smile: 'Ahh… now I feel\nalive again.',
         shock: 'It’s already 3:30??\nNO WAY!!\nI’m gonna be late!!'
@@ -327,22 +327,22 @@ window.CUS_SHOPS = {
     },   // bigger shop bubble, nudged right (tail on his shoulder)
     stages: [
       {
-        shelf: 'img/fuel_student/01_kimchi_ramen/shop/라면진열대.png', align: 'center',
+        shelf: 'img/fuel_student/01_kimchi_ramen/shop/라면진열대.webp', align: 'center',
         mission: 'MISSION · 1 OMORI KIMCHI STEW RAMEN',
         lines: ['Ugh… so tired. My friends say Omori kimchi stew ramen is the best…', 'Found it… okay, this better be worth it.'],
         items: [
-          { id: 'omori', name: 'Omori Kimchi Stew Ramen', img: 'img/fuel_student/01_kimchi_ramen/shop/오모리라면.png', sfx: 'FINALLY…', sparkle: 'gold',   // gold glints — white ones vanish on the white cup
+          { id: 'omori', name: 'Omori Kimchi Stew Ramen', img: 'img/fuel_student/01_kimchi_ramen/shop/오모리라면.webp', sfx: 'FINALLY…', sparkle: 'gold',   // gold glints — white ones vanish on the white cup
            
             hot: { x: 372, y: 282, w: 262, h: 240 }, slot: { x: 28, y: 92, w: 176, h: 170, r: -3 } }
         ],
         cta: 'FIND A<br>RICE BALL', ctaOn: 'Next stop: the rice ball fridge'
       },
       {
-        shelf: 'img/fuel_student/01_kimchi_ramen/shop/삼김_진열대.png', align: 'center',
+        shelf: 'img/fuel_student/01_kimchi_ramen/shop/삼김_진열대.webp', align: 'center',
         mission: 'MISSION · 1 TUNA MAYO RICE BALL',
         lines: ['Rice ball… tuna mayo, obviously. Where is it…', 'Tuna mayo, check. Okay… let’s go pay.'],
         items: [
-          { id: 'tunamayo', name: 'Tuna Mayo Rice Ball', img: 'img/fuel_student/01_kimchi_ramen/shop/ㅊㅊㅁㅇ_삼각김밥.png', sfx: 'NICE…', sparkle: 'gold',
+          { id: 'tunamayo', name: 'Tuna Mayo Rice Ball', img: 'img/fuel_student/01_kimchi_ramen/shop/ㅊㅊㅁㅇ_삼각김밥.webp', sfx: 'NICE…', sparkle: 'gold',
             hot: { x: 414, y: 246, w: 200, h: 196 }, slot: { x: 166, y: 160, w: 104, h: 86, r: 5 } }
         ],
         cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
@@ -352,10 +352,92 @@ window.CUS_SHOPS = {
 
   // MIX (three middle-school girls) · combo 01 — Mark's Meal + dessert. Starts with a 3-panel webtoon chat,
   // then four aisles, each run by a different friend; friend 2 pays at the counter ("we'll split it later!")
+  // THE OFFICE ESCAPEE · combo 01 — Milkis + Blue Lemonade (김대리's five-minute escape before overtime)
+  'break-01': {
+    total: 3,
+    kidRest: 'img/office_worker/common/고민.webp',
+    kidFit: { happy: { x: -44, y: -64, w: 300 } },
+    panelDots: '#9CC47A',
+    make: {
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.webp',
+      variant: 'office',
+      // Milkis goes in first (milky white at the bottom), then the blue lemonade floats on top
+      img: {
+        fill: 'img/office_worker/01_milkis_lemonade/make/밀키스만.webp',
+        mix: 'img/office_worker/01_milkis_lemonade/make/완성품.webp',
+        final: 'img/office_worker/01_milkis_lemonade/make/완성품_빨대.webp',
+        aClosed: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp', aOpened: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp',
+        bClosed: 'img/office_worker/01_milkis_lemonade/shop/블루레몬에이드.webp',
+        pourA: 'img/office_worker/01_milkis_lemonade/make/밀키스 붓기.webp', pourB: 'img/office_worker/01_milkis_lemonade/make/블루레몬에이드 붓기.webp'
+      },
+      snd: { a: 'fizz', b: 'rip' },
+      fx: { a: ['PSSHT!', 'FIZZ… GLUG!'], b: ['RIP!', 'GLUG GLUG GLUG!'] },
+      alt: { a: 'Milkis can', b: 'Blue lemonade pouch', aBtn: 'Open and pour the Milkis', bBtn: 'Open and pour the blue lemonade', final: 'Finished Milkis blue lemonade — blue on top, milky white below, with a straw' },
+      kid: ['Milkis first… psssht!', 'Now the blue lemonade… glug, glug, glug.', 'Whoa, look at that color. It’s the ocean.'],
+      steps: ['STEP 1 · TAP THE MILKIS', 'STEP 2 · TAP THE BLUE LEMONADE', 'DONE · OCEAN IN A CUP!']
+    },
+    // FINALE — the first big sip, giggling students, a work message… and back to work
+    story: {
+      ep: '<b>EP.5</b>BREAK',
+      sipping: 'img/office_worker/01_milkis_lemonade/story/마시는중.webp', smile: 'img/office_worker/01_milkis_lemonade/story/마시고 맛있다.webp', huh: 'img/office_worker/01_milkis_lemonade/story/아련.webp',
+      phone: 'img/office_worker/01_milkis_lemonade/story/띠링.webp', front: 'img/office_worker/01_milkis_lemonade/story/아련_front.webp',
+      humWords: ['HAHAHA!', 'KYAA~'],
+      kid: { art: 'img/office_worker/01_milkis_lemonade/story/웃는 여고생들.webp', bg: 'img/office_worker/01_milkis_lemonade/story/girls_panel_bg.webp', sfx: ['HAHAHA!', 'HEHE~'] },
+      memory: { art: 'img/office_worker/01_milkis_lemonade/story/학생때.webp', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: 'In middle school,\nall I worried about\nwas what to eat…\nI miss those days.' },
+      notify: { app: '업무 톡방 · WORK CHAT', from: 'Team Lead', text: 'Please gather the materials for tomorrow morning’s meeting and upload them before you leave today.' },
+      lines: {
+        smile: 'Ahh…\nI can breathe again.'
+      },
+      hints: ['Hm? Who’s laughing?', 'Look over there', 'Hmm…', 'Ding! A message…'],
+      steps: ['THE FIRST BIG SIP', 'GIGGLES BY THE DOOR', 'STUDENTS ON THEIR WAY OUT', 'A LITTLE MEMORY', 'DING! WORK CHAT'],
+      verdict: 'Milkis + blue lemonade: five minutes of ocean. Worth it.'
+    },
+    pay: {
+      counter: 'img/sweet_kid/common/계산대.webp',
+      prices: { lemonade: 1200, ice: 900, milkis: 1300 },   // ₩ — lemonade & ice cup from the freezer tags
+      ko: { lemonade: '까페리얼 블루레몬에이드', ice: '얼음컵 (중)', milkis: '밀키스' },
+      recipes: [
+        { title: 'Milkis Blue Lemonade', items: ['milkis', 'lemonade', 'ice'], steps: ['Open the ice cup and pour in the Milkis, about 1/3 full.', 'Slowly pour the blue lemonade on top: blue above, milky white below.', 'Add a straw, take a big sip, and breathe.'] }
+      ],
+      counterH: { lemonade: 150, ice: 132, milkis: 126 },
+      card: '0915',
+      cardName: 'MY CARD', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
+      cardLabel: 'Pay with my card', paidWith: 'My card',
+      mission: 'MISSION · PAY WITH YOUR CARD',
+      kid:   ['Beep… beep… beep.', 'My own card. A little treat for tonight.', 'Paid. Okay… five minutes of freedom.'],
+      clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.']
+    },
+    stages: [
+      {
+        shelf: 'img/sweet_kid/01_banana_milk/shop/얼음컵화면_문열림.webp', align: 'left',
+        kid: 'img/office_worker/common/한숨.webp', kidFit: { x: -40, y: -64, w: 300 },
+        mission: 'MISSION · 1 ICE CUP + 1 BLUE LEMONADE',
+        lines: ['Ugh… looks like overtime tonight.', 'One more… where’s the other one?', 'Ice and lemonade, check. Now the fizzy one.'],
+        items: [
+          { id: 'ice', name: 'Ice Cup', img: 'img/sweet_kid/01_banana_milk/shop/얼음컵 중.webp', sfx: 'CLINK!', sparkle: true, sound: 'ice',
+            hot: { x: 338, y: 488, w: 322, h: 192 }, slot: { x: 150, y: 168, w: 86, h: 102, r: 3 } },
+          { id: 'lemonade', name: 'Blue Lemonade', img: 'img/office_worker/01_milkis_lemonade/shop/블루레몬에이드.webp', sfx: 'COOL!',
+            hot: { x: 700, y: 10, w: 150, h: 388 }, slot: { x: 58, y: 122, w: 96, h: 150, r: -6 } }
+        ],
+        cta: 'FIND THE<br>MILKIS', ctaOn: 'Next stop: the drinks fridge'
+      },
+      {
+        shelf: 'img/office_worker/01_milkis_lemonade/shop/밀키스 음료진열대.webp', align: 'center',
+        kid: 'img/office_worker/common/고민.webp', kidFit: { x: -30, y: -64, w: 290 },
+        mission: 'MISSION · 1 MILKIS CAN',
+        lines: ['Milkis… where is it…', 'Haa… you’re getting me through tonight.'],
+        items: [
+          { id: 'milkis', name: 'Milkis', img: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp', sfx: 'FIZZY!',
+            hot: { x: 148, y: 16, w: 380, h: 188 }, slot: { x: 200, y: 118, w: 72, h: 152, r: 6 } }
+        ],
+        cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
+      }
+    ]
+  },
   'mix-01': {
     total: 7,
     music: 'sound/kpop-girls.mp3',   // "k-pop background music" by PoorArtistt (Pixabay) — bright girl-group vibe
-    girls: { 1: 'img/여중딩/1.png', 2: 'img/여중딩/2.png', 3: 'img/여중딩/3.png' },
+    girls: { 1: 'img/여중딩/1.webp', 2: 'img/여중딩/2.webp', 3: 'img/여중딩/3.webp' },
     // EP.1½ CHAT — webtoon panels pop in one by one: 1 (left) → 3 (right) → 2 (centre)
     chat: {
       tag: 'AFTER SCHOOL · THE PLAN',
@@ -367,7 +449,7 @@ window.CUS_SHOPS = {
       cta: { next: 'NEXT ➜', go: 'LET’S<br>SHOP!', hint: 'To the ramen aisle!' }
     },
     pay: {
-      counter: 'img/sweet_kid/common/계산대.png',
+      counter: 'img/sweet_kid/common/계산대.webp',
       prices: { tteok: 1500, kokkok: 1500, hotbar: 2000, cheese: 1500, bbang1: 1800, bbangchoco: 1800, bbangtoa: 2500 },   // ₩ — shelf tags (hot bar / cheese: typical store prices)
       ko: { tteok: '자이언트 떡볶이', kokkok: '콕콕콕 스파게티', hotbar: '핫바', cheese: '스트링치즈', bbang1: '빵부장 소금빵', bbangchoco: '빵부장 초코빵', bbangtoa: '빵또아', choco: '크런키' },
       recipes: [
@@ -376,18 +458,18 @@ window.CUS_SHOPS = {
       ],
       counterH: { tteok: 132, kokkok: 126, hotbar: 118, cheese: 120, bbang1: 146, bbangchoco: 146, bbangtoa: 62 },   // big cups & snack bags; overlap is fine
       queueX: [76, 150, 206, 246, 300, 376, 446, 492], doneX: [596, 664, 712, 744, 780, 816, 812, 700],   // all left of the card reader
-      card: '1004', cardImg: 'img/여중딩/images.png', cardShape: 'is-portrait', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
+      card: '1004', cardImg: 'img/여중딩/images.webp', cardShape: 'is-portrait', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
       cardLabel: 'Pay with my card', paidWith: 'Friend 2’s card', mission: 'MISSION · PAY NOW, SPLIT LATER',
-      kidImg: 'img/여중딩/2.png', kidFit: { x: -14, y: -66, w: 268 },
+      kidImg: 'img/여중딩/2.webp', kidFit: { x: -14, y: -66, w: 268 },
       kid:   ['Okay… beep, beep, beep!', 'I’ll pay — we’ll split it later!', 'Paid! Let’s split it — ₩4,700 each!'],
       // after the ramen cups are scanned: friend 2 sneaks a chocolate bar onto the counter, friend 1 questions it
       interrupt: {
         after: 2,
-        add: { id: 'choco', name: 'Crunky Chocolate', img: 'img/여중딩/디저트/초콜렛.png', price: 1500, h: 52, ratio: 2.5 },
+        add: { id: 'choco', name: 'Crunky Chocolate', img: 'img/여중딩/디저트/초콜렛.webp', price: 1500, h: 52, ratio: 2.5 },
         beats: [
-          { img: 'img/여중딩/2_상반신.png', fit: { x: -62, y: -70, w: 364 }, line: 'Wait— this too!', drop: true },
-          { img: 'img/여중딩/1_상반신.png', fit: { x: -46, y: -74, w: 332 }, line: 'Chocolate…?' },
-          { img: 'img/여중딩/2.png', fit: { x: -14, y: -66, w: 268 }, line: 'We’ll need it later~ ♪' }
+          { img: 'img/여중딩/2_상반신.webp', fit: { x: -62, y: -70, w: 364 }, line: 'Wait— this too!', drop: true },
+          { img: 'img/여중딩/1_상반신.webp', fit: { x: -46, y: -74, w: 332 }, line: 'Chocolate…?' },
+          { img: 'img/여중딩/2.webp', fit: { x: -14, y: -66, w: 268 }, line: 'We’ll need it later~ ♪' }
         ]
       },
       clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Have fun, girls!'],
@@ -395,22 +477,22 @@ window.CUS_SHOPS = {
     },
     // EP.4 COOK — on SWEET's window table: split up the cups, 3-minute timer, then build Mark's Meal step by step
     mixcook: {
-      desk: 'img/sweet_kid/01_banana_milk/make/책상.png',
+      desk: 'img/sweet_kid/01_banana_milk/make/책상.webp',
       img: {
-        tteok: 'img/여중딩/마크정식/라면/자이언트 떡볶이.png', kokkok: 'img/여중딩/마크정식/라면/콕콕콕.png', hotbar: 'img/여중딩/마크정식/핫바.png', cheese: 'img/여중딩/마크정식/스트링치즈.png', cheesePeel: 'img/여중딩/마크정식/스트링치즈_뜯음.png',
-        tbDone: 'img/여중딩/마크정식/라면/tb_완성1.png', spDone: 'img/여중딩/마크정식/라면/sp_완성2.png', topped: 'img/여중딩/마크정식/라면/얹음.png', mixed: 'img/여중딩/마크정식/라면/섞임.png',
-        sausageOn: 'img/여중딩/마크정식/라면/소세지추가.png', sausageCut: 'img/여중딩/마크정식/라면/소세지자름.png',
-        hotbarOpen: 'img/여중딩/마크정식/뜯은 핫바.png', hotbarBare: 'img/여중딩/마크정식/핫바만.png', stick: 'img/여중딩/마크정식/핫바나무막대기.png',
-        cheeseOn: 'img/여중딩/마크정식/라면/치즈 올려놓음.png', cheeseMelt: 'img/여중딩/마크정식/라면/치즈녹음.png',
-        table: 'img/fuel_student/01_kimchi_ramen/eat/뷰.png',   // the store table from FUEL's meal scene
-        mwClosed: 'img/여중딩/마크정식/전자레인지닫힘.png', mwOpen: 'img/여중딩/마크정식/전자레인지열림.png', mwOn: 'img/여중딩/마크정식/전자레인지작동중.png'
+        tteok: 'img/여중딩/마크정식/라면/자이언트 떡볶이.webp', kokkok: 'img/여중딩/마크정식/라면/콕콕콕.webp', hotbar: 'img/여중딩/마크정식/핫바.webp', cheese: 'img/여중딩/마크정식/스트링치즈.webp', cheesePeel: 'img/여중딩/마크정식/스트링치즈_뜯음.webp',
+        tbDone: 'img/여중딩/마크정식/라면/tb_완성1.webp', spDone: 'img/여중딩/마크정식/라면/sp_완성2.webp', topped: 'img/여중딩/마크정식/라면/얹음.webp', mixed: 'img/여중딩/마크정식/라면/섞임.webp',
+        sausageOn: 'img/여중딩/마크정식/라면/소세지추가.webp', sausageCut: 'img/여중딩/마크정식/라면/소세지자름.webp',
+        hotbarOpen: 'img/여중딩/마크정식/뜯은 핫바.webp', hotbarBare: 'img/여중딩/마크정식/핫바만.webp', stick: 'img/여중딩/마크정식/핫바나무막대기.webp',
+        cheeseOn: 'img/여중딩/마크정식/라면/치즈 올려놓음.webp', cheeseMelt: 'img/여중딩/마크정식/라면/치즈녹음.webp',
+        table: 'img/fuel_student/01_kimchi_ramen/eat/뷰.webp',   // the store table from FUEL's meal scene
+        mwClosed: 'img/여중딩/마크정식/전자레인지닫힘.webp', mwOpen: 'img/여중딩/마크정식/전자레인지열림.webp', mwOn: 'img/여중딩/마크정식/전자레인지작동중.webp'
       },
       girls: {
-        g1: { img: 'img/여중딩/1_상반신.png', fit: { x: -46, y: -74, w: 332 } },
-        g2: { img: 'img/여중딩/2.png', fit: { x: -14, y: -66, w: 268 } },
-        g3: { img: 'img/여중딩/3_상반신2.png', fit: { x: -46, y: -74, w: 332 } },
-        g3b: { img: 'img/여중딩/3_상반신1.png', fit: { x: -46, y: -74, w: 332 } },
-        yay: { img: 'img/여중딩/2_신남.png', fit: { x: -46, y: -74, w: 332 } }   // "let's eat!" excited bust
+        g1: { img: 'img/여중딩/1_상반신.webp', fit: { x: -46, y: -74, w: 332 } },
+        g2: { img: 'img/여중딩/2.webp', fit: { x: -14, y: -66, w: 268 } },
+        g3: { img: 'img/여중딩/3_상반신2.webp', fit: { x: -46, y: -74, w: 332 } },
+        g3b: { img: 'img/여중딩/3_상반신1.webp', fit: { x: -46, y: -74, w: 332 } },
+        yay: { img: 'img/여중딩/2_신남.webp', fit: { x: -46, y: -74, w: 332 } }   // "let's eat!" excited bust
       },
       lines: {
         start: ['g2', 'Okay! Who’s making what?'],
@@ -425,7 +507,7 @@ window.CUS_SHOPS = {
               'PULL IT OUT', 'SLIDE THE SAUSAGE OFF', 'CUT ON THE LINES', 'TAP THE STRING CHEESE', 'PEEL THE CHEESE TOP → BOTTOM', 'DONE · MARK’S MEAL!', 'PUT IT IN THE MICROWAVE', 'CLOSE THE DOOR', 'HEATING… 30 SEC', 'OPEN THE DOOR', 'DIG IN!'],
       // EP.5 MUKBANG — the three of them digging in (맛잇다.png); one bubble hops from girl to girl
       mukbang: {
-        scene: 'img/여중딩/마크정식/라면/맛잇다.png',
+        scene: 'img/여중딩/마크정식/라면/맛잇다.webp',
         beats: [
           { x: 168, y: 112, tail: 336, line: 'Slurrrp… spaghetti +\ntteokbokki = INSANE!', sfx: ['SLURRRP!', 470, 330] },
           { x: 470, y: 64,  tail: 650, line: 'Look at this\ncheese pull~!!', sfx: ['STREEETCH~', 760, 300] },
@@ -433,19 +515,19 @@ window.CUS_SHOPS = {
         ],
         final: 'MARK’S MEAL = THE BEST!!',
         dessert: {
-          bg: 'img/여중딩/디저트/빵또아/bt_panel_bg.png', girl: 'img/여중딩/2.png',   // calm pastel panel bg (Figma AI)
-          closed: 'img/여중딩/디저트/빵또아/빵또아1.png', withChoco: 'img/여중딩/디저트/빵또아/빵또아2.png', pressed: 'img/여중딩/디저트/빵또아/빵또아3.png', done: 'img/여중딩/디저트/빵또아/빵또아4.png', choco: 'img/여중딩/디저트/초콜렛.png',
+          bg: 'img/여중딩/디저트/빵또아/bt_panel_bg.webp', girl: 'img/여중딩/2.webp',   // calm pastel panel bg (Figma AI)
+          closed: 'img/여중딩/디저트/빵또아/빵또아1.webp', withChoco: 'img/여중딩/디저트/빵또아/빵또아2.webp', pressed: 'img/여중딩/디저트/빵또아/빵또아3.webp', done: 'img/여중딩/디저트/빵또아/빵또아4.webp', choco: 'img/여중딩/디저트/초콜렛.webp',
           lines: ['Dessert time~ I’ll make my\nsecret Bbangtoa special!', 'Now press it down —\nnice and flat!', 'Close the lid…', 'TA-DA! Bbangtoa Crunky!\nTold you we’d need it~'],
           tags: ['DRAG THE CRUNKY IN →', 'PRESS DOWN ×3', 'DRAG THE LID DOWN ↓']
         },
         // after dessert: the three of them chatting over Bbangtoa (디저트타임.png) — two webtoon cuts, then the end
         chat: {
-          scene: 'img/여중딩/디저트타임.png',
+          scene: 'img/여중딩/디저트타임.webp',
           cuts: [
-            { side: 'left',  img: 'img/여중딩/3_수다.png',  line: 'Hey… doesn’t the clerk here\nlook like Jax from GG Boys?' },
-            { side: 'right', img: 'img/여중딩/2_신남.png', line: 'RIGHT?! I totally thought\nhe was an idol trainee!' }
+            { side: 'left',  img: 'img/여중딩/3_수다.webp',  line: 'Hey… doesn’t the clerk here\nlook like Jax from GG Boys?' },
+            { side: 'right', img: 'img/여중딩/2_신남.webp', line: 'RIGHT?! I totally thought\nhe was an idol trainee!' }
           ],
-          jax: { img: 'img/여중딩/잭스.png', tag: 'JAX · GG BOYS' },   // small center cut that pops up when they bring him up
+          jax: { img: 'img/여중딩/잭스.webp', tag: 'JAX · GG BOYS' },   // small center cut that pops up when they bring him up
           verdict: 'Mark’s Meal + Bbangtoa Crunky + idol-level clerk spotting. Best after-school ever.'
         },
         verdict: 'Tteokbokki + spaghetti + hot bar + melty cheese. Split three ways — worth every won.'
@@ -453,53 +535,53 @@ window.CUS_SHOPS = {
     },
     stages: [
       {
-        shelf: 'img/여중딩/마크정식/라면/라면진열대.png', align: 'center',
-        kid: 'img/여중딩/1.png', kidFit: { x: 4, y: -62, w: 232 },
+        shelf: 'img/여중딩/마크정식/라면/라면진열대.webp', align: 'center',
+        kid: 'img/여중딩/1.webp', kidFit: { x: 4, y: -62, w: 232 },
         mission: 'MISSION · GIANT TTEOKBOKKI + KOK! KOK! KOK! SPAGHETTI',
         lines: ['Where are the tteokbokki and spaghetti?', 'One more cup!', 'Base done! Now the toppings…'],
         items: [
-          { id: 'tteok', name: 'Giant Tteokbokki', img: 'img/여중딩/마크정식/라면/자이언트 떡볶이.png', sfx: 'GRAB!', sparkle: 'gold',
+          { id: 'tteok', name: 'Giant Tteokbokki', img: 'img/여중딩/마크정식/라면/자이언트 떡볶이.webp', sfx: 'GRAB!', sparkle: 'gold',
             hot: { x: 500, y: 316, w: 206, h: 204 }, slot: { x: 22, y: 150, w: 124, h: 114, r: -3 } },
-          { id: 'kokkok', name: 'Spaghetti Ramen', img: 'img/여중딩/마크정식/라면/콕콕콕.png', sfx: 'SNAG!', sparkle: 'gold',
+          { id: 'kokkok', name: 'Spaghetti Ramen', img: 'img/여중딩/마크정식/라면/콕콕콕.webp', sfx: 'SNAG!', sparkle: 'gold',
             hot: { x: 292, y: 322, w: 200, h: 198 }, slot: { x: 152, y: 162, w: 136, h: 100, r: 3 } }
         ],
         cta: 'GET THE<br>TOPPINGS', ctaOn: 'Next: what did she bring?'
       },
       {
         // friend 3 runs over with the toppings — the items are held out over the dimmed ramen shelf
-        shelf: 'img/여중딩/마크정식/라면/라면진열대.png', align: 'center', dim: true,
-        kid: 'img/여중딩/3_상반신1.png', kidFit: { x: -46, y: -74, w: 332 },
+        shelf: 'img/여중딩/마크정식/라면/라면진열대.webp', align: 'center', dim: true,
+        kid: 'img/여중딩/3_상반신1.webp', kidFit: { x: -46, y: -74, w: 332 },
         mission: 'MISSION · STRING CHEESE + HOT BAR', auto: true,   // she shows them one by one — they hop into the basket by themselves
         lines: ['Ta-da! I brought string cheese and a hot bar!', 'Hot bar too!', 'Mark’s Meal: complete!'],
         items: [
-          { id: 'cheese', name: 'String Cheese', img: 'img/여중딩/마크정식/스트링치즈.png', sfx: 'CHEESY!', sparkle: 'gold', show: true,
+          { id: 'cheese', name: 'String Cheese', img: 'img/여중딩/마크정식/스트링치즈.webp', sfx: 'CHEESY!', sparkle: 'gold', show: true,
             hot: { x: 430, y: 150, w: 140, h: 420 }, slot: { x: 128, y: 122, w: 42, h: 126, r: 10 } },
-          { id: 'hotbar', name: 'Hot Bar', img: 'img/여중딩/마크정식/핫바.png', sfx: 'YUM!', sparkle: 'gold', show: true,
+          { id: 'hotbar', name: 'Hot Bar', img: 'img/여중딩/마크정식/핫바.webp', sfx: 'YUM!', sparkle: 'gold', show: true,
             hot: { x: 405, y: 170, w: 190, h: 380 }, slot: { x: 206, y: 120, w: 60, h: 120, r: -12 } }
         ],
         cta: 'DESSERT<br>TIME!', ctaOn: 'Next: the snack aisle'
       },
       {
-        shelf: 'img/여중딩/디저트/스낵/스낵코너.png', align: 'center',
-        kid: 'img/여중딩/2.png', kidFit: { x: -14, y: -66, w: 268 },
+        shelf: 'img/여중딩/디저트/스낵/스낵코너.webp', align: 'center',
+        kid: 'img/여중딩/2.webp', kidFit: { x: -14, y: -66, w: 268 },
         mission: 'MISSION · BBANGBUJANG · 1 ORIGINAL + 1 CHOCO',
         lines: ['Dessert! Bbangbujang — original AND choco!', 'Now the other flavor!', 'One of each. Perfect!'],
         items: [
-          { id: 'bbang1', name: 'Salt Bread Snack', img: 'img/여중딩/디저트/스낵/소금빵_스낵.png', sfx: 'SALTY!', sparkle: 'gold',
+          { id: 'bbang1', name: 'Salt Bread Snack', img: 'img/여중딩/디저트/스낵/소금빵_스낵.webp', sfx: 'SALTY!', sparkle: 'gold',
             hot: { x: 304, y: 270, w: 198, h: 248 }, slot: { x: 46, y: 104, w: 92, h: 115, r: -7 } },
-          { id: 'bbangchoco', name: 'Choco Bread Snack', img: 'img/여중딩/디저트/스낵/초코빵_스낵.png', sfx: 'CHOCO!', sparkle: 'gold',
+          { id: 'bbangchoco', name: 'Choco Bread Snack', img: 'img/여중딩/디저트/스낵/초코빵_스낵.webp', sfx: 'CHOCO!', sparkle: 'gold',
             hot: { x: 504, y: 270, w: 198, h: 248 }, slot: { x: 166, y: 102, w: 92, h: 114, r: 7 } }
         ],
         cta: 'ICE CREAM<br>TOO!', ctaOn: 'Next: the ice cream freezer'
       },
       {
-        shelf: 'img/여중딩/디저트/아이스크림/아이스크림 문 닫힘.png', shelfOpen: 'img/여중딩/디저트/아이스크림/아이스크림 문 열림.png', align: 'center',
-        kid: 'img/여중딩/3_상반신2.png', kidFit: { x: -46, y: -74, w: 332 },
+        shelf: 'img/여중딩/디저트/아이스크림/아이스크림 문 닫힘.webp', shelfOpen: 'img/여중딩/디저트/아이스크림/아이스크림 문 열림.webp', align: 'center',
+        kid: 'img/여중딩/3_상반신2.webp', kidFit: { x: -46, y: -74, w: 332 },
         mission: 'MISSION · 1 BBANGTOA',
         lines: ['Ice cream too! Open the freezer…', 'Bbangtoa — the cookie one!', 'All seven! Let’s go pay!'],
         handle: { x: 390, y: 664, w: 220, h: 64, label: 'SLIDE TO OPEN →' }, closedHint: 'Open the freezer first',
         items: [
-          { id: 'bbangtoa', name: 'Bbangtoa', img: 'img/여중딩/디저트/아이스크림/빵또아.png', sfx: 'CHILLY!', sparkle: 'gold',
+          { id: 'bbangtoa', name: 'Bbangtoa', img: 'img/여중딩/디저트/아이스크림/빵또아.webp', sfx: 'CHILLY!', sparkle: 'gold',
             hot: { x: 196, y: 356, w: 376, h: 300 }, slot: { x: 62, y: 90, w: 186, h: 93, r: -4 } }
         ],
         cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'

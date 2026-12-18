@@ -1136,7 +1136,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .mom-card.has-photo { background: none; }
 .mom-card.has-photo .card-photo { display: block; }
 .mom-card.has-photo .card-chip, .mom-card.has-photo .card-brand, .mom-card.has-photo .card-name, .mom-card.has-photo .card-num { display: none; }
-/* portrait card (FUEL: student check card, img/fuel_student/01_kimchi_ramen/pay/학생체크카드_crop.png) — same centre as mom's card */
+/* portrait card (FUEL: student check card, img/fuel_student/01_kimchi_ramen/pay/학생체크카드_crop.webp) — same centre as mom's card */
 .mom-card.is-portrait { left: 603px; top: 742px; width: 86px; height: 136px; border-radius: 8px; }
 .mom-card.is-portrait .card-photo { border-radius: 6px; }
 .mom-card.is-portrait .card-tag { top: -38px; }
@@ -2266,9 +2266,6 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .pay-skip:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .pay-cta.has-skip .checkout-hint { opacity: 0; }   /* the SKIP pill sits where the hint was */
 
-/* ---- class-project note on the start screen (makes it clear nothing here is real) ---- */
-.start-note { position: absolute; left: 50%; bottom: 10px; z-index: 6; transform: translateX(-50%); margin: 0; padding: 5px 14px; white-space: nowrap;
-  background: rgba(27,21,48,.72); color: #fff; border-radius: 999px; font: 600 13px/1.2 var(--f-body); letter-spacing: .01em; pointer-events: none; }
 
 /* ==========================================================
    TRY IT FOR REAL — off-screen step after every combo: the run's shopping list + map searches
@@ -2321,3 +2318,41 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .real-map:hover { color: #6a3fd6; }
 .real-map:focus-visible { outline: 3px solid #6a3fd6; outline-offset: 3px; }
 .real-open:focus-visible, .real-close:focus-visible { outline: 3px solid #6a3fd6; outline-offset: 3px; }
+
+/* ---- OFFICE ESCAPEE · Milkis + Blue Lemonade (make variant + finale extras) ---- */
+/* pour pictures sit just behind the cup, so the stream disappears into it */
+.pour-a { position: absolute; z-index: 2; opacity: 0; pointer-events: none; object-fit: contain; }
+.pour-a.is-on { opacity: 1; }
+.v-office .pour-a      { left: 481px; top: 165px; width: 378px; height: 342px; z-index: 5; transform-origin: 50% 20%; }   /* Milkis over the cup, in front of it, same size as on the table */
+.v-office .pour-a.is-on, .v-office .choco-pour.is-on { animation: glug-high .45s ease-in-out infinite alternate; }
+@keyframes glug-high { from { transform: none; } to { transform: translateY(2px) rotate(-1deg); } }
+.v-office .choco-pour  { left: 484px; top: 92px; width: 292px; height: 433px; z-index: 5; transform-origin: 50% 20%; }   /* lemonade pouch, in front of the cup, same size as on the table */
+.v-office .stream-choco { display: none; }
+.v-office .drink-banana { left: 462px; top: 342px; width: 171px; height: 255px; }   /* Milkis ≈ the ice cup's height */
+.v-office .drink-choco  { left: 918px; top: 322px; width: 176px; height: 275px; }   /* lemonade pouch a touch taller */
+
+/* 띠링 — a work-chat notification drops in */
+.story-notify {
+  position: absolute; left: 110px; top: 170px; width: 520px; z-index: 8; padding: 18px 22px 20px;
+  background: rgba(255,255,255,.97); border: 3px solid var(--ink); border-radius: 22px;
+  box-shadow: 8px 9px 0 var(--ink); font-family: var(--f-body); color: var(--ink);
+  opacity: 0; transform: translateY(-40px) scale(.9); pointer-events: none;
+}
+.story-notify.is-on { opacity: 1; transform: none; transition: opacity .25s ease, transform .5s var(--bouncy); }
+.story-notify.is-pop { animation: notify-buzz .5s ease-out .45s 2; }
+.story-notify.is-off { opacity: 0; transform: translateY(-30px) scale(.95); transition: opacity .25s ease, transform .25s ease; }
+@keyframes notify-buzz { 0%, 100% { translate: 0 0; } 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+.sn-head { display: flex; align-items: center; gap: 10px; font: 800 18px/1 var(--f-body); }
+.sn-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #FFE14D; border: 2px solid var(--ink); font-size: 18px; }
+.sn-time { margin-left: auto; font-weight: 600; font-size: 15px; color: #6b6580; }
+.sn-from { margin: 12px 0 4px; font: 800 20px/1.2 var(--f-body); }
+.sn-text { margin: 0; font: 500 22px/1.35 var(--f-body); }
+
+/* OFFICE finale layout: students' panel on the left, the memory below it, and 김대리's side profile
+   stays bright in front of the dim + panels (story-front.is-top) */
+.screen-story.v-office .cut-kid    { left: 60px; top: 150px; --r: -2.5deg; }
+.screen-story.v-office .cut-memory { left: 70px; top: 372px; --r: 1.5deg; }
+.story-front.is-top { z-index: 10; }
+/* OFFICE memory: the thought bubble sits beside the young 김대리's head (left of it, no overlap) */
+.screen-story.v-office .memory-bubble { left: 6px; top: 6px; width: 300px; height: 186px; }
+.screen-story.v-office .memory-bubble p { left: 26px; top: 26px; width: 214px; height: 112px; font-size: 19px; }

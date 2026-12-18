@@ -211,7 +211,7 @@
     card.style.setProperty('--wy', s.wrap.y + 'px');
     card.style.setProperty('--wr', (-s.wrap.r) + 'deg'); // Figma rotates counter-clockwise
 
-    const stk = (st) => `<img class="stk" src="img/stickers/${st.src}.png" alt=""
+    const stk = (st) => `<img class="stk" src="img/stickers/${st.src}.webp" alt=""
         style="--x:${st.x}px;--y:${st.y}px;--w:${st.w}px;--h:${st.h}px;--r:${-st.r}deg">`;
     const inPanel = s.stickers.filter(st => st.src === 'clock');
     const outside = s.stickers.filter(st => st.src !== 'clock');
@@ -505,7 +505,7 @@
   });
 
   // basket picture: empty → full once something is inside (falls back to the empty one if the file is missing)
-  const BASKET_EMPTY = 'img/sweet_kid/common/bascket.png', BASKET_FULL = 'img/sweet_kid/common/bascket_full.png';
+  const BASKET_EMPTY = 'img/sweet_kid/common/bascket.webp', BASKET_FULL = 'img/sweet_kid/common/bascket_full.webp';
   const basketImgs = () => shopEl.basket.querySelectorAll('.basket-img');
   let basketFullOk = false;
   (function probeFull() { const im = new Image(); im.onload = () => { basketFullOk = true; }; im.src = BASKET_FULL; })();
@@ -514,7 +514,7 @@
     basketImgs().forEach(im => { if (!im.src.endsWith(src.split('/').pop())) im.src = src; });
   }
 
-  const BUBBLE_1 = 'img/sweet_kid/bubbles/말풍선1_blank.png', BUBBLE_2 = 'img/sweet_kid/bubbles/말풍선2.png';
+  const BUBBLE_1 = 'img/sweet_kid/bubbles/말풍선1_blank.webp', BUBBLE_2 = 'img/sweet_kid/bubbles/말풍선2.webp';
   [BUBBLE_1, BUBBLE_2].forEach(src => { const im = new Image(); im.src = src; });
   const stageData = () => shop.data.stages[shop.stage];
   const restart = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
@@ -546,6 +546,8 @@
   function openShop(key) {
     shop.data = window.CUS_SHOPS[key];
     shop.key = key;
+    // MIX cooking art is heavy: start fetching it once this combo's shop opens (not at page load)
+    if (shop.data.mixcook) Object.values(shop.data.mixcook.img).forEach(src => { const im = new Image(); im.src = src; });
     setTrack(shop.data.music);
     shop.got.clear();
     shopEl.items.innerHTML = '';
@@ -1145,6 +1147,8 @@
     streamBanana: $('#stream-banana'), streamChoco: $('#stream-choco'),
     cupBanana: $('#cup-banana'), cupBananaFull: $('#cup-banana-full'), cupMix: $('#cup-mix'),
     cup: $('#cup'), cupFinal: $('#cup-final'), sparkles: $('#cup-sparkles'),
+    view: $('#make-view'), cupEmpty: $('#cup-empty'), pourA: $('#pour-a'),
+    aClosed: $('#drink-a-closed'), aOpened: $('#drink-a-opened'), bClosed: $('#drink-b-closed'),
     kid: $('#make-kid'), kidPanel: $('#make-kid-panel'),
     cta: $('#make-cta'), word: $('#make-word'), hint: $('#make-hint'), hit: $('#make-hit'), fx: $('#make-fx')
   };
@@ -1161,6 +1165,20 @@
     fxWord(text, 40 + x, 100 + y, opts || {});
     shopEl.fx = keep;
   }
+  function fizzSound() {                         // "치익!" — a can popping open: short bright hiss
+    try {
+      const ac = ctx(), t0 = ac.currentTime, dur = .55;
+      const len = Math.floor(ac.sampleRate * dur);
+      const buf = ac.createBuffer(1, len, ac.sampleRate), data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.35, t0 + .015);
+      g.gain.exponentialRampToValueAtTime(.05, t0 + .18); g.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+      src.connect(hp).connect(g).connect(ac.destination); src.start(t0); src.stop(t0 + dur);
+    } catch (e) { /* no audio */ }
+  }
   function makeTalk(text) { makeEl.line.textContent = text; restart(makeEl.line.parentElement, 'is-pop'); }
   function setStream(el, state) { el.classList.remove('is-on', 'is-off'); if (state) { void el.offsetWidth; el.classList.add(state); } }
 
@@ -1168,6 +1186,24 @@
     const cfg = make.cfg = shop.data.make;
     make.step = 0;
     makeEl.desk.src = cfg.desk;
+    const pic = cfg.img || {}, alt = cfg.alt || {};
+    [['cupEmpty', 'empty'], ['cupBanana', 'fill'], ['cupBananaFull', 'fill'], ['cupMix', 'mix'], ['cupFinal', 'final'],
+     ['aClosed', 'aClosed'], ['aOpened', 'aOpened'], ['bClosed', 'bClosed'], ['chocoPour', 'pourB']].forEach(([el, k]) => {
+      const im = makeEl[el];
+      if (im.dataset.def === undefined) { im.dataset.def = im.getAttribute('src') || ''; im.dataset.defAlt = im.getAttribute('alt') || ''; }
+      im.src = pic[k] || im.dataset.def;
+    });
+    makeEl.aClosed.alt = alt.a || makeEl.aClosed.dataset.defAlt;
+    makeEl.bClosed.alt = alt.b || makeEl.bClosed.dataset.defAlt;
+    makeEl.cupFinal.alt = alt.final || makeEl.cupFinal.dataset.defAlt;
+    [['banana', 'aBtn'], ['choco', 'bBtn']].forEach(([el, k]) => {
+      const btn = makeEl[el];
+      if (btn.dataset.defLabel === undefined) btn.dataset.defLabel = btn.getAttribute('aria-label') || '';
+      btn.setAttribute('aria-label', alt[k] || btn.dataset.defLabel);
+    });
+    if (pic.pourA) makeEl.pourA.src = pic.pourA; else makeEl.pourA.removeAttribute('src');
+    makeEl.pourA.classList.remove('is-on'); makeEl.pourA.getAnimations().forEach(an => an.cancel());
+    makeEl.view.className = 'make-view' + (cfg.variant ? ' v-' + cfg.variant : '');
     makeEl.kid.src = CHARS[idx].img;
     makeEl.kidPanel.style.setProperty('--tone', CHARS[idx].tone);
     makeEl.cupBanana.className = 'cup-img cup-fill';
@@ -1205,15 +1241,44 @@
     make.step = 1;
     const b = makeEl.banana;
     b.classList.remove('is-next'); b.classList.add('is-used', 'is-open'); b.disabled = true;
+    const fxA = (make.cfg.fx && make.cfg.fx.a) || ['POP!', 'GLUG…'];
+    if (make.cfg.img && make.cfg.img.pourA) {
+      if (make.cfg.snd && make.cfg.snd.a === 'fizz') fizzSound(); else { try { ripSound(); } catch (e) { /* no audio */ } }
+      makeFx(fxA[0], 560, 330, { size: 38, r: -8 });
+      await wait(420);
+      b.animate([{ opacity: 1 }, { transform: 'translate(90px, -150px) rotate(12deg)', opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' });   // lifted off the table (same size)
+      const pa = makeEl.pourA;
+      pa.classList.add('is-on');
+      pa.animate([
+        { transform: 'translate(-110px, 140px) rotate(-14deg)', opacity: 0 },
+        { offset: .4, opacity: 1 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 650, easing: 'cubic-bezier(.3, 0, .2, 1)' });
+      await wait(600);
+      pourSound(1.05);
+      makeFx(fxA[1], 880, 230, { size: 34, r: 6 });
+      makeEl.cupBanana.classList.add('is-rising');
+      await wait(3200);
+      makeEl.cupBanana.classList.add('is-full');
+      makeEl.cupBananaFull.classList.add('is-on');
+      pa.animate([{ opacity: 1 }, { transform: 'translate(-180px, -60px) rotate(-30deg)', opacity: 0 }], { duration: 550, fill: 'forwards' })
+        .onfinish = () => { pa.classList.remove('is-on'); pa.getAnimations().forEach(an => an.cancel()); };
+      await wait(500);
+      makeEl.step.textContent = make.cfg.steps[1];
+      makeTalk(make.cfg.kid[1]);
+      makeEl.choco.disabled = false;
+      makeEl.choco.classList.add('is-next');
+      return;
+    }
     blip(700, 1300, .1, .25);
-    makeFx('POP!', 560, 330, { size: 38, r: -8 });
+    makeFx(fxA[0], 560, 330, { size: 38, r: -8 });
     await wait(350);
     b.classList.add('is-pouring');                                  // opened bottle tilts over the cup (CSS transition .8s)
     await wait(820);
     const st = makeEl.streamBanana;
     st.classList.add('is-on');                                      // 쪼르르 — the stream drops from the lower lip
     pourSound(1);
-    makeFx('GLUG…', 860, 250, { size: 32, r: 6 });
+    makeFx(fxA[1], 860, 250, { size: 32, r: 6 });
     await wait(450);
     makeEl.cupBanana.classList.add('is-rising');                   // yellow rises to a little under 2/3 (3.2 s)
     st.classList.add('is-sink');                                    // the stream disappears into the rising milk
@@ -1241,19 +1306,22 @@
     make.step = 2;
     const c = makeEl.choco;
     c.classList.remove('is-next'); c.classList.add('is-used', 'is-gone'); c.disabled = true;
-    blip(650, 1200, .1, .25);
-    makeFx('RIP!', 1010, 330, { size: 36, r: 8 });
+    const fxB = (make.cfg.fx && make.cfg.fx.b) || ['RIP!', 'GLUG GLUG!'];
+    const sndB = make.cfg.snd && make.cfg.snd.b;
+    if (sndB === 'fizz') fizzSound(); else if (sndB === 'rip') { try { ripSound(); } catch (e) { /* no audio */ } } else blip(650, 1200, .1, .25);
+    makeFx(fxB[0], 1010, 330, { size: 36, r: 8 });
     const pourImg = makeEl.chocoPour;
     pourImg.classList.add('is-on');
+    const sameSize = !!(make.cfg.img && make.cfg.img.pourB);         // OFFICE: the pouch keeps its table size while it's lifted over the cup
     pourImg.animate([
-      { transform: 'translate(240px, 190px) rotate(38deg) scale(.7)', opacity: 0 },
+      { transform: sameSize ? 'translate(160px, 120px) rotate(14deg)' : 'translate(240px, 190px) rotate(38deg) scale(.7)', opacity: 0 },
       { offset: .4, opacity: 1 },
       { transform: 'none', opacity: 1 }
     ], { duration: 700, easing: 'cubic-bezier(.3, 0, .2, 1)' });
     await wait(650);
     setStream(makeEl.streamChoco, 'is-on');                        // 꼴꼴꼴
     pourSound(.9);
-    makeFx('GLUG GLUG!', 930, 210, { size: 34, r: -6 });
+    makeFx(fxB[1], 930, 210, { size: 34, r: -6 });
     await wait(250);
     makeEl.cupMix.classList.add('is-mixing');                       // chocolate marbles down into the banana milk (3 s)
     await wait(3000);
@@ -1276,7 +1344,7 @@
 
   makeEl.hit.addEventListener('click', () => {
     if (makeEl.cta.classList.contains('is-disabled')) return;
-    if (shop.data.sip) openSip(); else toast('Slurp! Episode complete — try another character next!');
+    if (shop.data.sip) openSip(); else if (shop.data.story) openStory(); else toast('Slurp! Episode complete — try another character next!');
   });
 
   /* ------------------------------------------------------------------
@@ -2205,7 +2273,7 @@
   Object.values(window.CUS_SHOPS || {}).forEach(d => {
     if (!d.story) return;
     const s = d.story;
-    [s.smile, s.huh, s.shock, s.kid.art, s.kid.bg, s.memory.art, s.memory.bg].forEach(src => { const im = new Image(); im.src = src; });
+    [s.sipping, s.smile, s.huh, s.shock, s.phone, s.front, s.kid.art, s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
   });
   function stFx(text, x, y, opts) { const keep = shopEl.fx; shopEl.fx = stEl.fx; fxWord(text, 40 + x, 100 + y, opts || {}); shopEl.fx = keep; }
   function stScene(src) {                                // cross-fade between two scene layers
@@ -2303,13 +2371,56 @@
     blip(160, 60, .25, .35);
   }
 
+  // OFFICE finale extras: students' giggles (synth "ha-ha-ha" in three voices) and the phone's 띠링
+  const giggle = { on: false, timer: 0 };
+  function giggleBurst() {
+    try {
+      const ac = ctx();
+      [[880, 0], [1040, .22], [760, .5]].forEach(([f0, delay]) => {
+        for (let k = 0; k < 4; k++) {
+          const t = ac.currentTime + delay + k * .13, f = f0 * (1 - k * .06);
+          const o = ac.createOscillator(), g = ac.createGain(), bp = ac.createBiquadFilter();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.08, t); o.frequency.exponentialRampToValueAtTime(f * .9, t + .09);
+          bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 1.6;
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .1);
+          o.connect(bp).connect(g).connect(ac.destination); o.start(t); o.stop(t + .11);
+        }
+      });
+    } catch (e) { /* no audio */ }
+  }
+  function giggleSound(on) {
+    clearTimeout(giggle.timer); giggle.on = on;
+    if (!on) return;
+    (function loop() { if (!giggle.on) return; giggleBurst(); giggle.timer = setTimeout(loop, 1700 + Math.random() * 900); })();
+  }
+  function dingSound() {
+    try {
+      const ac = ctx();
+      [[1318.5, 0], [2093, .14]].forEach(([f, d]) => {
+        const t = ac.currentTime + d, o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .9);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .95);
+      });
+    } catch (e) { /* no audio */ }
+  }
+  const STORY_DEF = { ep: '<b>EP.6</b>BREAK', hum: ['HMM-HMM~♪', 'LA-LA~'], sfx: ['♪ HUMMM~', '♫ HEHE!'] };
+
   function openStory() {
     const cfg = story.cfg = shop.data.story;
     story.timers.forEach(clearTimeout); story.timers = [];
+    giggleSound(false);
+    $('#story-ep').innerHTML = cfg.ep || STORY_DEF.ep;
+    const hw = cfg.humWords || STORY_DEF.hum, cs = cfg.kid.sfx || STORY_DEF.sfx;
+    $('#hum-w1').textContent = hw[0]; $('#hum-w2').textContent = hw[1];
+    $('#cut-sfx1').textContent = cs[0]; $('#cut-sfx2').textContent = cs[1];
+    const nt = $('#story-notify'); nt.classList.remove('is-on', 'is-off');
+    if (cfg.notify) { $('#sn-app').textContent = cfg.notify.app; $('#sn-from').textContent = cfg.notify.from; $('#sn-text').textContent = cfg.notify.text; }
     story.beat = 0; story.front = 'a';
-    stEl.a.src = cfg.smile; stEl.a.classList.add('is-on'); stEl.b.classList.remove('is-on');
+    stEl.a.src = cfg.sipping || cfg.smile; stEl.a.classList.add('is-on'); stEl.b.classList.remove('is-on');
     stEl.dim.classList.remove('is-on'); stEl.hum.classList.remove('is-on');
-    $('#story-front').classList.remove('is-on');
+    $('#story-front').classList.remove('is-on', 'is-top');
+    screens.story.classList.toggle('v-office', !!cfg.notify);
     [stEl.cutKid, stEl.cutMem].forEach(c => c.className = c.className.replace(/\bis-\S+/g, '').trim());
     $('#cut-kid-bg').src = cfg.kid.bg; $('#cut-kid-art').src = cfg.kid.art;
     $('#cut-memory-bg').src = cfg.memory.bg; $('#cut-memory-art').src = cfg.memory.art;
@@ -2322,11 +2433,58 @@
     screens.story.classList.remove('is-in');
     show('story');
     requestAnimationFrame(() => requestAnimationFrame(() => screens.story.classList.add('is-in')));
-    story.timers.push(setTimeout(() => {
+    if (cfg.sipping) {                                   // OFFICE: a long sip through the straw… then 크으
+      story.timers.push(setTimeout(() => { slurp(1.6); stFx('SLUUURP~', 880, 250, { size: 42, r: -6 }); }, 700));
+      story.timers.push(setTimeout(() => {
+        stScene(cfg.smile);
+        stSay(cfg.lines.smile);
+        stFx('KHAA~!', 640, 200, { size: 44, r: 6 });
+        stNext(cfg.hints[0], 900);
+      }, 2600));
+    } else story.timers.push(setTimeout(() => {
       stSay(cfg.lines.smile);
       stFx('SLURP~', 640, 300, { size: 38, r: -6 });
       stNext(cfg.hints[0], 700);
     }, 700));
+  }
+
+  // OFFICE finale: 크으 → giggles by the door → the students → school-days memory → 띠링! work chat → 가보자!
+  function officeBeat(cfg) {
+    if (story.beat === 1) {                              // he hears the students laughing and looks over
+      stScene(cfg.huh);
+      stEl.bubble.classList.add('is-hide');
+      stEl.step.textContent = cfg.steps[1];
+      story.timers.push(setTimeout(() => { stEl.hum.classList.add('is-on'); giggleSound(true); }, 350));
+      stNext(cfg.hints[1], 1200);
+    } else if (story.beat === 2) {                       // cut: the giggling students (left); he stays bright, in front
+      stEl.dim.classList.add('is-on');
+      stEl.cutKid.classList.add('is-on');
+      if (cfg.front) { $('#story-front-img').src = cfg.front; $('#story-front').classList.add('is-on', 'is-top'); }
+      panelPop();
+      stEl.step.textContent = cfg.steps[2];
+      stNext(cfg.hints[2], 1100);
+    } else if (story.beat === 3) {                       // cut: himself back in school
+      giggleSound(false);
+      stEl.hum.classList.remove('is-on');
+      stEl.cutKid.classList.add('is-back');
+      stEl.cutMem.classList.add('is-on');
+      try { chime(.1); } catch (e) { /* no audio */ }
+      stEl.step.textContent = cfg.steps[3];
+      stNext(cfg.hints[3], 1500);
+    } else if (story.beat === 4) {                       // 띠링! — the work chat, and that's the end of the break
+      stEl.cutKid.classList.add('is-gone'); stEl.cutMem.classList.add('is-gone');
+      stEl.dim.classList.remove('is-on');
+      $('#story-front').classList.remove('is-on', 'is-top');
+      stScene(cfg.phone);
+      dingSound();
+      stEl.step.textContent = cfg.steps[4];
+      story.timers.push(setTimeout(() => {
+        const nt = $('#story-notify'); nt.classList.add('is-on'); restart(nt, 'is-pop');
+        stFx('DING!', 1000, 330, { size: 48, r: 10 });
+      }, 300));
+      stEl.cta.classList.add('is-hidden');
+      story.timers.push(setTimeout(() => stEl.end.classList.add('is-on'), 2600));
+    }
   }
 
   stEl.hit.addEventListener('click', () => {
@@ -2334,6 +2492,7 @@
     const cfg = story.cfg;
     stEl.cta.classList.add('is-disabled'); stEl.hit.disabled = true;
     story.beat++;
+    if (cfg.notify) return officeBeat(cfg);
     if (story.beat === 1) {                              // ? — he hears something on the right
       stScene(cfg.huh);
       stEl.bubble.classList.add('is-hide');
@@ -2373,10 +2532,10 @@
       story.timers.push(setTimeout(() => stEl.end.classList.add('is-on'), 2000));
     }
   });
-  $('#story-back').addEventListener('click', () => { story.timers.forEach(clearTimeout); humSound(false); show('meal'); });
-  $('#story-another').addEventListener('click', () => { story.timers.forEach(clearTimeout); humSound(false); show('select'); });
+  $('#story-back').addEventListener('click', () => { story.timers.forEach(clearTimeout); humSound(false); giggleSound(false); show(shop.data && shop.data.make ? 'make' : 'meal'); });
+  $('#story-another').addEventListener('click', () => { story.timers.forEach(clearTimeout); humSound(false); giggleSound(false); show('select'); });
   $('#story-again').addEventListener('click', () => {
-    story.timers.forEach(clearTimeout); humSound(false);
+    story.timers.forEach(clearTimeout); humSound(false); giggleSound(false);
     screens.start.classList.remove('is-intro'); void screens.start.offsetWidth; screens.start.classList.add('is-intro');
     show('start');
   });
@@ -2466,7 +2625,6 @@
     inMw: { x: 618, y: 222, w: 330, h: 303 },
     onTable: { x: 490, y: 316, w: 380, h: 349 }                              // on the store table (뷰.png)                                 // on the turntable inside the open microwave
   };
-  Object.values(window.CUS_SHOPS || {}).forEach(d => { if (d.mixcook) Object.values(d.mixcook.img).forEach(src => { const im = new Image(); im.src = src; }); });
   const mcAt = (fn, ms) => mc.timers.push(setTimeout(fn, ms));
   function mcFx(text, x, y, opts) { const keep = shopEl.fx; shopEl.fx = mcEl.fx; fxWord(text, 40 + x, 100 + y, opts || {}); shopEl.fx = keep; }
   function mcSay(key) {
@@ -3290,6 +3448,15 @@
       openShop('mix-01');
       if (h === 'mixpay' || h === 'mixcook') { shop.data.stages.forEach(st => st.items.forEach(it => shop.got.add(it.id))); openPay(); }
       if (h === 'mixcook') openMixCook();
+      return;
+    }
+    if (/^office(pay|make|story)?$/.test(h)) {                       // #office → OFFICE ESCAPEE · combo 01 (freezer), #officepay, #officemake, #officestory
+      idx = CHARS.findIndex(c => c.key === 'break'); fill(CHARS[idx], idx); combo.sel = '01';
+      screens.start.classList.remove('is-intro');
+      openShop('break-01');
+      if (h !== 'office') { shop.data.stages.forEach(st => st.items.forEach(it => shop.got.add(it.id))); openPay(); }
+      if (h === 'officemake' || h === 'officestory') openMake();
+      if (h === 'officestory') openStory();
       return;
     }
     if (h === 'fuel' || h === 'fuelpay' || h === 'fuelcook' || h === 'fuelmeal' || h === 'fuelstory') {    // #fuel → FUEL · combo 01 (ramen aisle), #fuelpay → counter, #fuelcook → soups
