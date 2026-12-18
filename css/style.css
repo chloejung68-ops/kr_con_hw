@@ -2516,3 +2516,23 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .v-latte .story-kakao { left: 690px; top: 80px; }
 .v-latte .story-kakao { left: 620px; }
 .v-latte .story-kakao { left: 665px; }
+
+/* chat panel: the line sits beside him (right of the panel), tail pointing back at his head */
+.chat-cut.bubble-side .talk-bubble { left: 400px; top: 30px; transform-origin: 0 100%; }
+
+/* Yuju's chat panel: her line sits to her left (tail flipped toward her), a bit lower than his so they don't collide */
+.chat-cut.bubble-left .talk-bubble { left: -350px; top: 200px; transform-origin: 100% 100%; }
+.chat-cut.bubble-left .talk-bubble img { transform: scaleX(-1); }
+
+/* LATTE make: a smaller ice cup on the table (0.8×, same centre and table line); pour + bag follow it down */
+.v-latte .cup { left: 654px; top: 358px; width: 213px; height: 254px; }
+.v-latte .pour-a { top: 240px; }
+.v-latte .choco-pour { top: 139px; }
+
+/* falling Jolly Pong: real grain sprites (no drawn ovals) */
+img.cereal-bit { width: 22px; height: auto; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(1px 2px 0 rgba(27,21,48,.25)); }
+/* LATTE ending: the chat phone a bit further right */
+.v-latte .story-kakao { left: 720px; }
+/* keep Yuju's chat line clear of THE END: a slimmer card nudged right, the phone a touch smaller */
+.v-latte .story-end { left: 1052px; width: 340px; }
+.v-latte .story-kakao.is-on { transform: rotate(3deg) scale(.95); transform-origin: 0 0; }

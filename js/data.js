@@ -452,9 +452,9 @@ window.CUS_SHOPS = {
       tag: '3 PM · SUGAR CRASH',
       panels: [
         { side: 'left', img: 'img/office_worker/common/한숨.webp', alt: '김대리, rubbing his neck', tint: ['#E4E7EE', '#B7BECC'],
-          line: 'Nope… I need more sugar.\nOvertime tonight, for sure…' },          // 안되겠다 당을 더 채워야겠다… 오늘 야근각이네..
+          bubble: 'side', line: 'Nope… I need more sugar.\nOvertime tonight, for sure…' },          // 안되겠다 당을 더 채워야겠다… 오늘 야근각이네..
         { side: 'right', img: 'img/office_worker/02_jollypong_latte/story/유주.webp', alt: 'Yuju, laughing', bg: 'img/office_worker/02_jollypong_latte/story/yuju_panel_bg.webp', tint: ['#FFF0BE', '#F2C94C'],
-          line: 'Try a Jolly Pong latte!\nIt’s sooo good ♡' }                         // 죠리퐁 라떼 함 마셔봐 이거 짱 맛있음
+          bubble: 'left', line: 'Try a Jolly Pong latte!\nIt’s sooo good ♡' }                         // 죠리퐁 라떼 함 마셔봐 이거 짱 맛있음
       ],
       cta: { next: 'NEXT ➜', go: 'LET’S<br>SHOP!', hint: 'To the snack aisle!' }
     },

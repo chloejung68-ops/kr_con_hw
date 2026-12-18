@@ -1192,23 +1192,25 @@
       for (let k = 0; k < dur / .32; k++) noiseHit(ac, t0 + k * .32 + Math.random() * .05, .09, 1300 + Math.random() * 500, .06);   // the bag crinkling as it shakes
     } catch (e) { /* no audio */ }
   }
-  function cerealRain(ms) {                      // little Jolly Pong grains drop from the bag mouth into the cup
+  const GRAINS = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `img/office_worker/02_jollypong_latte/make/grain/${n}.webp`);   // real grains cut from 죠리퐁 부음.png
+  GRAINS.forEach(src => { const im = new Image(); im.src = src; });
+  function cerealRain(ms) {                      // Jolly Pong grains tumble out of the bag mouth one by one into the cup
     const v = makeEl.view, end = performance.now() + ms;
     (function drop() {
       if (performance.now() > end || !v.isConnected) return;
-      for (let k = 0; k < 2; k++) {
-        const b = document.createElement('i'); b.className = 'cereal-bit';
-        const x0 = 750 + Math.random() * 26, y0 = 150 + Math.random() * 14;
-        const x1 = 700 + Math.random() * 120, y1 = 318 + Math.random() * 30, r = Math.random() * 540 - 270, sc = .75 + Math.random() * .45;
-        b.style.left = x0 + 'px'; b.style.top = y0 + 'px';
-        v.appendChild(b);
-        b.animate([
-          { transform: `scale(${sc}) rotate(0deg)`, opacity: 1 },
-          { offset: .85, opacity: 1 },
-          { transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(${sc}) rotate(${r}deg)`, opacity: 0 }
-        ], { duration: 520 + Math.random() * 160, easing: 'cubic-bezier(.45, 0, .9, .6)' }).onfinish = () => b.remove();
-      }
-      setTimeout(drop, 55);
+      const b = document.createElement('img'); b.className = 'cereal-bit'; b.alt = '';
+      b.src = GRAINS[Math.floor(Math.random() * GRAINS.length)];
+      b.style.width = (19 + Math.random() * 7) + 'px';
+      const x0 = 738 + Math.random() * 18, y0 = 220 + Math.random() * 10;
+      const x1 = 722 + Math.random() * 76, y1 = 384 + Math.random() * 28, r = Math.random() * 400 - 200;
+      b.style.left = x0 + 'px'; b.style.top = y0 + 'px';
+      v.appendChild(b);
+      b.animate([
+        { transform: 'rotate(0deg)', opacity: 1 },
+        { offset: .88, opacity: 1 },
+        { transform: `translate(${x1 - x0}px, ${y1 - y0}px) rotate(${r}deg)`, opacity: 0 }
+      ], { duration: 560 + Math.random() * 180, easing: 'cubic-bezier(.45, 0, .9, .6)' }).onfinish = () => b.remove();
+      setTimeout(drop, 75 + Math.random() * 45);
     })();
   }
   function makeTalk(text) { makeEl.line.textContent = text; restart(makeEl.line.parentElement, 'is-pop'); }
@@ -2750,7 +2752,7 @@
     chat.cuts = cfg.panels.map(p => {
       const [tint, dot] = p.tint || CHAT_TINT[p.girl] || CHAT_TINT[1], clip = CHAT_CLIP[p.side];
       const cut = document.createElement('div');
-      cut.className = 'chat-cut side-' + p.side + (p.img ? ' is-bust' : '') + (p.bg ? ' has-bg' : '');   // OFFICE latte: 김대리 / 유주 busts, Yuju on a dessert pattern
+      cut.className = 'chat-cut side-' + p.side + (p.img ? ' is-bust' : '') + (p.bg ? ' has-bg' : '') + (p.bubble ? ' bubble-' + p.bubble : '');   // OFFICE latte: 김대리 / 유주 busts, Yuju on a dessert pattern
       cut.style.cssText = `--clip:${clip};--tint:${tint};--dot:${dot}`;
       cut.innerHTML = `<div class="cc-sh"></div><div class="cc-clip">${p.bg ? `<img class="cc-bg" src="${p.bg}" alt="">` : ''}<div class="cc-lines"></div><div class="cc-dots"></div><img class="cc-girl" src="${p.img || d.girls[p.girl]}" alt="${p.alt || 'Friend ' + p.girl}"></div>` +
         `<svg class="cc-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${clipPts(clip)}"/></svg>` +
