@@ -2356,3 +2356,11 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* OFFICE memory: the thought bubble sits beside the young 김대리's head (left of it, no overlap) */
 .screen-story.v-office .memory-bubble { left: 6px; top: 6px; width: 300px; height: 186px; }
 .screen-story.v-office .memory-bubble p { left: 26px; top: 26px; width: 214px; height: 112px; font-size: 19px; }
+/* OFFICE: the students' HAHAHA!/KYAA~ hop up and down for a moment (then JS fades them out) */
+.screen-story.v-office .story-hum.is-on .hum-word { animation: hum-hop .28s ease-in-out infinite alternate, sfx-slam .4s var(--bouncy) both; }
+.screen-story.v-office .story-hum.is-on .hum-word.w2 { animation-delay: .14s, .3s; }
+@keyframes hum-hop { from { translate: 0 4px; } to { translate: 0 -12px; } }
+/* OFFICE last scene: his sigh sits right of his head, tail pointing back at him */
+.story-bubble.is-right { left: 1088px; top: 132px; width: 290px; height: 128px; }
+.story-bubble.is-right img { transform: scaleX(-1); }
+.story-bubble.is-right p { left: 26px; top: 14px; width: 250px; height: 92px; font-size: 25px; }

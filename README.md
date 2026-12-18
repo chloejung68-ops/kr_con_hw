@@ -78,11 +78,11 @@ kr_con_hw/
    │     ├─ shop/               크림빵 진열대, 우유·초코 크림빵
    │     └─ eat/                단면(크림반갈·초코반갈), 먹방 컷
    ├─ office_worker/            회사원 김대리(THE OFFICE ESCAPEE) 섹션 전용
-   │  ├─ common/                한숨(목 주무르기)·고민 컷아웃
+   │  ├─ common/                한숨(목 주무르기)·고민 컷아웃, 계산 제조(미소 상반신: 밀키스 고를 때·계산·제조)
    │  └─ 01_milkis_lemonade/    밀키스 + 블루레몬에이드 (#office · #officepay · #officemake · #officestory)
    │     ├─ shop/               밀키스 캔 넣은 음료 진열대, 밀키스, 블루레몬에이드
    │     ├─ make/               밀키스만 담긴 컵 → 완성품(+빨대), 밀키스·레몬에이드 붓는 그림
-   │     └─ story/              마시는중·마시고 맛있다, 아련(+아련_front 옆모습만), 띠링(야근 빌딩 배경 · Figma AI · 여기서 끝), 여고생들, 학생때
+   │     └─ story/              마시는중·마시고 맛있다, 아련(+아련_front 옆모습만), 놀람(폰 진동에 살짝 놀란 옆모습), 띠링(야근 빌딩 배경 · Figma AI · 메시지 뒤 골치 아픈 표정으로 끝), 여고생들, 학생때
    └─ fuel_student/             고등학생(FUEL) 섹션 전용
       ├─ common/                고민하는 표정, 무표정, 회상 (상반신)
       └─ 01_kimchi_ramen/       FUEL 01 김치찌개라면 + 삼각김밥
@@ -101,6 +101,8 @@ kr_con_hw/
 - `sound/kpop-girls.mp3` (중학생 MIX 01 배경음악) — "k-pop background music - no copyright" by PoorArtistt, [Pixabay](https://pixabay.com/music/upbeat-k-pop-background-music-no-copyright-342890/), Pixabay Content License
 - `sound/2am-lofi-vibes.mp3` (고등학생 FUEL 01 배경음악) — "2AM Lofi Vibes | Soft Ambient Chill | Study Sleep Flow" by Music-for-Videos, [Pixabay](https://pixabay.com/music/beats-2am-lofi-vibes-soft-ambient-chill-study-sleep-flow-340654/), Pixabay Content License
 - `sound/happy-pop.mp3` + `sound/spring-boing.mp3` (크림빵 컷 등장 "뽀잉~") — "Happy Pop 2" by floraphonic ([Pixabay](https://pixabay.com/sound-effects/film-special-effects-happy-pop-2-185287/)) + "Spring Boing" by universfield ([Pixabay](https://pixabay.com/sound-effects/film-special-effects-spring-boing-229170/)), Pixabay Content License
+- `sound/hurry-up-to-be-in-time.m4a` (회사원 BREAK 01 배경음악, 128k AAC로 변환) — "Hurry up to be in time" by Music_for_Creators, [Pixabay](https://pixabay.com/music/modern-jazz-hurry-up-to-be-in-time-126334/), Pixabay Content License
+- `sound/girls-giggling.m4a` (회사원 스토리 여학생들 웃음, 앞 10초만 잘라 음량 키움) — "046547_young girls giggling and laughing.wav" by freesound_community, [Pixabay](https://pixabay.com/sound-effects/people-046547-young-girls-giggling-and-laughingwav-71639/), Pixabay Content License
 - `sound/kids-playful.mp3` (배경음악) — "Kids Playful" by The_Mountain, [Pixabay](https://pixabay.com/music/happy-childrens-tunes-kids-playful-634008/), Pixabay Content License
 - `sound/ice-shake.mp3` (원본) / `sound/ice-shake-2s.m4a` (앞 2초) — "Ice Cubes" by VoiceBosch, [Pixabay](https://pixabay.com/sound-effects/film-special-effects-ice-cubes-201294/), Pixabay Content License
 - `sound/ice-cubes-in-cup.mp3` (예비) — "Ice Cubes In Cup" by chocoholic, [SoundBible](https://soundbible.com/1545-Ice-Cubes-In-Cup.html), Public Domain

@@ -355,12 +355,14 @@ window.CUS_SHOPS = {
   // THE OFFICE ESCAPEE · combo 01 — Milkis + Blue Lemonade (김대리's five-minute escape before overtime)
   'break-01': {
     total: 3,
+    music: 'sound/hurry-up-to-be-in-time.m4a',   // "Hurry up to be in time" by Music_for_Creators (Pixabay) — busy, late-for-work jazz
     kidRest: 'img/office_worker/common/고민.webp',
     kidFit: { happy: { x: -44, y: -64, w: 300 } },
     panelDots: '#9CC47A',
     make: {
       desk: 'img/sweet_kid/01_banana_milk/make/책상.webp',
       variant: 'office',
+      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: -16, y: -44, w: 272 },
       // Milkis goes in first (milky white at the bottom), then the blue lemonade floats on top
       img: {
         fill: 'img/office_worker/01_milkis_lemonade/make/밀키스만.webp',
@@ -382,18 +384,21 @@ window.CUS_SHOPS = {
       sipping: 'img/office_worker/01_milkis_lemonade/story/마시는중.webp', smile: 'img/office_worker/01_milkis_lemonade/story/마시고 맛있다.webp', huh: 'img/office_worker/01_milkis_lemonade/story/아련.webp',
       phone: 'img/office_worker/01_milkis_lemonade/story/띠링.webp', front: 'img/office_worker/01_milkis_lemonade/story/아련_front.webp',
       humWords: ['HAHAHA!', 'KYAA~'],
-      kid: { art: 'img/office_worker/01_milkis_lemonade/story/웃는 여고생들.webp', bg: 'img/office_worker/01_milkis_lemonade/story/girls_panel_bg.webp', sfx: ['HAHAHA!', 'HEHE~'] },
+      kid: { art: 'img/office_worker/01_milkis_lemonade/story/웃는 여고생들.webp', bg: 'img/office_worker/01_milkis_lemonade/story/girls_panel_bg.webp', sfx: ['HAHAHA!', 'HEHE~'], sound: 'sound/girls-giggling.m4a' },
       memory: { art: 'img/office_worker/01_milkis_lemonade/story/학생때.webp', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: 'In middle school,\nall I worried about\nwas what to eat…\nI miss those days.' },
+      buzz: { scene: 'img/office_worker/01_milkis_lemonade/story/놀람.webp', fx: ['BZZZ…', 'BZZZ!'] },   // phone buzzes: a little startled side profile
       notify: { app: '업무 톡방 · WORK CHAT', from: 'Team Lead', text: 'Please gather the materials for tomorrow morning’s meeting and upload them before you leave today.' },
       lines: {
-        smile: 'Ahh…\nI can breathe again.'
+        smile: 'Ahh…\nI can breathe again.',
+        sigh: 'Looks like overtime\ntonight… T.T'   // 오늘 야근각이네 T.T
       },
-      hints: ['Hm? Who’s laughing?', 'Look over there', 'Hmm…', 'Ding! A message…'],
-      steps: ['THE FIRST BIG SIP', 'GIGGLES BY THE DOOR', 'STUDENTS ON THEIR WAY OUT', 'A LITTLE MEMORY', 'DING! WORK CHAT'],
+      hints: ['Hm? Who’s laughing?', 'Look over there', 'Hmm…', 'Bzzz…?', 'Check the phone'],
+      steps: ['THE FIRST BIG SIP', 'GIGGLES BY THE DOOR', 'STUDENTS ON THEIR WAY OUT', 'A LITTLE MEMORY', 'BZZZ… A MESSAGE?', 'WORK CHAT…'],
       verdict: 'Milkis + blue lemonade: five minutes of ocean. Worth it.'
     },
     pay: {
       counter: 'img/sweet_kid/common/계산대.webp',
+      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: -16, y: -44, w: 272 },   // paying — soft smile
       prices: { lemonade: 1200, ice: 900, milkis: 1300 },   // ₩ — lemonade & ice cup from the freezer tags
       ko: { lemonade: '까페리얼 블루레몬에이드', ice: '얼음컵 (중)', milkis: '밀키스' },
       recipes: [
@@ -423,7 +428,7 @@ window.CUS_SHOPS = {
       },
       {
         shelf: 'img/office_worker/01_milkis_lemonade/shop/밀키스 음료진열대.webp', align: 'center',
-        kid: 'img/office_worker/common/고민.webp', kidFit: { x: -30, y: -64, w: 290 },
+        kid: 'img/office_worker/common/계산 제조.webp', kidFit: { x: -16, y: -44, w: 272 },   // found the Milkis — soft smile
         mission: 'MISSION · 1 MILKIS CAN',
         lines: ['Milkis… where is it…', 'Haa… you’re getting me through tonight.'],
         items: [

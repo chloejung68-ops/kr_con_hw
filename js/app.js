@@ -1204,7 +1204,7 @@
     if (pic.pourA) makeEl.pourA.src = pic.pourA; else makeEl.pourA.removeAttribute('src');
     makeEl.pourA.classList.remove('is-on'); makeEl.pourA.getAnimations().forEach(an => an.cancel());
     makeEl.view.className = 'make-view' + (cfg.variant ? ' v-' + cfg.variant : '');
-    makeEl.kid.src = CHARS[idx].img;
+    fitKid(makeEl.kid, cfg.kidFit ? { kidFit: { happy: cfg.kidFit } } : {}, cfg.kidImg || CHARS[idx].img, 'happy');   // OFFICE: his calm 'making' face
     makeEl.kidPanel.style.setProperty('--tone', CHARS[idx].tone);
     makeEl.cupBanana.className = 'cup-img cup-fill';
     makeEl.cupBananaFull.className = 'cup-img cup-fill-full';
@@ -2273,7 +2273,7 @@
   Object.values(window.CUS_SHOPS || {}).forEach(d => {
     if (!d.story) return;
     const s = d.story;
-    [s.sipping, s.smile, s.huh, s.shock, s.phone, s.front, s.kid.art, s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
+    [s.sipping, s.smile, s.huh, s.shock, s.phone, s.front, s.buzz && s.buzz.scene, s.kid.art, s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
   });
   function stFx(text, x, y, opts) { const keep = shopEl.fx; shopEl.fx = stEl.fx; fxWord(text, 40 + x, 100 + y, opts || {}); shopEl.fx = keep; }
   function stScene(src) {                                // cross-fade between two scene layers
@@ -2388,10 +2388,43 @@
       });
     } catch (e) { /* no audio */ }
   }
+  // a recorded giggle (story.kid.sound) loops while the students laugh; otherwise the Web Audio bursts
+  let giggleAudio = null, giggleFade = null;
+  function giggleFile(src) {
+    if (!giggleAudio || giggleAudio.dataset.src !== src) {
+      giggleAudio = new Audio(src); giggleAudio.dataset.src = src; giggleAudio.loop = true; giggleAudio.preload = 'auto';
+    }
+    return giggleAudio;
+  }
   function giggleSound(on) {
     clearTimeout(giggle.timer); giggle.on = on;
-    if (!on) return;
+    clearInterval(giggleFade);
+    const file = story.cfg && story.cfg.kid && story.cfg.kid.sound;
+    if (!on) {
+      const a = giggleAudio;
+      if (a && !a.paused) giggleFade = setInterval(() => {                     // soft fade-out, then stop
+        a.volume = Math.max(0, a.volume - .08);
+        if (a.volume <= 0) { clearInterval(giggleFade); a.pause(); }
+      }, 50);
+      return;
+    }
+    if (file) {
+      const a = giggleFile(file); a.currentTime = 0; a.volume = .9;
+      a.play().catch(() => { /* blocked: stay quiet */ });
+      return;
+    }
     (function loop() { if (!giggle.on) return; giggleBurst(); giggle.timer = setTimeout(loop, 1700 + Math.random() * 900); })();
+  }
+  function vibrateSound() {                              // phone on vibrate: ~0.45 s low rattling buzz
+    try {
+      const ac = ctx(), t = ac.currentTime, o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 150;
+      lfo.type = 'square'; lfo.frequency.value = 32; lg.gain.value = 22; lfo.connect(lg).connect(o.frequency);   // the rattle
+      f.type = 'lowpass'; f.frequency.value = 520;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .03); g.gain.setValueAtTime(.32, t + .4); g.gain.linearRampToValueAtTime(0, t + .48);
+      o.connect(f).connect(g).connect(ac.destination);
+      o.start(t); lfo.start(t); o.stop(t + .5); lfo.stop(t + .5);
+    } catch (e) { /* no audio */ }
   }
   function dingSound() {
     try {
@@ -2410,6 +2443,7 @@
     const cfg = story.cfg = shop.data.story;
     story.timers.forEach(clearTimeout); story.timers = [];
     giggleSound(false);
+    if (cfg.kid && cfg.kid.sound) giggleFile(cfg.kid.sound);           // start fetching the giggle now
     $('#story-ep').innerHTML = cfg.ep || STORY_DEF.ep;
     const hw = cfg.humWords || STORY_DEF.hum, cs = cfg.kid.sfx || STORY_DEF.sfx;
     $('#hum-w1').textContent = hw[0]; $('#hum-w2').textContent = hw[1];
@@ -2429,7 +2463,7 @@
     stEl.cta.classList.remove('is-hidden');
     stNext(cfg.hints[0], 99999);
     stEl.step.textContent = cfg.steps[0];
-    stEl.bubble.classList.add('is-hide');
+    stEl.bubble.classList.add('is-hide'); stEl.bubble.classList.remove('is-right');
     screens.story.classList.remove('is-in');
     show('story');
     requestAnimationFrame(() => requestAnimationFrame(() => screens.story.classList.add('is-in')));
@@ -2438,7 +2472,6 @@
       story.timers.push(setTimeout(() => {
         stScene(cfg.smile);
         stSay(cfg.lines.smile);
-        stFx('KHAA~!', 640, 200, { size: 44, r: 6 });
         stNext(cfg.hints[0], 900);
       }, 2600));
     } else story.timers.push(setTimeout(() => {
@@ -2455,6 +2488,7 @@
       stEl.bubble.classList.add('is-hide');
       stEl.step.textContent = cfg.steps[1];
       story.timers.push(setTimeout(() => { stEl.hum.classList.add('is-on'); giggleSound(true); }, 350));
+      story.timers.push(setTimeout(() => stEl.hum.classList.remove('is-on'), 2800));   // HAHAHA! hops for a moment, then fades (the giggles keep going)
       stNext(cfg.hints[1], 1200);
     } else if (story.beat === 2) {                       // cut: the giggling students (left); he stays bright, in front
       stEl.dim.classList.add('is-on');
@@ -2471,19 +2505,28 @@
       try { chime(.1); } catch (e) { /* no audio */ }
       stEl.step.textContent = cfg.steps[3];
       stNext(cfg.hints[3], 1500);
-    } else if (story.beat === 4) {                       // 띠링! — the work chat, and that's the end of the break
+    } else if (story.beat === 4) {                       // bzzz… his phone buzzes — the panels vanish, he turns, a little startled
       stEl.cutKid.classList.add('is-gone'); stEl.cutMem.classList.add('is-gone');
       stEl.dim.classList.remove('is-on');
       $('#story-front').classList.remove('is-on', 'is-top');
-      stScene(cfg.phone);
-      dingSound();
+      stScene(cfg.buzz.scene);
       stEl.step.textContent = cfg.steps[4];
-      story.timers.push(setTimeout(() => {
-        const nt = $('#story-notify'); nt.classList.add('is-on'); restart(nt, 'is-pop');
-        stFx('DING!', 1000, 330, { size: 48, r: 10 });
-      }, 300));
+      [0, 700].forEach((d, k) => story.timers.push(setTimeout(() => {
+        vibrateSound(); restart(stEl.view, 'is-shake');
+        stFx(cfg.buzz.fx[k], k ? 1060 : 520, k ? 470 : 250, { size: 50, r: k ? 8 : -8 });
+      }, 250 + d)));
+      stEl.cta.classList.add('is-hidden');                // no NEXT: the message follows the buzz on its own
+      story.timers.push(setTimeout(() => { story.beat = 5; officeBeat(cfg); }, 1900));
+    } else if (story.beat === 5) {                       // the work chat pops up… then the headache face, and the break is over
+      const nt = $('#story-notify'); nt.classList.add('is-on'); restart(nt, 'is-pop');
+      dingSound();
+      stEl.step.textContent = cfg.steps[5];
       stEl.cta.classList.add('is-hidden');
-      story.timers.push(setTimeout(() => stEl.end.classList.add('is-on'), 2600));
+      story.timers.push(setTimeout(() => { stScene(cfg.phone); }, 1700));
+      story.timers.push(setTimeout(() => {                // the sigh, in a bubble right of his head
+        stEl.bubble.classList.add('is-right'); stSay(cfg.lines.sigh);
+      }, 2300));
+      story.timers.push(setTimeout(() => stEl.end.classList.add('is-on'), 4000));
     }
   }
 
