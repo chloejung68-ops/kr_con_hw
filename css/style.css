@@ -2530,7 +2530,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .v-latte .choco-pour { top: 139px; }
 
 /* falling Jolly Pong: real grain sprites (no drawn ovals) */
-img.cereal-bit { width: 22px; height: auto; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(1px 2px 0 rgba(27,21,48,.25)); }
+img.cereal-bit { width: 14px; height: auto; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(1px 2px 0 rgba(27,21,48,.25)); }
 /* LATTE ending: the chat phone a bit further right */
 .v-latte .story-kakao { left: 720px; }
 /* keep Yuju's chat line clear of THE END: a slimmer card nudged right, the phone a touch smaller */

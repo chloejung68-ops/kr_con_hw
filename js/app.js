@@ -1201,7 +1201,7 @@
       if (performance.now() > end || !v.isConnected) return;
       const b = document.createElement('img'); b.className = 'cereal-bit'; b.alt = '';
       b.src = GRAINS[Math.floor(Math.random() * GRAINS.length)];
-      b.style.width = (19 + Math.random() * 7) + 'px';
+      b.style.width = (12 + Math.random() * 4) + 'px';
       const x0 = 738 + Math.random() * 18, y0 = 220 + Math.random() * 10;
       const x1 = 722 + Math.random() * 76, y1 = 384 + Math.random() * 28, r = Math.random() * 400 - 200;
       b.style.left = x0 + 'px'; b.style.top = y0 + 'px';
@@ -2572,8 +2572,8 @@
     show('story');
     requestAnimationFrame(() => requestAnimationFrame(() => screens.story.classList.add('is-in')));
     if (latte) {                                         // LATTE: the first sip, savoring it (음미)… 우옷?
-      story.timers.push(setTimeout(() => { slurp(1.1); stFx('SLURP…', 760, 190, { size: 40, r: -8 }); }, 600));
-      story.timers.push(setTimeout(() => { crunchSound(3); stFx('CRUNCH!', 1250, 330, { size: 40, r: 8 }); }, 1500));
+      story.timers.push(setTimeout(() => { slurp(1.1); stFx('SLURP…', 515, 400, { size: 40, r: -8 }); }, 600));
+      story.timers.push(setTimeout(() => { crunchSound(3); stFx('CRUNCH!', 545, 560, { size: 40, r: 8 }); }, 1500));
       story.timers.push(setTimeout(() => { stSay(cfg.lines.smile); stNext(cfg.hints[0], 900); }, 2100));
     } else if (cfg.sipping) {                            // OFFICE: a long sip through the straw… then 크으
       story.timers.push(setTimeout(() => { slurp(1.6); stFx('SLUUURP~', 880, 250, { size: 42, r: -6 }); }, 700));
