@@ -2364,3 +2364,45 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .story-bubble.is-right { left: 1088px; top: 132px; width: 290px; height: 128px; }
 .story-bubble.is-right img { transform: scaleX(-1); }
 .story-bubble.is-right p { left: 26px; top: 14px; width: 250px; height: 92px; font-size: 25px; }
+/* OFFICE pours: the stream melts into the drink instead of stopping on top of the ice cup */
+.v-office .pour-a, .v-office .choco-pour {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 76%, rgba(0,0,0,.55) 88%, transparent 99%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 76%, rgba(0,0,0,.55) 88%, transparent 99%);
+}
+
+/* ===== LATTE finale (OFFICE · combo 02): flash, photo, KakaoTalk to Yuju ===== */
+.screen-story.v-latte .cut-memory { left: 64px; top: 330px; width: 640px; height: 440px; --r: -1.5deg; }
+.screen-story.v-latte .cut-memory .cut-art { left: 250px; top: 20px; width: 400px; height: 440px; object-position: 50% 0; }
+.screen-story.v-latte .memory-bubble { left: 6px; top: 14px; width: 300px; height: 190px; }
+.screen-story.v-latte .memory-bubble p { left: 24px; top: 24px; width: 220px; height: 120px; font-size: 20px; font-style: normal; color: #B3476B; }
+.screen-story.v-latte .cut-memory .heh { left: 560px; top: 60px; font-size: 46px; color: #FF7FA2; transform: rotate(10deg); }
+.story-flash { position: absolute; inset: 0; z-index: 11; background: #fff; opacity: 0; pointer-events: none; }
+.story-flash.is-on { animation: cam-flash .45s ease-out; }
+@keyframes cam-flash { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; } }
+.story-photo { position: absolute; left: 170px; top: 150px; width: 290px; margin: 0; z-index: 9; padding: 14px 14px 50px; background: #fff;
+  border: 3px solid var(--ink); box-shadow: 8px 9px 0 var(--ink); transform: rotate(-5deg) scale(.3); opacity: 0; pointer-events: none; }
+.story-photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 2px solid var(--ink); }
+.story-photo.is-on { opacity: 1; transform: rotate(-5deg); transition: opacity .2s, transform .5s var(--bouncy); }
+.story-photo.is-off { opacity: 0; transform: rotate(-12deg) translate(-80px, 40px) scale(.7); transition: opacity .3s, transform .35s ease-in; }
+.story-kakao { position: absolute; left: 170px; top: 118px; width: 370px; height: 640px; z-index: 9; display: flex; flex-direction: column; overflow: hidden;
+  border: 4px solid var(--ink); border-radius: 38px; box-shadow: 9px 10px 0 var(--ink); background: #9DB8D2 center / cover no-repeat;
+  font-family: var(--f-body); color: var(--ink); opacity: 0; transform: translateY(120px) rotate(-3deg); pointer-events: none; }
+.story-kakao.is-on { opacity: 1; transform: rotate(-3deg); transition: opacity .25s, transform .55s var(--bouncy); }
+.story-kakao.is-off { opacity: 0; transform: translateY(140px) rotate(-6deg); transition: opacity .3s, transform .35s ease-in; }
+.story-kakao::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.18); pointer-events: none; }
+.kk-top { position: relative; display: flex; align-items: center; gap: 12px; padding: 30px 20px 14px; background: rgba(255,255,255,.88); border-bottom: 2px solid rgba(27,21,48,.15); font: 800 21px/1 var(--f-body); }
+.kk-back { font-size: 30px; line-height: .6; } .kk-menu { margin-left: auto; font-size: 22px; }
+.kk-body { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 10px; padding: 16px 16px 14px; }
+.kk-msg { display: flex; align-items: flex-end; gap: 6px; opacity: 0; transform: translateY(16px) scale(.9); transform-origin: 100% 100%; }
+.kk-msg.is-on { opacity: 1; transform: none; transition: opacity .2s, transform .4s var(--bouncy); }
+.kk-meta { display: flex; flex-direction: column; align-items: flex-end; font: 600 12px/1.25 var(--f-body); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.kk-meta i { font-style: normal; font-weight: 800; color: #FFE14D; }
+.kk-pic img { display: block; width: 190px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 2px solid var(--ink); }
+.kk-text p { margin: 0; max-width: 230px; padding: 11px 15px; background: #FEE500; border: 2px solid var(--ink); border-radius: 16px 4px 16px 16px; font: 600 18px/1.35 var(--f-body); }
+.kk-input { position: relative; display: flex; align-items: center; margin: 0 12px 16px; padding: 12px 16px; background: #fff; border-radius: 22px; border: 2px solid rgba(27,21,48,.2); font: 500 16px/1 var(--f-body); color: #9a95aa; }
+.kk-input b { margin-left: auto; color: #3A2F52; }
+/* LATTE make: the Jolly Pong bag sits on the right of the table; pours land on the cup */
+.v-latte .drink-banana { left: 452px; top: 352px; width: 178px; height: 241px; }
+.v-latte .drink-choco  { left: 912px; top: 340px; width: 214px; height: 252px; }
+.v-latte .pour-a       { left: 520px; top: 70px; width: 330px; height: 378px; }
+.v-latte .choco-pour   { left: 560px; top: 96px; width: 360px; height: 330px; }

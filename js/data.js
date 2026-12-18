@@ -102,7 +102,7 @@ window.CUS_CHARACTERS = [
     desc: 'A quick escape from the desk — one cold drink, five quiet minutes.',
     combos: [
       { title: 'Milkis + Blue Lemonade', size: 28, sub: 'Recommended · pour, stir, sip' },
-      { title: 'Cereal Latte + Jolly Pong', size: 28, sub: 'No cooking · crunchy meets creamy' }
+      { title: 'Vanilla Latte + Jolly Pong', size: 28, sub: 'No cooking · crunchy meets creamy' }
     ],
     select: {
       wrap: { x: -5, y: 8, r: 1.5 },
@@ -362,19 +362,19 @@ window.CUS_SHOPS = {
     make: {
       desk: 'img/sweet_kid/01_banana_milk/make/책상.webp',
       variant: 'office',
-      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: -16, y: -44, w: 272 },
+      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: 4, y: 2, w: 232 },
       // Milkis goes in first (milky white at the bottom), then the blue lemonade floats on top
       img: {
         fill: 'img/office_worker/01_milkis_lemonade/make/밀키스만.webp',
         mix: 'img/office_worker/01_milkis_lemonade/make/완성품.webp',
-        final: 'img/office_worker/01_milkis_lemonade/make/완성품_빨대.webp',
+        final: 'img/office_worker/01_milkis_lemonade/make/완성품.webp',   // no straw at the end of making
         aClosed: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp', aOpened: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp',
         bClosed: 'img/office_worker/01_milkis_lemonade/shop/블루레몬에이드.webp',
         pourA: 'img/office_worker/01_milkis_lemonade/make/밀키스 붓기.webp', pourB: 'img/office_worker/01_milkis_lemonade/make/블루레몬에이드 붓기.webp'
       },
       snd: { a: 'fizz', b: 'rip' },
       fx: { a: ['PSSHT!', 'FIZZ… GLUG!'], b: ['RIP!', 'GLUG GLUG GLUG!'] },
-      alt: { a: 'Milkis can', b: 'Blue lemonade pouch', aBtn: 'Open and pour the Milkis', bBtn: 'Open and pour the blue lemonade', final: 'Finished Milkis blue lemonade — blue on top, milky white below, with a straw' },
+      alt: { a: 'Milkis can', b: 'Blue lemonade pouch', aBtn: 'Open and pour the Milkis', bBtn: 'Open and pour the blue lemonade', final: 'Finished Milkis blue lemonade — blue on top, milky white below' },
       kid: ['Milkis first… psssht!', 'Now the blue lemonade… glug, glug, glug.', 'Whoa, look at that color. It’s the ocean.'],
       steps: ['STEP 1 · TAP THE MILKIS', 'STEP 2 · TAP THE BLUE LEMONADE', 'DONE · OCEAN IN A CUP!']
     },
@@ -398,7 +398,7 @@ window.CUS_SHOPS = {
     },
     pay: {
       counter: 'img/sweet_kid/common/계산대.webp',
-      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: -16, y: -44, w: 272 },   // paying — soft smile
+      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: 4, y: 2, w: 232 },   // paying — soft smile
       prices: { lemonade: 1200, ice: 900, milkis: 1300 },   // ₩ — lemonade & ice cup from the freezer tags
       ko: { lemonade: '까페리얼 블루레몬에이드', ice: '얼음컵 (중)', milkis: '밀키스' },
       recipes: [
@@ -415,7 +415,7 @@ window.CUS_SHOPS = {
     stages: [
       {
         shelf: 'img/sweet_kid/01_banana_milk/shop/얼음컵화면_문열림.webp', align: 'left',
-        kid: 'img/office_worker/common/한숨.webp', kidFit: { x: -40, y: -64, w: 300 },
+        kid: 'img/office_worker/common/한숨.webp', kidFit: { x: 36, y: -2, w: 168 },
         mission: 'MISSION · 1 ICE CUP + 1 BLUE LEMONADE',
         lines: ['Ugh… looks like overtime tonight.', 'One more… where’s the other one?', 'Ice and lemonade, check. Now the fizzy one.'],
         items: [
@@ -428,12 +428,101 @@ window.CUS_SHOPS = {
       },
       {
         shelf: 'img/office_worker/01_milkis_lemonade/shop/밀키스 음료진열대.webp', align: 'center',
-        kid: 'img/office_worker/common/계산 제조.webp', kidFit: { x: -16, y: -44, w: 272 },   // found the Milkis — soft smile
+        kid: 'img/office_worker/common/계산 제조.webp', kidFit: { x: 4, y: 2, w: 232 },   // found the Milkis — soft smile
         mission: 'MISSION · 1 MILKIS CAN',
         lines: ['Milkis… where is it…', 'Haa… you’re getting me through tonight.'],
         items: [
           { id: 'milkis', name: 'Milkis', img: 'img/office_worker/01_milkis_lemonade/shop/밀키스.webp', sfx: 'FIZZY!',
             hot: { x: 148, y: 16, w: 380, h: 188 }, slot: { x: 200, y: 118, w: 72, h: 152, r: 6 } }
+        ],
+        cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
+      }
+    ]
+  },
+  'break-02': {
+    total: 3,
+    music: 'sound/hurry-up-to-be-in-time.m4a',
+    kidRest: 'img/office_worker/common/고민.webp',
+    kidFit: { happy: { x: -44, y: -64, w: 300 } },
+    panelDots: '#E9C46A',
+    make: {
+      desk: 'img/office_worker/02_jollypong_latte/make/제조배경.webp',                 // inside the store, at the window table
+      variant: 'office v-latte',
+      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: 4, y: 2, w: 232 },
+      // the vanilla latte goes in first, then the Jolly Pong is piled on top like a little mountain
+      img: {
+        fill: 'img/office_worker/02_jollypong_latte/make/라떼만.webp',
+        mix: 'img/office_worker/02_jollypong_latte/make/완성품.webp',
+        final: 'img/office_worker/02_jollypong_latte/make/완성품.webp',
+        aClosed: 'img/office_worker/02_jollypong_latte/shop/바닐라라떼.webp', aOpened: 'img/office_worker/02_jollypong_latte/shop/바닐라라떼.webp',
+        bClosed: 'img/office_worker/02_jollypong_latte/shop/죠리퐁.webp',
+        pourA: 'img/office_worker/02_jollypong_latte/make/바닐라라떼 붓기.webp', pourB: 'img/office_worker/02_jollypong_latte/make/죠리퐁 붓기.webp'
+      },
+      snd: { a: 'rip', b: 'rip' },
+      fx: { a: ['RIP!', 'GLUG GLUG…'], b: ['CRINKLE!', 'RATTLE RATTLE!'] },
+      alt: { a: 'Vanilla latte pouch', b: 'Jolly Pong bag', aBtn: 'Open and pour the vanilla latte', bBtn: 'Open the Jolly Pong and pile it on', final: 'Finished Jolly Pong latte — vanilla latte over ice with a mountain of Jolly Pong on top' },
+      kid: ['Latte first… glug, glug.', 'Now the Jolly Pong… a whole mountain of it.', 'Hmm… is this enough?'],
+      steps: ['STEP 1 · TAP THE VANILLA LATTE', 'STEP 2 · TAP THE JOLLY PONG', 'DONE · A JOLLY PONG MOUNTAIN!']
+    },
+    // FINALE — the first crunchy spoonful, a thought of Yuju, a photo, a KakaoTalk… and back to work
+    story: {
+      ep: '<b>EP.5</b>BREAK',
+      mode: 'latte',
+      smile: 'img/office_worker/02_jollypong_latte/story/냠냠.webp', photo: 'img/office_worker/02_jollypong_latte/story/사진찍는 중.webp', go: 'img/office_worker/02_jollypong_latte/story/가보자.webp',
+      shot: 'img/office_worker/02_jollypong_latte/story/사진.webp',
+      memory: { art: 'img/office_worker/02_jollypong_latte/story/유주.webp', bg: 'img/fuel_student/01_kimchi_ramen/story/cloud_sky_bg.svg', line: '“Put Jolly Pong\nin a latte —\nit’s sooo good!”', sfx: '♡' },
+      kakao: {
+        room: '유주 ❤️', wall: 'img/office_worker/02_jollypong_latte/story/커플톡방 배경.webp', time: '3:02 PM',
+        text: 'Yuju, I tried it your way — it’s seriously so good lol'   // 유주야, 너 말대로 먹어봤는데 진짜 맛있더라ㅋㅋ
+      },
+      lines: {
+        smile: 'Whoa…\nthis is actually good?',            // 우옷... 맛있네?
+        sweet: 'So sweet. It’s exactly\nthe taste Yuju loves.', // 완전 달다. 딱 유주가 좋아할 맛이네
+        photo: 'Hold on… one photo.',
+        go: 'Sugar: refilled.\nOkay, back to work!'           // 당 채웠으니까, 이제 다시 일하러 가자
+      },
+      hints: ['One more bite', 'Yuju would love this', 'Take a photo', 'Send it to Yuju', 'Back to work'],
+      steps: ['THE FIRST CRUNCHY BITE', 'ONE MORE BITE…', 'YUJU SAID SO', 'CLICK!', 'TO YUJU ❤️', 'BACK TO WORK'],
+      verdict: 'Vanilla latte + Jolly Pong: crunchy, sweet, and a little bit in love.'
+    },
+    pay: {
+      counter: 'img/sweet_kid/common/계산대.webp',
+      kidImg: 'img/office_worker/common/계산 제조.webp', kidFit: { x: 4, y: 2, w: 232 },
+      prices: { jolly: 1500, ice: 900, latte: 1400 },   // ₩ — latte & ice cup from the freezer tags
+      ko: { jolly: '죠리퐁', ice: '얼음컵 (중)', latte: '까페리얼 바닐라라떼' },
+      recipes: [
+        { title: 'Jolly Pong Latte', items: ['latte', 'jolly', 'ice'], steps: ['Open the ice cup and pour in the vanilla latte.', 'Pile the Jolly Pong on top like a little mountain.', 'Scoop it up with a spoon while it’s still crunchy.'] }
+      ],
+      counterH: { jolly: 150, ice: 132, latte: 140 },
+      card: '0915',
+      cardName: 'MY CARD', cardWord: 'PAY WITH<br>MY CARD', cardHint: 'Tap your card on the reader',
+      cardLabel: 'Pay with my card', paidWith: 'My card',
+      mission: 'MISSION · PAY WITH YOUR CARD',
+      kid:   ['Beep… beep… beep.', 'A little snack break. Just this once.', 'Paid. Let’s try Yuju’s recipe.'],
+      clerk: ['Welcome to C:US!', 'That’ll be ₩{total}.', 'Thank you! Here’s your receipt.']
+    },
+    stages: [
+      {
+        shelf: 'img/office_worker/02_jollypong_latte/shop/과자진열대.webp', align: 'center',
+        kid: 'img/office_worker/common/한숨.webp', kidFit: { x: 36, y: -2, w: 168 },
+        mission: 'MISSION · 1 JOLLY PONG',
+        lines: ['Haa… I need something sweet.', 'Oh right… Yuju said this is amazing in a latte.'],   // 아 맞다... 저번에 유주가 이거 이렇게 먹으면 엄청 맛있다 그랬었지
+        items: [
+          { id: 'jolly', name: 'Jolly Pong', img: 'img/office_worker/02_jollypong_latte/shop/죠리퐁.webp', sfx: 'CRINKLE!',
+            hot: { x: 406, y: 572, w: 214, h: 164 }, slot: { x: 196, y: 128, w: 104, h: 124, r: 6 } }
+        ],
+        cta: 'LATTE &amp;<br>ICE CUP', ctaOn: 'Next stop: the ice cup freezer'
+      },
+      {
+        shelf: 'img/sweet_kid/01_banana_milk/shop/얼음컵화면_문열림.webp', align: 'left',
+        kid: 'img/office_worker/common/계산 제조.webp', kidFit: { x: 4, y: 2, w: 232 },   // softened, thinking of Yuju
+        mission: 'MISSION · 1 VANILLA LATTE + 1 ICE CUP',
+        lines: ['A latte and an ice cup…', 'One more…', 'Okay. Let’s give it a try.'],   // 함 해봐야겠다
+        items: [
+          { id: 'latte', name: 'Vanilla Latte', img: 'img/office_worker/02_jollypong_latte/shop/바닐라라떼.webp', sfx: 'CREAMY!',
+            hot: { x: 404, y: 10, w: 148, h: 388 }, slot: { x: 58, y: 130, w: 100, h: 135, r: -6 } },
+          { id: 'ice', name: 'Ice Cup', img: 'img/sweet_kid/01_banana_milk/shop/얼음컵 중.webp', sfx: 'CLINK!', sparkle: true, sound: 'ice',
+            hot: { x: 338, y: 488, w: 322, h: 192 }, slot: { x: 150, y: 168, w: 86, h: 102, r: 3 } }
         ],
         cta: 'GO TO<br>CHECKOUT', ctaOn: 'Head to the counter'
       }

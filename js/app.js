@@ -2273,7 +2273,7 @@
   Object.values(window.CUS_SHOPS || {}).forEach(d => {
     if (!d.story) return;
     const s = d.story;
-    [s.sipping, s.smile, s.huh, s.shock, s.phone, s.front, s.buzz && s.buzz.scene, s.kid.art, s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
+    [s.sipping, s.smile, s.huh, s.shock, s.phone, s.front, s.photo, s.go, s.shot, s.kakao && s.kakao.wall, s.buzz && s.buzz.scene, s.kid && s.kid.art, s.kid && s.kid.bg, s.memory.art, s.memory.bg].filter(Boolean).forEach(src => { const im = new Image(); im.src = src; });
   });
   function stFx(text, x, y, opts) { const keep = shopEl.fx; shopEl.fx = stEl.fx; fxWord(text, 40 + x, 100 + y, opts || {}); shopEl.fx = keep; }
   function stScene(src) {                                // cross-fade between two scene layers
@@ -2426,6 +2426,51 @@
       o.start(t); lfo.start(t); o.stop(t + .5); lfo.stop(t + .5);
     } catch (e) { /* no audio */ }
   }
+  function noiseHit(ac, at, dur, freq, vol) {          // one short filtered noise burst
+    const b = ac.createBuffer(1, Math.floor(ac.sampleRate * dur), ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.2);
+    const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .9; g.gain.value = vol;
+    n.connect(f).connect(g).connect(ac.destination); n.start(at);
+  }
+  function crunchSound(n) {                              // crunchy cereal: a few quick, crackly bites
+    try { const ac = ctx(), t = ac.currentTime; for (let i = 0; i < n; i++) { const at = t + i * .17 + Math.random() * .05; noiseHit(ac, at, .07, 2200 + Math.random() * 1800, .55); noiseHit(ac, at + .03, .05, 3800, .3); } } catch (e) { /* no audio */ }
+  }
+  function shutterSound() {                              // phone camera: ch-chk
+    try { const ac = ctx(), t = ac.currentTime; noiseHit(ac, t, .045, 3000, .7); noiseHit(ac, t + .07, .06, 1800, .6); } catch (e) { /* no audio */ }
+  }
+  function kakaoSound() {                                // message sent: a soft little blip
+    try {
+      const ac = ctx(), t = ac.currentTime;
+      [[880, 0], [1320, .08]].forEach(([f, d]) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.16, t + d + .015); g.gain.exponentialRampToValueAtTime(.001, t + d + .22);
+        o.connect(g).connect(ac.destination); o.start(t + d); o.stop(t + d + .25);
+      });
+    } catch (e) { /* no audio */ }
+  }
+  function sighSound() {                                 // a tired man's sigh: short breath in… long "haaa~" out
+    try {
+      const ac = ctx(), t = ac.currentTime, len = 1.9;
+      const buf = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ac.createBufferSource(); n.buffer = buf;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(1500, t); bp.frequency.linearRampToValueAtTime(1100, t + .4);
+      bp.frequency.setValueAtTime(1250, t + .5); bp.frequency.exponentialRampToValueAtTime(520, t + 1.85);
+      const ng = ac.createGain(); ng.gain.setValueAtTime(0, t);
+      ng.gain.linearRampToValueAtTime(.07, t + .18); ng.gain.linearRampToValueAtTime(0, t + .38);        // breath in
+      ng.gain.linearRampToValueAtTime(.34, t + .6); ng.gain.exponentialRampToValueAtTime(.0008, t + 1.85); // haaa~ out
+      n.connect(bp).connect(ng).connect(ac.destination); n.start(t); n.stop(t + len);
+      [[118, 700, 7], [118, 1150, 9]].forEach(([f0, fm, q]) => {   // a little voice under the breath
+        const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t + .5); o.frequency.exponentialRampToValueAtTime(84, t + 1.5);
+        fl.type = 'bandpass'; fl.frequency.value = fm; fl.Q.value = q;
+        g.gain.setValueAtTime(0, t + .5); g.gain.linearRampToValueAtTime(.05, t + .62); g.gain.exponentialRampToValueAtTime(.0005, t + 1.4);
+        o.connect(fl).connect(g).connect(ac.destination); o.start(t + .5); o.stop(t + 1.5);
+      });
+    } catch (e) { /* no audio */ }
+  }
   function dingSound() {
     try {
       const ac = ctx();
@@ -2445,7 +2490,7 @@
     giggleSound(false);
     if (cfg.kid && cfg.kid.sound) giggleFile(cfg.kid.sound);           // start fetching the giggle now
     $('#story-ep').innerHTML = cfg.ep || STORY_DEF.ep;
-    const hw = cfg.humWords || STORY_DEF.hum, cs = cfg.kid.sfx || STORY_DEF.sfx;
+    const hw = cfg.humWords || STORY_DEF.hum, cs = (cfg.kid && cfg.kid.sfx) || STORY_DEF.sfx, latte = cfg.mode === 'latte';
     $('#hum-w1').textContent = hw[0]; $('#hum-w2').textContent = hw[1];
     $('#cut-sfx1').textContent = cs[0]; $('#cut-sfx2').textContent = cs[1];
     const nt = $('#story-notify'); nt.classList.remove('is-on', 'is-off');
@@ -2454,9 +2499,20 @@
     stEl.a.src = cfg.sipping || cfg.smile; stEl.a.classList.add('is-on'); stEl.b.classList.remove('is-on');
     stEl.dim.classList.remove('is-on'); stEl.hum.classList.remove('is-on');
     $('#story-front').classList.remove('is-on', 'is-top');
-    screens.story.classList.toggle('v-office', !!cfg.notify);
+    screens.story.classList.toggle('v-office', !!cfg.notify || latte);
+    screens.story.classList.toggle('v-latte', latte);
+    $('#story-flash').classList.remove('is-on');
+    $('#story-photo').className = 'story-photo'; $('#story-kakao').className = 'story-kakao';
+    document.querySelectorAll('#story-kakao .kk-msg').forEach(m => m.classList.remove('is-on'));
+    if (latte) {
+      $('#story-photo-img').src = cfg.shot; $('#kk-pic-img').src = cfg.shot;
+      $('#kk-room').textContent = cfg.kakao.room; $('#kk-text-p').textContent = cfg.kakao.text;
+      $('#story-kakao').style.backgroundImage = `url("${cfg.kakao.wall}")`;
+      document.querySelectorAll('#story-kakao .kk-time').forEach(t => { t.textContent = cfg.kakao.time; });
+    }
+    document.querySelector('#cut-memory .heh').textContent = cfg.memory.sfx || 'heh.';
     [stEl.cutKid, stEl.cutMem].forEach(c => c.className = c.className.replace(/\bis-\S+/g, '').trim());
-    $('#cut-kid-bg').src = cfg.kid.bg; $('#cut-kid-art').src = cfg.kid.art;
+    if (cfg.kid) { $('#cut-kid-bg').src = cfg.kid.bg; $('#cut-kid-art').src = cfg.kid.art; }
     $('#cut-memory-bg').src = cfg.memory.bg; $('#cut-memory-art').src = cfg.memory.art;
     stEl.memLine.textContent = cfg.memory.line;
     stEl.end.classList.remove('is-on'); stEl.verdict.textContent = cfg.verdict;
@@ -2467,7 +2523,10 @@
     screens.story.classList.remove('is-in');
     show('story');
     requestAnimationFrame(() => requestAnimationFrame(() => screens.story.classList.add('is-in')));
-    if (cfg.sipping) {                                   // OFFICE: a long sip through the straw… then 크으
+    if (latte) {                                         // LATTE: the first spoonful, crunch crunch… 우옷?
+      story.timers.push(setTimeout(() => { crunchSound(4); stFx('CRUNCH!', 760, 300, { size: 44, r: -8 }); }, 600));
+      story.timers.push(setTimeout(() => { stSay(cfg.lines.smile); stNext(cfg.hints[0], 900); }, 1500));
+    } else if (cfg.sipping) {                            // OFFICE: a long sip through the straw… then 크으
       story.timers.push(setTimeout(() => { slurp(1.6); stFx('SLUUURP~', 880, 250, { size: 42, r: -6 }); }, 700));
       story.timers.push(setTimeout(() => {
         stScene(cfg.smile);
@@ -2524,9 +2583,55 @@
       stEl.cta.classList.add('is-hidden');
       story.timers.push(setTimeout(() => { stScene(cfg.phone); }, 1700));
       story.timers.push(setTimeout(() => {                // the sigh, in a bubble right of his head
-        stEl.bubble.classList.add('is-right'); stSay(cfg.lines.sigh);
+        stEl.bubble.classList.add('is-right'); stSay(cfg.lines.sigh); sighSound();
       }, 2300));
       story.timers.push(setTimeout(() => stEl.end.classList.add('is-on'), 4000));
+    }
+  }
+
+  // LATTE finale: 우옷 맛있네? → crunch, 유주가 좋아할 맛 → Yuju's tip → 찰칵! → KakaoTalk to 유주❤️ → back to work
+  function latteBeat(cfg) {
+    const T = (ms, fn) => story.timers.push(setTimeout(fn, ms));
+    if (story.beat === 1) {                              // one more spoonful
+      stEl.bubble.classList.add('is-hide');
+      stEl.step.textContent = cfg.steps[1];
+      T(250, () => { crunchSound(5); stFx('CRUNCH', 700, 250, { size: 40, r: -10 }); });
+      T(800, () => stFx('CRUNCH!', 1180, 380, { size: 46, r: 8 }));
+      T(1400, () => stSay(cfg.lines.sweet));
+      stNext(cfg.hints[1], 2000);
+    } else if (story.beat === 2) {                       // what Yuju said
+      stEl.bubble.classList.add('is-hide');
+      stEl.cutMem.classList.add('is-on');
+      try { chime(.1); } catch (e) { /* no audio */ }
+      stEl.step.textContent = cfg.steps[2];
+      stNext(cfg.hints[2], 1500);
+    } else if (story.beat === 3) {                       // 찰칵! — finding the angle
+      stEl.cutMem.classList.add('is-gone');
+      stScene(cfg.photo);
+      stSay(cfg.lines.photo);
+      stEl.step.textContent = cfg.steps[3];
+      [900, 1600].forEach((d, k) => T(d, () => {
+        shutterSound(); restart($('#story-flash'), 'is-on');
+        stFx(k ? 'CLICK!' : 'CLICK', k ? 1180 : 860, k ? 160 : 120, { size: 46, r: k ? 8 : -8 });
+      }));
+      T(1600, () => stEl.bubble.classList.add('is-hide'));
+      T(2000, () => $('#story-photo').classList.add('is-on'));
+      stNext(cfg.hints[3], 2400);
+    } else if (story.beat === 4) {                       // send it to 유주❤️
+      $('#story-photo').classList.add('is-off');
+      stScene(cfg.smile);
+      stEl.step.textContent = cfg.steps[4];
+      T(250, () => $('#story-kakao').classList.add('is-on'));
+      T(1000, () => { $('#kk-pic').classList.add('is-on'); kakaoSound(); });
+      T(1800, () => { $('#kk-text').classList.add('is-on'); kakaoSound(); });
+      stNext(cfg.hints[4], 2600);
+    } else if (story.beat === 5) {                       // one more sip, a grin… back to work
+      $('#story-kakao').classList.add('is-off');
+      stScene(cfg.go);
+      stEl.step.textContent = cfg.steps[5];
+      stEl.cta.classList.add('is-hidden');
+      T(500, () => stSay(cfg.lines.go));
+      T(2300, () => stEl.end.classList.add('is-on'));
     }
   }
 
@@ -2535,6 +2640,7 @@
     const cfg = story.cfg;
     stEl.cta.classList.add('is-disabled'); stEl.hit.disabled = true;
     story.beat++;
+    if (cfg.mode === 'latte') return latteBeat(cfg);
     if (cfg.notify) return officeBeat(cfg);
     if (story.beat === 1) {                              // ? — he hears something on the right
       stScene(cfg.huh);
@@ -3491,6 +3597,15 @@
       openShop('mix-01');
       if (h === 'mixpay' || h === 'mixcook') { shop.data.stages.forEach(st => st.items.forEach(it => shop.got.add(it.id))); openPay(); }
       if (h === 'mixcook') openMixCook();
+      return;
+    }
+    if (/^latte(pay|make|story)?$/.test(h)) {                        // #latte → OFFICE ESCAPEE · combo 02 (snack shelf), #lattepay, #lattemake, #lattestory
+      idx = CHARS.findIndex(c => c.key === 'break'); fill(CHARS[idx], idx); combo.sel = '02';
+      screens.start.classList.remove('is-intro');
+      openShop('break-02');
+      if (h !== 'latte') { shop.data.stages.forEach(st => st.items.forEach(it => shop.got.add(it.id))); openPay(); }
+      if (h === 'lattemake' || h === 'lattestory') openMake();
+      if (h === 'lattestory') openStory();
       return;
     }
     if (/^office(pay|make|story)?$/.test(h)) {                       // #office → OFFICE ESCAPEE · combo 01 (freezer), #officepay, #officemake, #officestory

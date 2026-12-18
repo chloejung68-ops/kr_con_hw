@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Comic+Neue:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=229">
+  <link rel="stylesheet" href="css/style.css?v=232">
 </head>
 <body>
   <div id="viewport">
@@ -744,6 +744,18 @@
             <p class="sn-text" id="sn-text"></p>
           </div>
 
+          <!-- LATTE finale: camera flash, the photo he took, and the KakaoTalk he sends Yuju -->
+          <div class="story-flash" id="story-flash" aria-hidden="true"></div>
+          <figure class="story-photo" id="story-photo"><img id="story-photo-img" alt="His photo of the Jolly Pong latte on the table"></figure>
+          <div class="story-kakao" id="story-kakao" role="status" aria-live="polite">
+            <div class="kk-top"><span class="kk-back" aria-hidden="true">‹</span><b id="kk-room"></b><span class="kk-menu" aria-hidden="true">≡</span></div>
+            <div class="kk-body" id="kk-body">
+              <div class="kk-msg kk-pic" id="kk-pic"><span class="kk-meta"><i>1</i><span class="kk-time"></span></span><img id="kk-pic-img" alt="Photo of the Jolly Pong latte"></div>
+              <div class="kk-msg kk-text" id="kk-text"><span class="kk-meta"><i>1</i><span class="kk-time"></span></span><p id="kk-text-p"></p></div>
+            </div>
+            <div class="kk-input"><span>Message</span><b aria-hidden="true">➤</b></div>
+          </div>
+
           <!-- 헉: hair + phone cut out, drawn in front of the shout bubble -->
           <div class="story-front" id="story-front" aria-hidden="true"><img id="story-front-img" alt=""></div>
 
@@ -807,7 +819,7 @@
     <svg class="ic-exit" viewBox="0 0 24 24" width="20" height="20"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
   </button>
 
-  <script src="js/data.js?v=229"></script>
-  <script src="js/app.js?v=229"></script>
+  <script src="js/data.js?v=232"></script>
+  <script src="js/app.js?v=232"></script>
 </body>
 </html>
