@@ -2588,3 +2588,5 @@ img.cereal-bit { width: 14px; height: auto; border-radius: 0; background: none; 
 /* OFFICE make: his line sits right beside his head (may overlap the panel) */
 .screen-make.is-office .make-talk .talk-bubble { left: 262px; top: 668px; }
 .screen-make.is-office .make-talk { transform-origin: 262px 760px; }
+/* latte pour a touch bigger (×1.15), grown from the bottom-left so the stream still lands on the cup rim */
+.v-office.v-latte .pour-a { left: 699px; top: 211px; width: 336px; height: 224px; }
